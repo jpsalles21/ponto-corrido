@@ -1,0 +1,824 @@
+{
+  "teams": [
+    {
+      "id": "abc",
+      "name": "ABC",
+      "shortName": "ABC",
+      "code": "ABC",
+      "state": "RN",
+      "color": "#18181B",
+      "secondaryColor": "#FFFFFF",
+      "logo": "/logos/teams/abc.svg"
+    },
+    {
+      "id": "amazonas",
+      "name": "Amazonas",
+      "shortName": "Amazonas",
+      "code": "AMA",
+      "state": "AM",
+      "color": "#CA8A04",
+      "secondaryColor": "#18181B",
+      "logo": "/logos/teams/amazonas.png"
+    },
+    {
+      "id": "america-mg",
+      "name": "América-MG",
+      "shortName": "América-MG",
+      "code": "AMG",
+      "state": "MG",
+      "color": "#16803C",
+      "secondaryColor": "#111827",
+      "logo": "/logos/teams/america-mg.svg"
+    },
+    {
+      "id": "america-rn",
+      "name": "América-RN",
+      "shortName": "América-RN",
+      "code": "ARN",
+      "state": "RN",
+      "color": "#C8102E",
+      "secondaryColor": "#FFFFFF",
+      "logo": "/logos/teams/america-rn.svg"
+    },
+    {
+      "id": "asa",
+      "name": "ASA",
+      "shortName": "ASA",
+      "code": "ASA",
+      "state": "AL",
+      "color": "#18181B",
+      "secondaryColor": "#FFFFFF",
+      "logo": "/logos/teams/asa.png"
+    },
+    {
+      "id": "athletic-mg",
+      "name": "Athletic Club",
+      "shortName": "Athletic-MG",
+      "code": "ATH",
+      "state": "MG",
+      "color": "#18181B",
+      "secondaryColor": "#FFFFFF",
+      "logo": "/logos/teams/athletic-mg.svg"
+    },
+    {
+      "id": "athletico-pr",
+      "name": "Athletico-PR",
+      "shortName": "Athletico-PR",
+      "code": "CAP",
+      "state": "PR",
+      "color": "#C8102E",
+      "secondaryColor": "#111827",
+      "logo": "/logos/teams/athletico-pr.svg"
+    },
+    {
+      "id": "atletico-go",
+      "name": "Atlético-GO",
+      "shortName": "Atlético-GO",
+      "code": "ACG",
+      "state": "GO",
+      "color": "#D21F2B",
+      "secondaryColor": "#111827",
+      "logo": "/logos/teams/atletico-go.png"
+    },
+    {
+      "id": "atletico-mg",
+      "name": "Atlético-MG",
+      "shortName": "Atlético-MG",
+      "code": "CAM",
+      "state": "MG",
+      "color": "#18181B",
+      "secondaryColor": "#F4F4F5",
+      "logo": "/logos/teams/atletico-mg.svg"
+    },
+    {
+      "id": "avai",
+      "name": "Avaí",
+      "shortName": "Avaí",
+      "code": "AVA",
+      "state": "SC",
+      "color": "#005CA9",
+      "secondaryColor": "#FFFFFF",
+      "logo": "/logos/teams/avai.svg"
+    },
+    {
+      "id": "bahia",
+      "name": "Bahia",
+      "shortName": "Bahia",
+      "code": "BAH",
+      "state": "BA",
+      "color": "#005BAC",
+      "secondaryColor": "#E31B23",
+      "logo": "/logos/teams/bahia.svg"
+    },
+    {
+      "id": "barueri",
+      "name": "Barueri",
+      "shortName": "Barueri",
+      "code": "BAR",
+      "state": "SP",
+      "color": "#1D4ED8",
+      "secondaryColor": "#FACC15",
+      "logo": "/logos/teams/barueri.svg"
+    },
+    {
+      "id": "boa-esporte",
+      "name": "Boa Esporte",
+      "shortName": "Boa Esporte",
+      "code": "BOA",
+      "state": "MG",
+      "color": "#B91C1C",
+      "secondaryColor": "#FFFFFF",
+      "logo": "/logos/teams/boa-esporte.svg"
+    },
+    {
+      "id": "botafogo",
+      "name": "Botafogo",
+      "shortName": "Botafogo",
+      "code": "BOT",
+      "state": "RJ",
+      "color": "#18181B",
+      "secondaryColor": "#E4E4E7",
+      "logo": "/logos/teams/botafogo.svg"
+    },
+    {
+      "id": "botafogo-sp",
+      "name": "Botafogo-SP",
+      "shortName": "Botafogo-SP",
+      "code": "BSP",
+      "state": "SP",
+      "color": "#B91C1C",
+      "secondaryColor": "#18181B",
+      "logo": "/logos/teams/botafogo-sp.png"
+    },
+    {
+      "id": "bragantino",
+      "name": "Red Bull Bragantino",
+      "shortName": "Bragantino",
+      "code": "RBB",
+      "state": "SP",
+      "color": "#D21F3C",
+      "secondaryColor": "#F8FAFC",
+      "logo": "/logos/teams/bragantino.png"
+    },
+    {
+      "id": "brasil-pelotas",
+      "name": "Brasil de Pelotas",
+      "shortName": "Brasil-RS",
+      "code": "BRA",
+      "state": "RS",
+      "color": "#B91C1C",
+      "secondaryColor": "#18181B",
+      "logo": "/logos/teams/brasil-pelotas.png"
+    },
+    {
+      "id": "brasiliense",
+      "name": "Brasiliense",
+      "shortName": "Brasiliense",
+      "code": "BSL",
+      "state": "DF",
+      "color": "#CA8A04",
+      "secondaryColor": "#146C43",
+      "logo": "/logos/teams/brasiliense.png"
+    },
+    {
+      "id": "brusque",
+      "name": "Brusque",
+      "shortName": "Brusque",
+      "code": "BRU",
+      "state": "SC",
+      "color": "#CA8A04",
+      "secondaryColor": "#B91C1C",
+      "logo": "/logos/teams/brusque.png"
+    },
+    {
+      "id": "campinense",
+      "name": "Campinense",
+      "shortName": "Campinense",
+      "code": "CMP",
+      "state": "PB",
+      "color": "#B91C1C",
+      "secondaryColor": "#18181B",
+      "logo": "/logos/teams/campinense.png"
+    },
+    {
+      "id": "ceara",
+      "name": "Ceará",
+      "shortName": "Ceará",
+      "code": "CEA",
+      "state": "CE",
+      "color": "#18181B",
+      "secondaryColor": "#E4E4E7",
+      "logo": "/logos/teams/ceara.svg"
+    },
+    {
+      "id": "chapecoense",
+      "name": "Chapecoense",
+      "shortName": "Chapecoense",
+      "code": "CHA",
+      "state": "SC",
+      "color": "#00843D",
+      "secondaryColor": "#FFFFFF",
+      "logo": "/logos/teams/chapecoense.svg"
+    },
+    {
+      "id": "confianca",
+      "name": "Confiança",
+      "shortName": "Confiança",
+      "code": "CON",
+      "state": "SE",
+      "color": "#1D4ED8",
+      "secondaryColor": "#FFFFFF",
+      "logo": "/logos/teams/confianca.png"
+    },
+    {
+      "id": "corinthians",
+      "name": "Corinthians",
+      "shortName": "Corinthians",
+      "code": "COR",
+      "state": "SP",
+      "color": "#18181B",
+      "secondaryColor": "#E4E4E7",
+      "logo": "/logos/teams/corinthians.png"
+    },
+    {
+      "id": "coritiba",
+      "name": "Coritiba",
+      "shortName": "Coritiba",
+      "code": "CFC",
+      "state": "PR",
+      "color": "#006837",
+      "secondaryColor": "#FFFFFF",
+      "logo": "/logos/teams/coritiba.svg"
+    },
+    {
+      "id": "crb",
+      "name": "CRB",
+      "shortName": "CRB",
+      "code": "CRB",
+      "state": "AL",
+      "color": "#C8102E",
+      "secondaryColor": "#FFFFFF",
+      "logo": "/logos/teams/crb.png"
+    },
+    {
+      "id": "criciuma",
+      "name": "Criciúma",
+      "shortName": "Criciúma",
+      "code": "CRI",
+      "state": "SC",
+      "color": "#EAB308",
+      "secondaryColor": "#18181B",
+      "logo": "/logos/teams/criciuma.svg"
+    },
+    {
+      "id": "cruzeiro",
+      "name": "Cruzeiro",
+      "shortName": "Cruzeiro",
+      "code": "CRU",
+      "state": "MG",
+      "color": "#0047AB",
+      "secondaryColor": "#FFFFFF",
+      "logo": "/logos/teams/cruzeiro.svg"
+    },
+    {
+      "id": "csa",
+      "name": "CSA",
+      "shortName": "CSA",
+      "code": "CSA",
+      "state": "AL",
+      "color": "#004EA2",
+      "secondaryColor": "#FFFFFF",
+      "logo": "/logos/teams/csa.png"
+    },
+    {
+      "id": "cuiaba",
+      "name": "Cuiabá",
+      "shortName": "Cuiabá",
+      "code": "CUI",
+      "state": "MT",
+      "color": "#15803D",
+      "secondaryColor": "#FACC15",
+      "logo": "/logos/teams/cuiaba.svg"
+    },
+    {
+      "id": "duque-de-caxias",
+      "name": "Duque de Caxias",
+      "shortName": "Duque de Caxias",
+      "code": "DUQ",
+      "state": "RJ",
+      "color": "#EA580C",
+      "secondaryColor": "#1D4ED8",
+      "logo": "/logos/teams/duque-de-caxias.png"
+    },
+    {
+      "id": "ferroviaria",
+      "name": "Ferroviária",
+      "shortName": "Ferroviária",
+      "code": "FER",
+      "state": "SP",
+      "color": "#7A162E",
+      "secondaryColor": "#FFFFFF",
+      "logo": "/logos/teams/ferroviaria.png"
+    },
+    {
+      "id": "figueirense",
+      "name": "Figueirense",
+      "shortName": "Figueirense",
+      "code": "FIG",
+      "state": "SC",
+      "color": "#18181B",
+      "secondaryColor": "#E4E4E7",
+      "logo": "/logos/teams/figueirense.svg"
+    },
+    {
+      "id": "flamengo",
+      "name": "Flamengo",
+      "shortName": "Flamengo",
+      "code": "FLA",
+      "state": "RJ",
+      "color": "#C8102E",
+      "secondaryColor": "#111827",
+      "logo": "/logos/teams/flamengo.svg"
+    },
+    {
+      "id": "fluminense",
+      "name": "Fluminense",
+      "shortName": "Fluminense",
+      "code": "FLU",
+      "state": "RJ",
+      "color": "#7A162E",
+      "secondaryColor": "#006B3F",
+      "logo": "/logos/teams/fluminense.svg"
+    },
+    {
+      "id": "fortaleza",
+      "name": "Fortaleza",
+      "shortName": "Fortaleza",
+      "code": "FOR",
+      "state": "CE",
+      "color": "#1B4F9C",
+      "secondaryColor": "#D21F2B",
+      "logo": "/logos/teams/fortaleza.svg"
+    },
+    {
+      "id": "gama",
+      "name": "Gama",
+      "shortName": "Gama",
+      "code": "GAM",
+      "state": "DF",
+      "color": "#146C43",
+      "secondaryColor": "#FFFFFF",
+      "logo": "/logos/teams/gama.png"
+    },
+    {
+      "id": "goias",
+      "name": "Goiás",
+      "shortName": "Goiás",
+      "code": "GOI",
+      "state": "GO",
+      "color": "#006B3F",
+      "secondaryColor": "#FFFFFF",
+      "logo": "/logos/teams/goias.svg"
+    },
+    {
+      "id": "gremio",
+      "name": "Grêmio",
+      "shortName": "Grêmio",
+      "code": "GRE",
+      "state": "RS",
+      "color": "#0D80BF",
+      "secondaryColor": "#111827",
+      "logo": "/logos/teams/gremio.svg"
+    },
+    {
+      "id": "gremio-prudente",
+      "name": "Grêmio Prudente",
+      "shortName": "G. Prudente",
+      "code": "GPR",
+      "state": "SP",
+      "color": "#1D4ED8",
+      "secondaryColor": "#DC2626",
+      "logo": "/logos/teams/gremio-prudente.svg"
+    },
+    {
+      "id": "guarani",
+      "name": "Guarani",
+      "shortName": "Guarani",
+      "code": "GUA",
+      "state": "SP",
+      "color": "#007A3D",
+      "secondaryColor": "#FFFFFF",
+      "logo": "/logos/teams/guarani.svg"
+    },
+    {
+      "id": "guaratingueta",
+      "name": "Guaratinguetá",
+      "shortName": "Guaratinguetá",
+      "code": "GTA",
+      "state": "SP",
+      "color": "#1D4ED8",
+      "secondaryColor": "#B91C1C",
+      "logo": "/logos/teams/guaratingueta.png"
+    },
+    {
+      "id": "icasa",
+      "name": "Icasa",
+      "shortName": "Icasa",
+      "code": "ICA",
+      "state": "CE",
+      "color": "#146C43",
+      "secondaryColor": "#FFFFFF",
+      "logo": "/logos/teams/icasa.png"
+    },
+    {
+      "id": "internacional",
+      "name": "Internacional",
+      "shortName": "Internacional",
+      "code": "INT",
+      "state": "RS",
+      "color": "#D40026",
+      "secondaryColor": "#FFFFFF",
+      "logo": "/logos/teams/internacional.svg"
+    },
+    {
+      "id": "ipatinga",
+      "name": "Ipatinga",
+      "shortName": "Ipatinga",
+      "code": "IPA",
+      "state": "MG",
+      "color": "#15803D",
+      "secondaryColor": "#2563EB",
+      "logo": "/logos/teams/ipatinga.png"
+    },
+    {
+      "id": "ituano",
+      "name": "Ituano",
+      "shortName": "Ituano",
+      "code": "ITU",
+      "state": "SP",
+      "color": "#B91C1C",
+      "secondaryColor": "#18181B",
+      "logo": "/logos/teams/ituano.png"
+    },
+    {
+      "id": "joinville",
+      "name": "Joinville",
+      "shortName": "Joinville",
+      "code": "JEC",
+      "state": "SC",
+      "color": "#C8102E",
+      "secondaryColor": "#111827",
+      "logo": "/logos/teams/joinville.png"
+    },
+    {
+      "id": "juventude",
+      "name": "Juventude",
+      "shortName": "Juventude",
+      "code": "JUV",
+      "state": "RS",
+      "color": "#00843D",
+      "secondaryColor": "#FFFFFF",
+      "logo": "/logos/teams/juventude.svg"
+    },
+    {
+      "id": "londrina",
+      "name": "Londrina",
+      "shortName": "Londrina",
+      "code": "LON",
+      "state": "PR",
+      "color": "#0284C7",
+      "secondaryColor": "#FFFFFF",
+      "logo": "/logos/teams/londrina.png"
+    },
+    {
+      "id": "luverdense",
+      "name": "Luverdense",
+      "shortName": "Luverdense",
+      "code": "LUV",
+      "state": "MT",
+      "color": "#146C43",
+      "secondaryColor": "#FFFFFF",
+      "logo": "/logos/teams/luverdense.png"
+    },
+    {
+      "id": "macae",
+      "name": "Macaé",
+      "shortName": "Macaé",
+      "code": "MAC",
+      "state": "RJ",
+      "color": "#0284C7",
+      "secondaryColor": "#FFFFFF",
+      "logo": "/logos/teams/macae.png"
+    },
+    {
+      "id": "marilia",
+      "name": "Marília",
+      "shortName": "Marília",
+      "code": "MAR",
+      "state": "SP",
+      "color": "#0284C7",
+      "secondaryColor": "#FFFFFF",
+      "logo": "/logos/teams/marilia.svg"
+    },
+    {
+      "id": "mirassol",
+      "name": "Mirassol",
+      "shortName": "Mirassol",
+      "code": "MIR",
+      "state": "SP",
+      "color": "#EAB308",
+      "secondaryColor": "#15803D",
+      "logo": "/logos/teams/mirassol.png"
+    },
+    {
+      "id": "mogi-mirim",
+      "name": "Mogi Mirim",
+      "shortName": "Mogi Mirim",
+      "code": "MOG",
+      "state": "SP",
+      "color": "#B91C1C",
+      "secondaryColor": "#FFFFFF",
+      "logo": "/logos/teams/mogi-mirim.png"
+    },
+    {
+      "id": "nautico",
+      "name": "Náutico",
+      "shortName": "Náutico",
+      "code": "NAU",
+      "state": "PE",
+      "color": "#D21F2B",
+      "secondaryColor": "#FFFFFF",
+      "logo": "/logos/teams/nautico.png"
+    },
+    {
+      "id": "novorizontino",
+      "name": "Novorizontino",
+      "shortName": "Novorizontino",
+      "code": "NOV",
+      "state": "SP",
+      "color": "#CA8A04",
+      "secondaryColor": "#18181B",
+      "logo": "/logos/teams/novorizontino.png"
+    },
+    {
+      "id": "oeste",
+      "name": "Oeste",
+      "shortName": "Oeste",
+      "code": "OES",
+      "state": "SP",
+      "color": "#B91C1C",
+      "secondaryColor": "#18181B",
+      "logo": "/logos/teams/oeste.png"
+    },
+    {
+      "id": "operario-pr",
+      "name": "Operário-PR",
+      "shortName": "Operário-PR",
+      "code": "OPE",
+      "state": "PR",
+      "color": "#18181B",
+      "secondaryColor": "#FFFFFF",
+      "logo": "/logos/teams/operario-pr.png"
+    },
+    {
+      "id": "palmeiras",
+      "name": "Palmeiras",
+      "shortName": "Palmeiras",
+      "code": "PAL",
+      "state": "SP",
+      "color": "#006437",
+      "secondaryColor": "#FFFFFF",
+      "logo": "/logos/teams/palmeiras.svg"
+    },
+    {
+      "id": "parana",
+      "name": "Paraná",
+      "shortName": "Paraná",
+      "code": "PAR",
+      "state": "PR",
+      "color": "#1D4ED8",
+      "secondaryColor": "#D21F2B",
+      "logo": "/logos/teams/parana.png"
+    },
+    {
+      "id": "paulista",
+      "name": "Paulista",
+      "shortName": "Paulista",
+      "code": "PAU",
+      "state": "SP",
+      "color": "#18181B",
+      "secondaryColor": "#B91C1C",
+      "logo": "/logos/teams/paulista.svg"
+    },
+    {
+      "id": "paysandu",
+      "name": "Paysandu",
+      "shortName": "Paysandu",
+      "code": "PAY",
+      "state": "PA",
+      "color": "#0284C7",
+      "secondaryColor": "#FFFFFF",
+      "logo": "/logos/teams/paysandu.png"
+    },
+    {
+      "id": "ponte-preta",
+      "name": "Ponte Preta",
+      "shortName": "Ponte Preta",
+      "code": "PON",
+      "state": "SP",
+      "color": "#18181B",
+      "secondaryColor": "#E4E4E7",
+      "logo": "/logos/teams/ponte-preta.svg"
+    },
+    {
+      "id": "portuguesa",
+      "name": "Portuguesa",
+      "shortName": "Portuguesa",
+      "code": "POR",
+      "state": "SP",
+      "color": "#C8102E",
+      "secondaryColor": "#006B3F",
+      "logo": "/logos/teams/portuguesa.svg"
+    },
+    {
+      "id": "remo",
+      "name": "Remo",
+      "shortName": "Remo",
+      "code": "REM",
+      "state": "PA",
+      "color": "#1E3A8A",
+      "secondaryColor": "#FFFFFF",
+      "logo": "/logos/teams/remo.png"
+    },
+    {
+      "id": "salgueiro",
+      "name": "Salgueiro",
+      "shortName": "Salgueiro",
+      "code": "SAL",
+      "state": "PE",
+      "color": "#146C43",
+      "secondaryColor": "#FFFFFF",
+      "logo": "/logos/teams/salgueiro.png"
+    },
+    {
+      "id": "sampaio-correa",
+      "name": "Sampaio Corrêa",
+      "shortName": "Sampaio Corrêa",
+      "code": "SAM",
+      "state": "MA",
+      "color": "#146C43",
+      "secondaryColor": "#CA8A04",
+      "logo": "/logos/teams/sampaio-correa.svg"
+    },
+    {
+      "id": "santa-cruz",
+      "name": "Santa Cruz",
+      "shortName": "Santa Cruz",
+      "code": "STC",
+      "state": "PE",
+      "color": "#C8102E",
+      "secondaryColor": "#111827",
+      "logo": "/logos/teams/santa-cruz.svg"
+    },
+    {
+      "id": "santo-andre",
+      "name": "Santo André",
+      "shortName": "Santo André",
+      "code": "STA",
+      "state": "SP",
+      "color": "#005CA9",
+      "secondaryColor": "#FFFFFF",
+      "logo": "/logos/teams/santo-andre.png"
+    },
+    {
+      "id": "santos",
+      "name": "Santos",
+      "shortName": "Santos",
+      "code": "SAN",
+      "state": "SP",
+      "color": "#27272A",
+      "secondaryColor": "#FAFAFA",
+      "logo": "/logos/teams/santos.png"
+    },
+    {
+      "id": "sao-bento",
+      "name": "São Bento",
+      "shortName": "São Bento",
+      "code": "SBE",
+      "state": "SP",
+      "color": "#1D4ED8",
+      "secondaryColor": "#FFFFFF",
+      "logo": "/logos/teams/sao-bento.png"
+    },
+    {
+      "id": "sao-bernardo",
+      "name": "São Bernardo",
+      "shortName": "São Bernardo",
+      "code": "SBN",
+      "state": "SP",
+      "color": "#CA8A04",
+      "secondaryColor": "#18181B",
+      "logo": "/logos/teams/sao-bernardo.png"
+    },
+    {
+      "id": "sao-caetano",
+      "name": "São Caetano",
+      "shortName": "São Caetano",
+      "code": "SCA",
+      "state": "SP",
+      "color": "#005CA9",
+      "secondaryColor": "#FFFFFF",
+      "logo": "/logos/teams/sao-caetano.png"
+    },
+    {
+      "id": "sao-paulo",
+      "name": "São Paulo",
+      "shortName": "São Paulo",
+      "code": "SAO",
+      "state": "SP",
+      "color": "#D21F2B",
+      "secondaryColor": "#111827",
+      "logo": "/logos/teams/sao-paulo.svg"
+    },
+    {
+      "id": "sao-raimundo-am",
+      "name": "São Raimundo-AM",
+      "shortName": "São Raimundo",
+      "code": "SRA",
+      "state": "AM",
+      "color": "#1D4ED8",
+      "secondaryColor": "#FFFFFF",
+      "logo": "/logos/teams/sao-raimundo-am.png"
+    },
+    {
+      "id": "sport",
+      "name": "Sport",
+      "shortName": "Sport",
+      "code": "SPT",
+      "state": "PE",
+      "color": "#C8102E",
+      "secondaryColor": "#111827",
+      "logo": "/logos/teams/sport.svg"
+    },
+    {
+      "id": "tombense",
+      "name": "Tombense",
+      "shortName": "Tombense",
+      "code": "TOM",
+      "state": "MG",
+      "color": "#B91C1C",
+      "secondaryColor": "#FFFFFF",
+      "logo": "/logos/teams/tombense.png"
+    },
+    {
+      "id": "tupi",
+      "name": "Tupi",
+      "shortName": "Tupi",
+      "code": "TUP",
+      "state": "MG",
+      "color": "#18181B",
+      "secondaryColor": "#FFFFFF",
+      "logo": "/logos/teams/tupi.png"
+    },
+    {
+      "id": "vasco",
+      "name": "Vasco",
+      "shortName": "Vasco",
+      "code": "VAS",
+      "state": "RJ",
+      "color": "#18181B",
+      "secondaryColor": "#E4E4E7",
+      "logo": "/logos/teams/vasco.svg"
+    },
+    {
+      "id": "vila-nova",
+      "name": "Vila Nova",
+      "shortName": "Vila Nova",
+      "code": "VIL",
+      "state": "GO",
+      "color": "#B91C1C",
+      "secondaryColor": "#FFFFFF",
+      "logo": "/logos/teams/vila-nova.svg"
+    },
+    {
+      "id": "vitoria",
+      "name": "Vitória",
+      "shortName": "Vitória",
+      "code": "VIT",
+      "state": "BA",
+      "color": "#C8102E",
+      "secondaryColor": "#111827",
+      "logo": "/logos/teams/vitoria.svg"
+    },
+    {
+      "id": "volta-redonda",
+      "name": "Volta Redonda",
+      "shortName": "Volta Redonda",
+      "code": "VRE",
+      "state": "RJ",
+      "color": "#CA8A04",
+      "secondaryColor": "#18181B",
+      "logo": "/logos/teams/volta-redonda.svg"
+    }
+  ]
+}

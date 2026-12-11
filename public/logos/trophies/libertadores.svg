@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 320" fill="none">
+  <defs>
+    <linearGradient id="silverMain" x1="25" y1="60" x2="135" y2="160" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F1F2F4" />
+      <stop offset="32%" stop-color="#D5D8DE" />
+      <stop offset="68%" stop-color="#B0B5BE" />
+      <stop offset="100%" stop-color="#8A909B" />
+    </linearGradient>
+    <linearGradient id="silverBand" x1="20" y1="100" x2="140" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C8CCD4" />
+      <stop offset="45%" stop-color="#F7F8FA" />
+      <stop offset="100%" stop-color="#9EA4B0" />
+    </linearGradient>
+    <linearGradient id="silverStem" x1="56" y1="150" x2="104" y2="215" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EAECEF" />
+      <stop offset="50%" stop-color="#C2C6CF" />
+      <stop offset="100%" stop-color="#8F95A0" />
+    </linearGradient>
+    <linearGradient id="woodBase" x1="26" y1="220" x2="134" y2="305" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4A3222" />
+      <stop offset="45%" stop-color="#2E1D13" />
+      <stop offset="100%" stop-color="#1A100A" />
+    </linearGradient>
+    <linearGradient id="goldTrim" x1="30" y1="210" x2="130" y2="232" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E5C878" />
+      <stop offset="50%" stop-color="#C49E48" />
+      <stop offset="100%" stop-color="#96742B" />
+    </linearGradient>
+  </defs>
+
+  <!-- Footballer finial on top -->
+  <g fill="url(#silverStem)">
+    <circle cx="80" cy="14" r="5" />
+    <path d="M77 20 L84 20 L95 16 L96 19 L85 25 L84 37 L92 49 L87 51 L80 41 L73 51 L68 49 L75 37 L74 26 L66 32 L64 29 L73 21 Z" />
+    <circle cx="80" cy="49" r="3" />
+    <rect x="70" y="52" width="20" height="4" rx="1.5" />
+  </g>
+
+  <!-- Side stepped handles -->
+  <path d="M16 90 H29 V114 H16 V110 H21 V94 H16 Z" fill="url(#silverMain)" />
+  <path d="M23 93 H33 V111 H23 Z" fill="url(#silverBand)" />
+  <path d="M144 90 H131 V114 H144 V110 H139 V94 H144 Z" fill="url(#silverMain)" />
+  <path d="M137 93 H127 V111 H137 Z" fill="url(#silverBand)" />
+
+  <!-- Main globe -->
+  <circle cx="80" cy="102" r="48" fill="url(#silverMain)" />
+  <!-- Subtle specular highlight -->
+  <ellipse cx="64" cy="82" rx="14" ry="18" fill="#FFFFFF" fill-opacity="0.28" transform="rotate(-18 64 82)" />
+  <!-- Equator silver band -->
+  <rect x="31" y="95" width="98" height="14" rx="2" fill="url(#silverBand)" />
+  <line x1="32" y1="95.5" x2="128" y2="95.5" stroke="#8A909B" stroke-opacity="0.5" stroke-width="1" />
+  <line x1="32" y1="108.5" x2="128" y2="108.5" stroke="#8A909B" stroke-opacity="0.5" stroke-width="1" />
+
+  <!-- Collar below globe -->
+  <rect x="65" y="148" width="30" height="8" rx="2" fill="url(#silverBand)" />
+
+  <!-- Tapered silver stem -->
+  <path d="M67 156 H93 C93 182 99 200 112 212 H48 C61 200 67 182 67 156 Z" fill="url(#silverStem)" />
+  <ellipse cx="80" cy="212" rx="34" ry="4" fill="#D5D8DE" />
+
+  <!-- Upper tiered plinth -->
+  <rect x="40" y="214" width="80" height="10" rx="2" fill="url(#goldTrim)" />
+  <rect x="32" y="224" width="96" height="11" rx="2" fill="url(#woodBase)" />
+
+  <!-- Lower cylindrical wooden base with champion plaques -->
+  <path d="M26 235 H134 L138 302 C138 307 134 310 129 310 H31 C26 310 22 307 22 302 Z" fill="url(#woodBase)" />
+
+  <!-- Silver champion plaques (2 rows) -->
+  <g fill="#D5D8DE" fill-opacity="0.88">
+    <rect x="34" y="245" width="18" height="12" rx="2" />
+    <rect x="57" y="245" width="18" height="12" rx="2" />
+    <rect x="85" y="245" width="18" height="12" rx="2" />
+    <rect x="108" y="245" width="18" height="12" rx="2" />
+
+    <rect x="33" y="264" width="18" height="12" rx="2" />
+    <rect x="57" y="264" width="18" height="12" rx="2" />
+    <rect x="85" y="264" width="18" height="12" rx="2" />
+    <rect x="109" y="264" width="18" height="12" rx="2" />
+
+    <rect x="32" y="283" width="18" height="12" rx="2" />
+    <rect x="57" y="283" width="18" height="12" rx="2" />
+    <rect x="85" y="283" width="18" height="12" rx="2" />
+    <rect x="110" y="283" width="18" height="12" rx="2" />
+  </g>
+</svg>

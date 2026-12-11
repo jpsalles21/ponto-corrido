@@ -1,0 +1,340 @@
+{
+  "2006": [
+    {
+      "teamId": "flamengo",
+      "competition": "Copa do Brasil",
+      "stage": "libertadores",
+      "date": "2006-07-26",
+      "reason": "Campeão da Copa do Brasil 2006",
+      "fromRound": 14
+    },
+    {
+      "teamId": "internacional",
+      "competition": "Libertadores",
+      "stage": "libertadores",
+      "date": "2006-08-16",
+      "reason": "Campeão da Libertadores 2006",
+      "fromRound": 17
+    }
+  ],
+  "2007": [
+    {
+      "teamId": "fluminense",
+      "competition": "Copa do Brasil",
+      "stage": "libertadores",
+      "date": "2007-06-06",
+      "reason": "Campeão da Copa do Brasil 2007",
+      "fromRound": 5
+    }
+  ],
+  "2008": [
+    {
+      "teamId": "sport",
+      "competition": "Copa do Brasil",
+      "stage": "libertadores",
+      "date": "2008-06-11",
+      "reason": "Campeão da Copa do Brasil 2008",
+      "fromRound": 6
+    }
+  ],
+  "2009": [
+    {
+      "teamId": "corinthians",
+      "competition": "Copa do Brasil",
+      "stage": "libertadores",
+      "date": "2009-07-01",
+      "reason": "Campeão da Copa do Brasil 2009",
+      "fromRound": 9
+    }
+  ],
+  "2010": [
+    {
+      "teamId": "santos",
+      "competition": "Copa do Brasil",
+      "stage": "libertadores",
+      "date": "2010-08-04",
+      "reason": "Campeão da Copa do Brasil 2010",
+      "fromRound": 13
+    },
+    {
+      "teamId": "internacional",
+      "competition": "Libertadores",
+      "stage": "libertadores",
+      "date": "2010-08-18",
+      "reason": "Campeão da Libertadores 2010",
+      "fromRound": 15
+    }
+  ],
+  "2011": [
+    {
+      "teamId": "vasco",
+      "competition": "Copa do Brasil",
+      "stage": "libertadores",
+      "date": "2011-06-08",
+      "reason": "Campeão da Copa do Brasil 2011",
+      "fromRound": 4
+    },
+    {
+      "teamId": "santos",
+      "competition": "Libertadores",
+      "stage": "libertadores",
+      "date": "2011-06-22",
+      "reason": "Campeão da Libertadores 2011",
+      "fromRound": 6
+    }
+  ],
+  "2012": [
+    {
+      "teamId": "corinthians",
+      "competition": "Libertadores",
+      "stage": "libertadores",
+      "date": "2012-07-04",
+      "reason": "Campeão da Libertadores 2012",
+      "fromRound": 8
+    },
+    {
+      "teamId": "palmeiras",
+      "competition": "Copa do Brasil",
+      "stage": "libertadores",
+      "date": "2012-07-11",
+      "reason": "Campeão da Copa do Brasil 2012",
+      "fromRound": 9
+    },
+    {
+      "teamId": "sao-paulo",
+      "competition": "Sul-Americana",
+      "stage": "pre-libertadores",
+      "date": "2012-12-12",
+      "reason": "Campeão da Sul-Americana 2012",
+      "fromRound": 38
+    }
+  ],
+  "2013": [
+    {
+      "teamId": "atletico-mg",
+      "competition": "Libertadores",
+      "stage": "libertadores",
+      "date": "2013-07-24",
+      "reason": "Campeão da Libertadores 2013",
+      "fromRound": 9
+    },
+    {
+      "teamId": "flamengo",
+      "competition": "Copa do Brasil",
+      "stage": "libertadores",
+      "date": "2013-11-27",
+      "reason": "Campeão da Copa do Brasil 2013",
+      "fromRound": 37
+    }
+  ],
+  "2014": [
+    {
+      "teamId": "atletico-mg",
+      "competition": "Copa do Brasil",
+      "stage": "libertadores",
+      "date": "2014-11-26",
+      "reason": "Campeão da Copa do Brasil 2014",
+      "fromRound": 37
+    }
+  ],
+  "2015": [
+    {
+      "teamId": "palmeiras",
+      "competition": "Copa do Brasil",
+      "stage": "libertadores",
+      "date": "2015-12-02",
+      "reason": "Campeão da Copa do Brasil 2015",
+      "fromRound": 38
+    }
+  ],
+  "2016": [
+    {
+      "teamId": "chapecoense",
+      "competition": "Sul-Americana",
+      "stage": "libertadores",
+      "date": "2016-12-05",
+      "reason": "Campeã da Sul-Americana 2016",
+      "fromRound": 38
+    },
+    {
+      "teamId": "gremio",
+      "competition": "Copa do Brasil",
+      "stage": "libertadores",
+      "date": "2016-12-07",
+      "reason": "Campeão da Copa do Brasil 2016",
+      "fromRound": 38
+    }
+  ],
+  "2017": [
+    {
+      "teamId": "cruzeiro",
+      "competition": "Copa do Brasil",
+      "stage": "libertadores",
+      "date": "2017-09-27",
+      "reason": "Campeão da Copa do Brasil 2017",
+      "fromRound": 26
+    },
+    {
+      "teamId": "gremio",
+      "competition": "Libertadores",
+      "stage": "libertadores",
+      "date": "2017-11-29",
+      "reason": "Campeão da Libertadores 2017",
+      "fromRound": 38
+    }
+  ],
+  "2018": [
+    {
+      "teamId": "cruzeiro",
+      "competition": "Copa do Brasil",
+      "stage": "libertadores",
+      "date": "2018-10-17",
+      "reason": "Campeão da Copa do Brasil 2018",
+      "fromRound": 30
+    },
+    {
+      "teamId": "athletico-pr",
+      "competition": "Sul-Americana",
+      "stage": "libertadores",
+      "date": "2018-12-12",
+      "reason": "Campeão da Sul-Americana 2018",
+      "fromRound": 38
+    }
+  ],
+  "2019": [
+    {
+      "teamId": "athletico-pr",
+      "competition": "Copa do Brasil",
+      "stage": "libertadores",
+      "date": "2019-09-18",
+      "reason": "Campeão da Copa do Brasil 2019",
+      "fromRound": 20
+    },
+    {
+      "teamId": "flamengo",
+      "competition": "Libertadores",
+      "stage": "libertadores",
+      "date": "2019-11-23",
+      "reason": "Campeão da Libertadores 2019",
+      "fromRound": 34
+    }
+  ],
+  "2020": [
+    {
+      "teamId": "palmeiras",
+      "competition": "Libertadores",
+      "stage": "libertadores",
+      "date": "2021-01-30",
+      "reason": "Campeão da Libertadores 2020",
+      "fromRound": 33
+    }
+  ],
+  "2021": [
+    {
+      "teamId": "athletico-pr",
+      "competition": "Sul-Americana",
+      "stage": "libertadores",
+      "date": "2021-11-20",
+      "reason": "Campeão da Sul-Americana 2021",
+      "fromRound": 34
+    },
+    {
+      "teamId": "palmeiras",
+      "competition": "Libertadores",
+      "stage": "libertadores",
+      "date": "2021-11-27",
+      "reason": "Campeão da Libertadores 2021",
+      "fromRound": 35
+    },
+    {
+      "teamId": "atletico-mg",
+      "competition": "Copa do Brasil",
+      "stage": "libertadores",
+      "date": "2021-12-15",
+      "reason": "Campeão da Copa do Brasil 2021",
+      "fromRound": 38
+    }
+  ],
+  "2022": [
+    {
+      "teamId": "flamengo",
+      "competition": "Copa do Brasil",
+      "stage": "libertadores",
+      "date": "2022-10-19",
+      "reason": "Campeão da Copa do Brasil 2022 e Libertadores 2022",
+      "fromRound": 33
+    }
+  ],
+  "2023": [
+    {
+      "teamId": "sao-paulo",
+      "competition": "Copa do Brasil",
+      "stage": "libertadores",
+      "date": "2023-09-24",
+      "reason": "Campeão da Copa do Brasil 2023",
+      "fromRound": 25
+    },
+    {
+      "teamId": "fluminense",
+      "competition": "Libertadores",
+      "stage": "libertadores",
+      "date": "2023-11-04",
+      "reason": "Campeão da Libertadores 2023",
+      "fromRound": 32
+    }
+  ],
+  "2024": [
+    {
+      "teamId": "flamengo",
+      "competition": "Copa do Brasil",
+      "stage": "libertadores",
+      "date": "2024-11-10",
+      "reason": "Campeão da Copa do Brasil 2024",
+      "fromRound": 34
+    },
+    {
+      "teamId": "botafogo",
+      "competition": "Libertadores",
+      "stage": "libertadores",
+      "date": "2024-11-30",
+      "reason": "Campeão da Libertadores 2024",
+      "fromRound": 36
+    }
+  ],
+  "2025": [
+    {
+      "teamId": "flamengo",
+      "competition": "Libertadores",
+      "stage": "libertadores",
+      "date": "2025-11-29",
+      "reason": "Campeão da Libertadores 2025",
+      "fromRound": 36
+    },
+    {
+      "teamId": "corinthians",
+      "competition": "Copa do Brasil",
+      "stage": "libertadores",
+      "date": "2025-12-21",
+      "reason": "Campeão da Copa do Brasil 2025",
+      "fromRound": 38
+    }
+  ],
+  "2026": [
+    {
+      "teamId": "palmeiras",
+      "competition": "Libertadores",
+      "stage": "libertadores",
+      "date": "2026-11-28",
+      "reason": "Campeão da Libertadores 2026 e Copa do Brasil 2026",
+      "fromRound": 37
+    },
+    {
+      "teamId": "gremio",
+      "competition": "Copa do Brasil",
+      "stage": "libertadores",
+      "date": "2026-12-06",
+      "reason": "Vice-campeão da Copa do Brasil 2026",
+      "fromRound": 38
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "competitionId": "serie-b",
+  "seasons": [
+    {
+      "year": 2006,
+      "totalRounds": 38,
+      "teamsCount": 20,
+      "file": "2006.json"
+    },
+    {
+      "year": 2007,
+      "totalRounds": 38,
+      "teamsCount": 20,
+      "file": "2007.json"
+    },
+    {
+      "year": 2008,
+      "totalRounds": 38,
+      "teamsCount": 20,
+      "file": "2008.json"
+    },
+    {
+      "year": 2009,
+      "totalRounds": 38,
+      "teamsCount": 20,
+      "file": "2009.json"
+    },
+    {
+      "year": 2010,
+      "totalRounds": 38,
+      "teamsCount": 20,
+      "file": "2010.json"
+    },
+    {
+      "year": 2011,
+      "totalRounds": 38,
+      "teamsCount": 20,
+      "file": "2011.json"
+    },
+    {
+      "year": 2012,
+      "totalRounds": 38,
+      "teamsCount": 20,
+      "file": "2012.json"
+    },
+    {
+      "year": 2013,
+      "totalRounds": 38,
+      "teamsCount": 20,
+      "file": "2013.json"
+    },
+    {
+      "year": 2014,
+      "totalRounds": 38,
+      "teamsCount": 20,
+      "file": "2014.json"
+    },
+    {
+      "year": 2015,
+      "totalRounds": 38,
+      "teamsCount": 20,
+      "file": "2015.json"
+    },
+    {
+      "year": 2016,
+      "totalRounds": 38,
+      "teamsCount": 20,
+      "file": "2016.json"
+    },
+    {
+      "year": 2017,
+      "totalRounds": 38,
+      "teamsCount": 20,
+      "file": "2017.json"
+    },
+    {
+      "year": 2018,
+      "totalRounds": 38,
+      "teamsCount": 20,
+      "file": "2018.json"
+    },
+    {
+      "year": 2019,
+      "totalRounds": 38,
+      "teamsCount": 20,
+      "file": "2019.json"
+    },
+    {
+      "year": 2020,
+      "totalRounds": 38,
+      "teamsCount": 20,
+      "file": "2020.json"
+    },
+    {
+      "year": 2021,
+      "totalRounds": 38,
+      "teamsCount": 20,
+      "file": "2021.json"
+    },
+    {
+      "year": 2022,
+      "totalRounds": 38,
+      "teamsCount": 20,
+      "file": "2022.json"
+    },
+    {
+      "year": 2023,
+      "totalRounds": 38,
+      "teamsCount": 20,
+      "file": "2023.json"
+    },
+    {
+      "year": 2024,
+      "totalRounds": 38,
+      "teamsCount": 20,
+      "file": "2024.json"
+    },
+    {
+      "year": 2025,
+      "totalRounds": 38,
+      "teamsCount": 20,
+      "file": "2025.json"
+    },
+    {
+      "year": 2026,
+      "totalRounds": 40,
+      "teamsCount": 20,
+      "file": "2026.json"
+    }
+  ]
+}
