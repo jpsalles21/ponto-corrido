@@ -41,36 +41,71 @@ export function SeasonDetailDashboard({
   const champTeam = TEAMS_BY_ID[detail.champion.teamId];
   const runnerTeam = TEAMS_BY_ID[detail.runnerUp.teamId];
 
-  const awards = [
+  const awards: {
+    label: string;
+    team: (typeof TEAMS_BY_ID)[string] | undefined;
+    value: string;
+    tone?: "positive" | "negative" | "neutral";
+  }[] = [
     {
       label: "Melhor ataque",
       team: TEAMS_BY_ID[detail.bestAttack.teamId],
       value: `${detail.bestAttack.goalsFor} gols pró`,
+      tone: "positive",
     },
     {
       label: "Melhor defesa",
       team: TEAMS_BY_ID[detail.bestDefense.teamId],
       value: `${detail.bestDefense.goalsAgainst} gols sofridos`,
+      tone: "positive",
     },
     {
       label: "Melhor mandante",
       team: TEAMS_BY_ID[detail.bestHome.teamId],
       value: `${detail.bestHome.points} pts (${detail.bestHome.wins}V ${detail.bestHome.draws}E ${detail.bestHome.losses}D)`,
+      tone: "positive",
     },
     {
       label: "Melhor visitante",
       team: TEAMS_BY_ID[detail.bestAway.teamId],
       value: `${detail.bestAway.points} pts (${detail.bestAway.wins}V ${detail.bestAway.draws}E ${detail.bestAway.losses}D)`,
+      tone: "positive",
+    },
+    {
+      label: "Pior mandante",
+      team: TEAMS_BY_ID[detail.worstHome.teamId],
+      value: `${detail.worstHome.points} pts (${detail.worstHome.wins}V ${detail.worstHome.draws}E ${detail.worstHome.losses}D)`,
+      tone: "negative",
+    },
+    {
+      label: "Pior visitante",
+      team: TEAMS_BY_ID[detail.worstAway.teamId],
+      value: `${detail.worstAway.points} pts (${detail.worstAway.wins}V ${detail.worstAway.draws}E ${detail.worstAway.losses}D)`,
+      tone: "negative",
+    },
+    {
+      label: "Pior ataque",
+      team: TEAMS_BY_ID[detail.worstAttack.teamId],
+      value: `${detail.worstAttack.goalsFor} gols pró`,
+      tone: "negative",
+    },
+    {
+      label: "Defesa mais vazada",
+      team: TEAMS_BY_ID[detail.worstDefense.teamId],
+      value: `${detail.worstDefense.goalsAgainst} gols sofridos`,
+      tone: "negative",
     },
     {
       label: "Campeão do 1º turno",
       team: TEAMS_BY_ID[detail.firstHalfChampion.teamId],
       value: `${detail.firstHalfChampion.points} pts nas 19 primeiras`,
+      tone: "neutral",
     },
     {
       label: "Campeão do 2º turno",
       team: TEAMS_BY_ID[detail.secondHalfChampion.teamId],
       value: `${detail.secondHalfChampion.points} pts no returno`,
+      tone: "neutral",
     },
     ...(detail.cleanSheetsLeader
       ? [
@@ -78,6 +113,7 @@ export function SeasonDetailDashboard({
             label: "Mais jogos sem sofrer gol",
             team: TEAMS_BY_ID[detail.cleanSheetsLeader.teamId],
             value: `${detail.cleanSheetsLeader.count} partidas invicto na defesa`,
+            tone: "positive" as const,
           },
         ]
       : []),
@@ -87,6 +123,7 @@ export function SeasonDetailDashboard({
             label: "Mais disciplinado",
             team: TEAMS_BY_ID[detail.mostDisciplined.teamId],
             value: `${detail.mostDisciplined.yellowCards} CA · ${detail.mostDisciplined.redCards} CV`,
+            tone: "positive" as const,
           },
         ]
       : []),
@@ -96,6 +133,7 @@ export function SeasonDetailDashboard({
             label: "Mais cartões recebidos",
             team: TEAMS_BY_ID[detail.leastDisciplined.teamId],
             value: `${detail.leastDisciplined.yellowCards} CA · ${detail.leastDisciplined.redCards} CV`,
+            tone: "negative" as const,
           },
         ]
       : []),
@@ -308,7 +346,12 @@ export function SeasonDetailDashboard({
         <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-[#E6E3DB] bg-[#E6E3DB] sm:grid-cols-2 lg:grid-cols-3">
           {awards.map((a) => (
             <div key={a.label} className="bg-white p-4">
-              <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#8A877F]">
+              <span
+                className={cn(
+                  "font-mono text-[10px] uppercase tracking-[0.06em]",
+                  a.tone === "negative" ? "text-[#B91C1C]" : "text-[#8A877F]"
+                )}
+              >
                 {a.label}
               </span>
               {a.team && (

@@ -314,8 +314,12 @@ export interface SeasonDetailAnalytics {
   relegated: StandingRow[];
   bestAttack: StandingRow;
   bestDefense: StandingRow;
+  worstAttack: StandingRow;
+  worstDefense: StandingRow;
   bestHome: StandingRow;
   bestAway: StandingRow;
+  worstHome: StandingRow;
+  worstAway: StandingRow;
   firstHalfChampion: StandingRow;
   secondHalfChampion: StandingRow;
   biggestWin: BiggestMatchRecord | null;
@@ -349,6 +353,26 @@ export interface CompetitionSeasonRow {
   topFourIds: string[];
 }
 
+export interface StateClubContribution {
+  teamId: string;
+  participations: number;
+  points: number;
+  avgPointsPerSeason: number;
+  played: number;
+  wins: number;
+  draws: number;
+  losses: number;
+  goalsFor: number;
+  goalsAgainst: number;
+  goalDiff: number;
+  efficiency: number;
+  avgPosition: number;
+  titles: number;
+  g4Count: number;
+  z4Count: number;
+  shareOfStatePoints: number;
+}
+
 export interface StateRankingRow {
   state: string;
   clubsCount: number;
@@ -370,6 +394,7 @@ export interface StateRankingRow {
   g4Count: number;
   z4Count: number;
   topClubId: string;
+  clubs: StateClubContribution[];
 }
 
 export interface SeasonClubRecord {
@@ -410,6 +435,29 @@ export interface CompetitionAnalytics {
   topDefensesSingleSeason: SeasonClubRecord[];
   topAttacksSingleSeason: SeasonClubRecord[];
   topPointsSingleSeason: SeasonClubRecord[];
+  worstPointsSingleSeason: SeasonClubRecord[];
+  worstDefensesSingleSeason: SeasonClubRecord[];
+  worstAttacksSingleSeason: SeasonClubRecord[];
+  topHomeSingleSeason: SeasonClubRecord[];
+  topAwaySingleSeason: SeasonClubRecord[];
+  worstHomeSingleSeason: SeasonClubRecord[];
+  worstAwaySingleSeason: SeasonClubRecord[];
+  topHomeAllTime: {
+    teamId: string;
+    seasonsPlayed: number;
+    points: number;
+    wins: number;
+    played: number;
+    efficiency: number;
+  }[];
+  topAwayAllTime: {
+    teamId: string;
+    seasonsPlayed: number;
+    points: number;
+    wins: number;
+    played: number;
+    efficiency: number;
+  }[];
   topDefensesAllTime: {
     teamId: string;
     seasonsPlayed: number;

@@ -38,6 +38,12 @@ const MIN_SEASONS_OPTIONS = [
   { value: 15, label: "Mín. 15 temporadas" },
 ];
 
+const VENUE_OPTIONS: SegmentedOption<"all" | "home" | "away">[] = [
+  { value: "all", label: "Geral" },
+  { value: "home", label: "Mandante" },
+  { value: "away", label: "Visitante" },
+];
+
 export function HistoricalRanking() {
   const competitions = useMemo(() => getCompetitions(), []);
   const [competitionId, setCompetitionId] = useState<string>("serie-a");
@@ -48,6 +54,7 @@ export function HistoricalRanking() {
   const maxYear = allYears[allYears.length - 1] ?? 2026;
 
   const [viewMode, setViewMode] = useState<"clubs" | "states">("clubs");
+  const [venue, setVenue] = useState<"all" | "home" | "away">("all");
   const [fromYear, setFromYear] = useState<number>(minYear);
   const [toYear, setToYear] = useState<number>(maxYear);
   const [minSeasons, setMinSeasons] = useState<number>(1);
@@ -66,7 +73,7 @@ export function HistoricalRanking() {
   );
 
   const ranking = useMemo(() => {
-    const raw = computeAllTimeRanking(allSeasons, { fromYear, toYear });
+    const raw = computeAllTimeRanking(allSeasons, { fromYear, toYear, venue });
     const q = searchQuery.trim().toLowerCase();
     const filtered = raw.filter((r) => {
       if (r.seasonsPlayed < minSeasons) return false;
@@ -86,11 +93,11 @@ export function HistoricalRanking() {
       const diff = a[sortField] - b[sortField];
       return sortAsc ? diff : -diff;
     });
-  }, [allSeasons, fromYear, toYear, minSeasons, searchQuery, sortField, sortAsc]);
+  }, [allSeasons, fromYear, toYear, venue, minSeasons, searchQuery, sortField, sortAsc]);
 
   const stateRanking = useMemo(
-    () => computeStateRankings(allSeasons, { fromYear, toYear }),
-    [allSeasons, fromYear, toYear]
+    () => computeStateRankings(allSeasons, { fromYear, toYear, venue }),
+    [allSeasons, fromYear, toYear, venue]
   );
 
   const handleSort = (field: SortField) => {
@@ -266,6 +273,13 @@ export function HistoricalRanking() {
             ariaLabel="Mínimo de temporadas"
             align="right"
             compact
+          />
+
+          <SegmentedControl
+            options={VENUE_OPTIONS}
+            value={venue}
+            onChange={setVenue}
+            layoutId="hist-venue-pill"
           />
         </div>
 

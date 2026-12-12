@@ -1071,9 +1071,9 @@ export function computeClubBiggestWin(
 
 export function computeAllTimeRanking(
   seasons: SeasonData[],
-  options: { fromYear?: number; toYear?: number } = {}
+  options: { fromYear?: number; toYear?: number; venue?: "all" | "home" | "away" } = {}
 ): AllTimeRankingRow[] {
-  const { fromYear, toYear } = options;
+  const { fromYear, toYear, venue = "all" } = options;
   const filtered = seasons.filter((s) => {
     if (fromYear && s.year < fromYear) return false;
     if (toYear && s.year > toYear) return false;
@@ -1087,7 +1087,7 @@ export function computeAllTimeRanking(
 
   const rows: Omit<AllTimeRankingRow, "rank">[] = [];
   for (const teamId of teamIds) {
-    const analytics = computeClubAnalytics(teamId, filtered);
+    const analytics = computeClubAnalytics(teamId, filtered, { venue });
     if (analytics.seasonsPlayed === 0) continue;
     rows.push({
       teamId,
@@ -1226,6 +1226,12 @@ export function computeSeasonDetail(season: SeasonData): SeasonDetailAnalytics {
   const bestDefense = [...finalStandings].sort(
     (a, b) => a.goalsAgainst - b.goalsAgainst || a.position - b.position
   )[0];
+  const worstAttack = [...finalStandings].sort(
+    (a, b) => a.goalsFor - b.goalsFor || b.position - a.position
+  )[0];
+  const worstDefense = [...finalStandings].sort(
+    (a, b) => b.goalsAgainst - a.goalsAgainst || b.position - a.position
+  )[0];
 
   const cardScore = (r: StandingRow) => r.redCards * 3 + r.yellowCards;
   const mostDisciplined = hasCardData
@@ -1264,8 +1270,12 @@ export function computeSeasonDetail(season: SeasonData): SeasonDetailAnalytics {
     relegated: finalStandings.slice(16, 20),
     bestAttack,
     bestDefense,
+    worstAttack,
+    worstDefense,
     bestHome: homeTable[0],
     bestAway: awayTable[0],
+    worstHome: homeTable[homeTable.length - 1],
+    worstAway: awayTable[awayTable.length - 1],
     firstHalfChampion: firstHalf[0],
     secondHalfChampion: secondHalf[0],
     biggestWin,
@@ -1318,9 +1328,34 @@ export function computeCompetitionAnalytics(
   const allSingleDefenses: SeasonClubRecord[] = [];
   const allSingleAttacks: SeasonClubRecord[] = [];
   const allSinglePoints: SeasonClubRecord[] = [];
+  const allSingleHome: SeasonClubRecord[] = [];
+  const allSingleAway: SeasonClubRecord[] = [];
 
   for (const s of seasons) {
     const detail = computeSeasonDetail(s);
+    const homeTable = computeStandings(s, s.totalRounds, "home");
+    const awayTable = computeStandings(s, s.totalRounds, "away");
+    const finalPosByTeam = new Map<string, number>();
+    for (const r of detail.finalStandings) finalPosByTeam.set(r.teamId, r.position);
+
+    for (const row of homeTable) {
+      allSingleHome.push({
+        teamId: row.teamId,
+        year: s.year,
+        value: row.points,
+        secondary: `${row.wins}V ${row.draws}E ${row.losses}D · ${row.efficiency.toFixed(0)}%`,
+        position: finalPosByTeam.get(row.teamId) ?? row.position,
+      });
+    }
+    for (const row of awayTable) {
+      allSingleAway.push({
+        teamId: row.teamId,
+        year: s.year,
+        value: row.points,
+        secondary: `${row.wins}V ${row.draws}E ${row.losses}D · ${row.efficiency.toFixed(0)}%`,
+        position: finalPosByTeam.get(row.teamId) ?? row.position,
+      });
+    }
     totalMatches += detail.totalMatches;
     totalGoals += detail.totalGoals;
     if (detail.hasCardData) {
@@ -1477,11 +1512,64 @@ export function computeCompetitionAnalytics(
   const topPointsSingleSeason = [...allSinglePoints]
     .sort((a, b) => b.value - a.value || a.position - b.position || b.year - a.year)
     .slice(0, 10);
+  const worstPointsSingleSeason = [...allSinglePoints]
+    .sort((a, b) => a.value - b.value || b.position - a.position || b.year - a.year)
+    .slice(0, 10);
+  const worstDefensesSingleSeason = [...allSingleDefenses]
+    .sort((a, b) => b.value - a.value || b.position - a.position || b.year - a.year)
+    .slice(0, 10);
+  const worstAttacksSingleSeason = [...allSingleAttacks]
+    .sort((a, b) => a.value - b.value || b.position - a.position || b.year - a.year)
+    .slice(0, 10);
+  const topHomeSingleSeason = [...allSingleHome]
+    .sort((a, b) => b.value - a.value || a.position - b.position || b.year - a.year)
+    .slice(0, 10);
+  const topAwaySingleSeason = [...allSingleAway]
+    .sort((a, b) => b.value - a.value || a.position - b.position || b.year - a.year)
+    .slice(0, 10);
+  const worstHomeSingleSeason = [...allSingleHome]
+    .sort((a, b) => a.value - b.value || b.position - a.position || b.year - a.year)
+    .slice(0, 10);
+  const worstAwaySingleSeason = [...allSingleAway]
+    .sort((a, b) => a.value - b.value || b.position - a.position || b.year - a.year)
+    .slice(0, 10);
 
-  // All-time club rankings for defense, attack, and clean sheets
+  // All-time club rankings for defense, attack, home/away, and clean sheets
   const clubIds = new Set<string>();
   for (const s of seasons) for (const t of s.teams) clubIds.add(t);
   const clubAnalyticsList = Array.from(clubIds).map((id) => computeClubAnalytics(id, seasons));
+  const clubHomeList = Array.from(clubIds).map((id) =>
+    computeClubAnalytics(id, seasons, { venue: "home" })
+  );
+  const clubAwayList = Array.from(clubIds).map((id) =>
+    computeClubAnalytics(id, seasons, { venue: "away" })
+  );
+
+  const topHomeAllTime = clubHomeList
+    .filter((c) => c.seasonsPlayed >= 5)
+    .sort((a, b) => b.efficiency - a.efficiency || b.points - a.points)
+    .slice(0, 10)
+    .map((c) => ({
+      teamId: c.teamId,
+      seasonsPlayed: c.seasonsPlayed,
+      points: c.points,
+      wins: c.wins,
+      played: c.matches,
+      efficiency: c.efficiency,
+    }));
+
+  const topAwayAllTime = clubAwayList
+    .filter((c) => c.seasonsPlayed >= 5)
+    .sort((a, b) => b.efficiency - a.efficiency || b.points - a.points)
+    .slice(0, 10)
+    .map((c) => ({
+      teamId: c.teamId,
+      seasonsPlayed: c.seasonsPlayed,
+      points: c.points,
+      wins: c.wins,
+      played: c.matches,
+      efficiency: c.efficiency,
+    }));
 
   const topDefensesAllTime = clubAnalyticsList
     .filter((c) => c.seasonsPlayed >= 5)
@@ -1548,6 +1636,15 @@ export function computeCompetitionAnalytics(
     topDefensesSingleSeason,
     topAttacksSingleSeason,
     topPointsSingleSeason,
+    worstPointsSingleSeason,
+    worstDefensesSingleSeason,
+    worstAttacksSingleSeason,
+    topHomeSingleSeason,
+    topAwaySingleSeason,
+    worstHomeSingleSeason,
+    worstAwaySingleSeason,
+    topHomeAllTime,
+    topAwayAllTime,
     topDefensesAllTime,
     topAttacksAllTime,
     topCleanSheetsAllTime,
@@ -1558,20 +1655,20 @@ export function computeCompetitionAnalytics(
 
 export function computeStateRankings(
   seasons: SeasonData[],
-  options: { fromYear?: number; toYear?: number } = {}
+  options: { fromYear?: number; toYear?: number; venue?: "all" | "home" | "away" } = {}
 ): StateRankingRow[] {
-  const { fromYear, toYear } = options;
+  const { fromYear, toYear, venue = "all" } = options;
   const filtered = seasons.filter((s) => {
     if (fromYear && s.year < fromYear) return false;
     if (toYear && s.year > toYear) return false;
     return true;
   });
 
-  const allClubs = computeAllTimeRanking(filtered);
+  const allClubs = computeAllTimeRanking(filtered, { venue });
   const byState = new Map<
     string,
     {
-      clubs: Set<string>;
+      clubRows: AllTimeRankingRow[];
       participations: number;
       played: number;
       wins: number;
@@ -1595,7 +1692,7 @@ export function computeStateRankings(
     const uf = team.state;
     if (!byState.has(uf)) {
       byState.set(uf, {
-        clubs: new Set(),
+        clubRows: [],
         participations: 0,
         played: 0,
         wins: 0,
@@ -1613,7 +1710,7 @@ export function computeStateRankings(
       });
     }
     const st = byState.get(uf)!;
-    st.clubs.add(club.teamId);
+    st.clubRows.push(club);
     st.participations += club.seasonsPlayed;
     st.played += club.played;
     st.wins += club.wins;
@@ -1635,7 +1732,7 @@ export function computeStateRankings(
   return Array.from(byState.entries())
     .map(([state, st]) => ({
       state,
-      clubsCount: st.clubs.size,
+      clubsCount: st.clubRows.length,
       participations: st.participations,
       played: st.played,
       wins: st.wins,
@@ -1654,6 +1751,27 @@ export function computeStateRankings(
       g4Count: st.g4Count,
       z4Count: st.z4Count,
       topClubId: st.topClubId,
+      clubs: st.clubRows
+        .sort((a, b) => b.points - a.points || b.seasonsPlayed - a.seasonsPlayed)
+        .map((c) => ({
+          teamId: c.teamId,
+          participations: c.seasonsPlayed,
+          points: c.points,
+          avgPointsPerSeason: c.avgPointsPerSeason,
+          played: c.played,
+          wins: c.wins,
+          draws: c.draws,
+          losses: c.losses,
+          goalsFor: c.goalsFor,
+          goalsAgainst: c.goalsAgainst,
+          goalDiff: c.goalDiff,
+          efficiency: c.efficiency,
+          avgPosition: c.avgPosition,
+          titles: c.titles,
+          g4Count: c.g4Count,
+          z4Count: c.z4Count,
+          shareOfStatePoints: st.points > 0 ? (c.points / st.points) * 100 : 0,
+        })),
     }))
     .sort((a, b) => b.avgPointsPerParticipation - a.avgPointsPerParticipation || b.points - a.points);
 }

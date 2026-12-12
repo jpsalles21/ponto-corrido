@@ -9,10 +9,19 @@ import { computeCompetitionAnalytics } from "@/lib/standings";
 import type { Competition } from "@/lib/types";
 import { cn, formatDateBR, formatDecimal } from "@/lib/utils";
 import { ClubBadge } from "./ClubBadge";
+import { SegmentedControl, type SegmentedOption } from "./SegmentedControl";
 import { StandingsModal } from "./StandingsModal";
 import { StateRankingTable } from "./StateRankingTable";
 
 type CompTab = "overview" | "states" | "rankings" | "seasons";
+type RankingCategory = "all" | "venue" | "goals" | "extremes";
+
+const RANKING_CATEGORY_OPTIONS: SegmentedOption<RankingCategory>[] = [
+  { value: "all", label: "Todos" },
+  { value: "venue", label: "Mandante & Visitante" },
+  { value: "goals", label: "Ataque & Defesa" },
+  { value: "extremes", label: "Pontos & Extremos" },
+];
 
 interface CompetitionDashboardProps {
   competition: Competition;
@@ -26,6 +35,7 @@ export function CompetitionDashboard({ competition }: CompetitionDashboardProps)
   );
   const [modalYear, setModalYear] = useState<number | null>(null);
   const [activeTab, setActiveTab] = useState<CompTab>("overview");
+  const [rankingCat, setRankingCat] = useState<RankingCategory>("all");
 
   const bestCampTeam = TEAMS_BY_ID[analytics.bestCampaign.teamId];
   const worstCampTeam = TEAMS_BY_ID[analytics.worstCampaign.teamId];
@@ -550,241 +560,640 @@ export function CompetitionDashboard({ competition }: CompetitionDashboardProps)
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.16 }}
-            className="grid grid-cols-1 gap-6 lg:grid-cols-2"
+            className="space-y-5"
           >
-            {/* 1. Top 10 Defesas Menos Vazadas (1 edição) */}
-            <section className="overflow-hidden rounded-lg border border-[#E6E3DB] bg-white">
-              <div className="border-b border-[#E6E3DB] bg-[#F7F6F2] px-4 py-3">
-                <h3 className="font-serif text-[18px] font-medium text-[#141413]">
-                  Defesas menos vazadas (1 edição)
-                </h3>
-                <p className="font-mono text-[10.5px] text-[#8A877F]">
-                  Menos gols sofridos em uma única temporada
+            {/* Category Filter Bar */}
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E6E3DB] bg-white px-4 py-3">
+              <div>
+                <span className="font-mono block text-[10px] uppercase tracking-[0.08em] text-[#8A877F]">
+                  Hall da Fama · {competition.shortName}
+                </span>
+                <p className="text-[12.5px] text-[#66645E]">
+                  Top 10 melhores e piores marcas da era dos pontos corridos ({competition.fromYear}–
+                  {competition.toYear}).
                 </p>
               </div>
-              <div className="divide-y divide-[#EFECE5]">
-                {analytics.topDefensesSingleSeason.map((rec, i) => {
-                  const t = TEAMS_BY_ID[rec.teamId];
-                  if (!t) return null;
-                  return (
-                    <Link
-                      key={`${rec.teamId}-${rec.year}-${i}`}
-                      href={`/campeonatos/${competition.id}/${rec.year}`}
-                      className="flex items-center justify-between px-4 py-2.5 text-[13px] hover:bg-[#FAF9F6]"
-                    >
-                      <span className="flex items-center gap-2.5">
-                        <span className="font-mono w-5 text-[11.5px] text-[#8A877F]">
-                          {i + 1}º
-                        </span>
-                        <ClubBadge team={t} size="xs" />
-                        <span className="font-medium text-[#141413]">{t.shortName}</span>
-                        <span className="font-mono text-[11px] text-[#8A877F]">
-                          {rec.year} ({rec.position}º)
-                        </span>
-                      </span>
-                      <span className="font-mono tabular-nums text-[12.5px] font-semibold text-[#146C43]">
-                        {rec.value} GC
-                      </span>
-                    </Link>
-                  );
-                })}
-              </div>
-            </section>
+              <SegmentedControl
+                options={RANKING_CATEGORY_OPTIONS}
+                value={rankingCat}
+                onChange={setRankingCat}
+                layoutId="comp-ranking-cat"
+              />
+            </div>
 
-            {/* 2. Top 10 Ataques Mais Goleadores (1 edição) */}
-            <section className="overflow-hidden rounded-lg border border-[#E6E3DB] bg-white">
-              <div className="border-b border-[#E6E3DB] bg-[#F7F6F2] px-4 py-3">
-                <h3 className="font-serif text-[18px] font-medium text-[#141413]">
-                  Melhores ataques (1 edição)
-                </h3>
-                <p className="font-mono text-[10.5px] text-[#8A877F]">
-                  Mais gols marcados em uma única temporada
-                </p>
-              </div>
-              <div className="divide-y divide-[#EFECE5]">
-                {analytics.topAttacksSingleSeason.map((rec, i) => {
-                  const t = TEAMS_BY_ID[rec.teamId];
-                  if (!t) return null;
-                  return (
-                    <Link
-                      key={`${rec.teamId}-${rec.year}-${i}`}
-                      href={`/campeonatos/${competition.id}/${rec.year}`}
-                      className="flex items-center justify-between px-4 py-2.5 text-[13px] hover:bg-[#FAF9F6]"
-                    >
-                      <span className="flex items-center gap-2.5">
-                        <span className="font-mono w-5 text-[11.5px] text-[#8A877F]">
-                          {i + 1}º
-                        </span>
-                        <ClubBadge team={t} size="xs" />
-                        <span className="font-medium text-[#141413]">{t.shortName}</span>
-                        <span className="font-mono text-[11px] text-[#8A877F]">
-                          {rec.year} ({rec.position}º)
-                        </span>
-                      </span>
-                      <span className="font-mono tabular-nums text-[12.5px] font-semibold text-[#141413]">
-                        {rec.value} GP
-                      </span>
-                    </Link>
-                  );
-                })}
-              </div>
-            </section>
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+              {/* ---- MANDANTE & VISITANTE ---- */}
+              {(rankingCat === "all" || rankingCat === "venue") && (
+                <>
+                  {/* Melhores Mandantes (1 edição) */}
+                  <section className="overflow-hidden rounded-xl border border-[#E6E3DB] bg-white">
+                    <div className="border-b border-[#E6E3DB] bg-[#F7F6F2] px-4 py-3">
+                      <h3 className="font-serif text-[18px] font-medium text-[#141413]">
+                        Melhores mandantes (1 edição)
+                      </h3>
+                      <p className="font-mono text-[10.5px] text-[#8A877F]">
+                        Maior pontuação jogando em casa numa temporada
+                      </p>
+                    </div>
+                    <div className="divide-y divide-[#EFECE5]">
+                      {analytics.topHomeSingleSeason.map((rec, i) => {
+                        const t = TEAMS_BY_ID[rec.teamId];
+                        if (!t) return null;
+                        return (
+                          <Link
+                            key={`th-${rec.teamId}-${rec.year}-${i}`}
+                            href={`/campeonatos/${competition.id}/${rec.year}`}
+                            className="flex items-center justify-between gap-2 px-4 py-2.5 text-[13px] transition-colors hover:bg-[#FAF9F6]"
+                          >
+                            <span className="flex min-w-0 items-center gap-2.5">
+                              <span className="font-mono w-5 shrink-0 text-[11.5px] text-[#8A877F]">
+                                {i + 1}º
+                              </span>
+                              <ClubBadge team={t} size="xs" />
+                              <span className="truncate font-medium text-[#141413]">
+                                {t.shortName}
+                              </span>
+                              <span className="font-mono truncate text-[11px] text-[#8A877F]">
+                                {rec.year} · {rec.secondary}
+                              </span>
+                            </span>
+                            <span className="font-mono tabular-nums shrink-0 text-[12.5px] font-semibold text-[#146C43]">
+                              {rec.value} pts
+                            </span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </section>
 
-            {/* 3. Top 10 Maiores Pontuações (1 edição) */}
-            <section className="overflow-hidden rounded-lg border border-[#E6E3DB] bg-white">
-              <div className="border-b border-[#E6E3DB] bg-[#F7F6F2] px-4 py-3">
-                <h3 className="font-serif text-[18px] font-medium text-[#141413]">
-                  Maiores pontuações (1 edição)
-                </h3>
-                <p className="font-mono text-[10.5px] text-[#8A877F]">
-                  Recordes de pontos nos pontos corridos
-                </p>
-              </div>
-              <div className="divide-y divide-[#EFECE5]">
-                {analytics.topPointsSingleSeason.map((rec, i) => {
-                  const t = TEAMS_BY_ID[rec.teamId];
-                  if (!t) return null;
-                  return (
-                    <Link
-                      key={`${rec.teamId}-${rec.year}-${i}`}
-                      href={`/campeonatos/${competition.id}/${rec.year}`}
-                      className="flex items-center justify-between px-4 py-2.5 text-[13px] hover:bg-[#FAF9F6]"
-                    >
-                      <span className="flex items-center gap-2.5">
-                        <span className="font-mono w-5 text-[11.5px] text-[#8A877F]">
-                          {i + 1}º
-                        </span>
-                        <ClubBadge team={t} size="xs" />
-                        <span className="font-medium text-[#141413]">{t.shortName}</span>
-                        <span className="font-mono text-[11px] text-[#8A877F]">
-                          {rec.year} · {rec.secondary}
-                        </span>
-                      </span>
-                      <span className="font-mono tabular-nums text-[12.5px] font-semibold text-[#92400E]">
-                        {rec.value} pts
-                      </span>
-                    </Link>
-                  );
-                })}
-              </div>
-            </section>
+                  {/* Melhores Visitantes (1 edição) */}
+                  <section className="overflow-hidden rounded-xl border border-[#E6E3DB] bg-white">
+                    <div className="border-b border-[#E6E3DB] bg-[#F7F6F2] px-4 py-3">
+                      <h3 className="font-serif text-[18px] font-medium text-[#141413]">
+                        Melhores visitantes (1 edição)
+                      </h3>
+                      <p className="font-mono text-[10.5px] text-[#8A877F]">
+                        Maior pontuação jogando fora de casa numa temporada
+                      </p>
+                    </div>
+                    <div className="divide-y divide-[#EFECE5]">
+                      {analytics.topAwaySingleSeason.map((rec, i) => {
+                        const t = TEAMS_BY_ID[rec.teamId];
+                        if (!t) return null;
+                        return (
+                          <Link
+                            key={`ta-${rec.teamId}-${rec.year}-${i}`}
+                            href={`/campeonatos/${competition.id}/${rec.year}`}
+                            className="flex items-center justify-between gap-2 px-4 py-2.5 text-[13px] transition-colors hover:bg-[#FAF9F6]"
+                          >
+                            <span className="flex min-w-0 items-center gap-2.5">
+                              <span className="font-mono w-5 shrink-0 text-[11.5px] text-[#8A877F]">
+                                {i + 1}º
+                              </span>
+                              <ClubBadge team={t} size="xs" />
+                              <span className="truncate font-medium text-[#141413]">
+                                {t.shortName}
+                              </span>
+                              <span className="font-mono truncate text-[11px] text-[#8A877F]">
+                                {rec.year} · {rec.secondary}
+                              </span>
+                            </span>
+                            <span className="font-mono tabular-nums shrink-0 text-[12.5px] font-semibold text-[#146C43]">
+                              {rec.value} pts
+                            </span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </section>
 
-            {/* 4. Top 10 Defesas Históricas por Clube (média GC/jogo, mín. 5 temp.) */}
-            <section className="overflow-hidden rounded-lg border border-[#E6E3DB] bg-white">
-              <div className="border-b border-[#E6E3DB] bg-[#F7F6F2] px-4 py-3">
-                <h3 className="font-serif text-[18px] font-medium text-[#141413]">
-                  Melhores defesas por clube (média)
-                </h3>
-                <p className="font-mono text-[10.5px] text-[#8A877F]">
-                  Menor média de gols sofridos por jogo · mín. 5 temporadas
-                </p>
-              </div>
-              <div className="divide-y divide-[#EFECE5]">
-                {analytics.topDefensesAllTime.map((rec, i) => {
-                  const t = TEAMS_BY_ID[rec.teamId];
-                  if (!t) return null;
-                  return (
-                    <Link
-                      key={rec.teamId}
-                      href={`/times/${rec.teamId}?divisao=${competition.id}`}
-                      className="flex items-center justify-between px-4 py-2.5 text-[13px] hover:bg-[#FAF9F6]"
-                    >
-                      <span className="flex items-center gap-2.5">
-                        <span className="font-mono w-5 text-[11.5px] text-[#8A877F]">
-                          {i + 1}º
-                        </span>
-                        <ClubBadge team={t} size="xs" />
-                        <span className="font-medium text-[#141413]">{t.shortName}</span>
-                        <span className="font-mono text-[11px] text-[#8A877F]">
-                          {rec.seasonsPlayed} temp. ({rec.goalsAgainst} GC)
-                        </span>
-                      </span>
-                      <span className="font-mono tabular-nums text-[12.5px] font-semibold text-[#146C43]">
-                        {formatDecimal(rec.avgGoalsAgainstPerMatch, 2)}/J
-                      </span>
-                    </Link>
-                  );
-                })}
-              </div>
-            </section>
+                  {/* Piores Mandantes (1 edição) */}
+                  <section className="overflow-hidden rounded-xl border border-[#E6E3DB] bg-white">
+                    <div className="border-b border-[#E6E3DB] bg-[#F7F6F2] px-4 py-3">
+                      <h3 className="font-serif text-[18px] font-medium text-[#141413]">
+                        Piores mandantes (1 edição)
+                      </h3>
+                      <p className="font-mono text-[10.5px] text-[#8A877F]">
+                        Menor pontuação jogando em casa numa temporada
+                      </p>
+                    </div>
+                    <div className="divide-y divide-[#EFECE5]">
+                      {analytics.worstHomeSingleSeason.map((rec, i) => {
+                        const t = TEAMS_BY_ID[rec.teamId];
+                        if (!t) return null;
+                        return (
+                          <Link
+                            key={`wh-${rec.teamId}-${rec.year}-${i}`}
+                            href={`/campeonatos/${competition.id}/${rec.year}`}
+                            className="flex items-center justify-between gap-2 px-4 py-2.5 text-[13px] transition-colors hover:bg-[#FAF9F6]"
+                          >
+                            <span className="flex min-w-0 items-center gap-2.5">
+                              <span className="font-mono w-5 shrink-0 text-[11.5px] text-[#8A877F]">
+                                {i + 1}º
+                              </span>
+                              <ClubBadge team={t} size="xs" />
+                              <span className="truncate font-medium text-[#141413]">
+                                {t.shortName}
+                              </span>
+                              <span className="font-mono truncate text-[11px] text-[#8A877F]">
+                                {rec.year} · {rec.secondary}
+                              </span>
+                            </span>
+                            <span className="font-mono tabular-nums shrink-0 text-[12.5px] font-semibold text-[#B91C1C]">
+                              {rec.value} pts
+                            </span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </section>
 
-            {/* 5. Top 10 Maiores Ataques por Clube (Total GP) */}
-            <section className="overflow-hidden rounded-lg border border-[#E6E3DB] bg-white">
-              <div className="border-b border-[#E6E3DB] bg-[#F7F6F2] px-4 py-3">
-                <h3 className="font-serif text-[18px] font-medium text-[#141413]">
-                  Maiores ataques acumulados
-                </h3>
-                <p className="font-mono text-[10.5px] text-[#8A877F]">
-                  Total de gols marcados no período ({competition.fromYear}–{competition.toYear})
-                </p>
-              </div>
-              <div className="divide-y divide-[#EFECE5]">
-                {analytics.topAttacksAllTime.map((rec, i) => {
-                  const t = TEAMS_BY_ID[rec.teamId];
-                  if (!t) return null;
-                  return (
-                    <Link
-                      key={rec.teamId}
-                      href={`/times/${rec.teamId}?divisao=${competition.id}`}
-                      className="flex items-center justify-between px-4 py-2.5 text-[13px] hover:bg-[#FAF9F6]"
-                    >
-                      <span className="flex items-center gap-2.5">
-                        <span className="font-mono w-5 text-[11.5px] text-[#8A877F]">
-                          {i + 1}º
-                        </span>
-                        <ClubBadge team={t} size="xs" />
-                        <span className="font-medium text-[#141413]">{t.shortName}</span>
-                        <span className="font-mono text-[11px] text-[#8A877F]">
-                          {formatDecimal(rec.avgGoalsForPerMatch, 2)}/J
-                        </span>
-                      </span>
-                      <span className="font-mono tabular-nums text-[12.5px] font-semibold text-[#141413]">
-                        {rec.goalsFor.toLocaleString("pt-BR")} gols
-                      </span>
-                    </Link>
-                  );
-                })}
-              </div>
-            </section>
+                  {/* Piores Visitantes (1 edição) */}
+                  <section className="overflow-hidden rounded-xl border border-[#E6E3DB] bg-white">
+                    <div className="border-b border-[#E6E3DB] bg-[#F7F6F2] px-4 py-3">
+                      <h3 className="font-serif text-[18px] font-medium text-[#141413]">
+                        Piores visitantes (1 edição)
+                      </h3>
+                      <p className="font-mono text-[10.5px] text-[#8A877F]">
+                        Menor pontuação jogando fora de casa numa temporada
+                      </p>
+                    </div>
+                    <div className="divide-y divide-[#EFECE5]">
+                      {analytics.worstAwaySingleSeason.map((rec, i) => {
+                        const t = TEAMS_BY_ID[rec.teamId];
+                        if (!t) return null;
+                        return (
+                          <Link
+                            key={`wa-${rec.teamId}-${rec.year}-${i}`}
+                            href={`/campeonatos/${competition.id}/${rec.year}`}
+                            className="flex items-center justify-between gap-2 px-4 py-2.5 text-[13px] transition-colors hover:bg-[#FAF9F6]"
+                          >
+                            <span className="flex min-w-0 items-center gap-2.5">
+                              <span className="font-mono w-5 shrink-0 text-[11.5px] text-[#8A877F]">
+                                {i + 1}º
+                              </span>
+                              <ClubBadge team={t} size="xs" />
+                              <span className="truncate font-medium text-[#141413]">
+                                {t.shortName}
+                              </span>
+                              <span className="font-mono truncate text-[11px] text-[#8A877F]">
+                                {rec.year} · {rec.secondary}
+                              </span>
+                            </span>
+                            <span className="font-mono tabular-nums shrink-0 text-[12.5px] font-semibold text-[#B91C1C]">
+                              {rec.value} pts
+                            </span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </section>
 
-            {/* 6. Top 10 Jogos sem Sofrer Gol (Clean Sheets) */}
-            <section className="overflow-hidden rounded-lg border border-[#E6E3DB] bg-white">
-              <div className="border-b border-[#E6E3DB] bg-[#F7F6F2] px-4 py-3">
-                <h3 className="font-serif text-[18px] font-medium text-[#141413]">
-                  Mais jogos sem sofrer gol
-                </h3>
-                <p className="font-mono text-[10.5px] text-[#8A877F]">
-                  Clean sheets acumulados na divisão
-                </p>
-              </div>
-              <div className="divide-y divide-[#EFECE5]">
-                {analytics.topCleanSheetsAllTime.map((rec, i) => {
-                  const t = TEAMS_BY_ID[rec.teamId];
-                  if (!t) return null;
-                  return (
-                    <Link
-                      key={rec.teamId}
-                      href={`/times/${rec.teamId}?divisao=${competition.id}`}
-                      className="flex items-center justify-between px-4 py-2.5 text-[13px] hover:bg-[#FAF9F6]"
-                    >
-                      <span className="flex items-center gap-2.5">
-                        <span className="font-mono w-5 text-[11.5px] text-[#8A877F]">
-                          {i + 1}º
-                        </span>
-                        <ClubBadge team={t} size="xs" />
-                        <span className="font-medium text-[#141413]">{t.shortName}</span>
-                        <span className="font-mono text-[11px] text-[#8A877F]">
-                          {formatDecimal(rec.pct, 0)}% dos jogos
-                        </span>
-                      </span>
-                      <span className="font-mono tabular-nums text-[12.5px] font-semibold text-[#141413]">
-                        {rec.cleanSheets} jogos
-                      </span>
-                    </Link>
-                  );
-                })}
-              </div>
-            </section>
+                  {/* Melhores Mandantes Históricos */}
+                  <section className="overflow-hidden rounded-xl border border-[#E6E3DB] bg-white">
+                    <div className="border-b border-[#E6E3DB] bg-[#F7F6F2] px-4 py-3">
+                      <h3 className="font-serif text-[18px] font-medium text-[#141413]">
+                        Melhores mandantes históricos
+                      </h3>
+                      <p className="font-mono text-[10.5px] text-[#8A877F]">
+                        Maior aproveitamento em casa · mín. 5 temporadas
+                      </p>
+                    </div>
+                    <div className="divide-y divide-[#EFECE5]">
+                      {analytics.topHomeAllTime.map((rec, i) => {
+                        const t = TEAMS_BY_ID[rec.teamId];
+                        if (!t) return null;
+                        return (
+                          <Link
+                            key={`tha-${rec.teamId}`}
+                            href={`/times/${rec.teamId}?divisao=${competition.id}`}
+                            className="flex items-center justify-between gap-2 px-4 py-2.5 text-[13px] transition-colors hover:bg-[#FAF9F6]"
+                          >
+                            <span className="flex min-w-0 items-center gap-2.5">
+                              <span className="font-mono w-5 shrink-0 text-[11.5px] text-[#8A877F]">
+                                {i + 1}º
+                              </span>
+                              <ClubBadge team={t} size="xs" />
+                              <span className="truncate font-medium text-[#141413]">
+                                {t.shortName}
+                              </span>
+                              <span className="font-mono truncate text-[11px] text-[#8A877F]">
+                                {rec.wins}V em {rec.played}J ({rec.seasonsPlayed} temp.)
+                              </span>
+                            </span>
+                            <span className="font-mono tabular-nums shrink-0 text-[12.5px] font-semibold text-[#146C43]">
+                              {formatDecimal(rec.efficiency, 1)}%
+                            </span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </section>
+
+                  {/* Melhores Visitantes Históricos */}
+                  <section className="overflow-hidden rounded-xl border border-[#E6E3DB] bg-white">
+                    <div className="border-b border-[#E6E3DB] bg-[#F7F6F2] px-4 py-3">
+                      <h3 className="font-serif text-[18px] font-medium text-[#141413]">
+                        Melhores visitantes históricos
+                      </h3>
+                      <p className="font-mono text-[10.5px] text-[#8A877F]">
+                        Maior aproveitamento fora de casa · mín. 5 temporadas
+                      </p>
+                    </div>
+                    <div className="divide-y divide-[#EFECE5]">
+                      {analytics.topAwayAllTime.map((rec, i) => {
+                        const t = TEAMS_BY_ID[rec.teamId];
+                        if (!t) return null;
+                        return (
+                          <Link
+                            key={`taa-${rec.teamId}`}
+                            href={`/times/${rec.teamId}?divisao=${competition.id}`}
+                            className="flex items-center justify-between gap-2 px-4 py-2.5 text-[13px] transition-colors hover:bg-[#FAF9F6]"
+                          >
+                            <span className="flex min-w-0 items-center gap-2.5">
+                              <span className="font-mono w-5 shrink-0 text-[11.5px] text-[#8A877F]">
+                                {i + 1}º
+                              </span>
+                              <ClubBadge team={t} size="xs" />
+                              <span className="truncate font-medium text-[#141413]">
+                                {t.shortName}
+                              </span>
+                              <span className="font-mono truncate text-[11px] text-[#8A877F]">
+                                {rec.wins}V em {rec.played}J ({rec.seasonsPlayed} temp.)
+                              </span>
+                            </span>
+                            <span className="font-mono tabular-nums shrink-0 text-[12.5px] font-semibold text-[#146C43]">
+                              {formatDecimal(rec.efficiency, 1)}%
+                            </span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </section>
+                </>
+              )}
+
+              {/* ---- ATAQUE & DEFESA ---- */}
+              {(rankingCat === "all" || rankingCat === "goals") && (
+                <>
+                  {/* Defesas Menos Vazadas (1 edição) */}
+                  <section className="overflow-hidden rounded-xl border border-[#E6E3DB] bg-white">
+                    <div className="border-b border-[#E6E3DB] bg-[#F7F6F2] px-4 py-3">
+                      <h3 className="font-serif text-[18px] font-medium text-[#141413]">
+                        Defesas menos vazadas (1 edição)
+                      </h3>
+                      <p className="font-mono text-[10.5px] text-[#8A877F]">
+                        Menos gols sofridos em uma única temporada
+                      </p>
+                    </div>
+                    <div className="divide-y divide-[#EFECE5]">
+                      {analytics.topDefensesSingleSeason.map((rec, i) => {
+                        const t = TEAMS_BY_ID[rec.teamId];
+                        if (!t) return null;
+                        return (
+                          <Link
+                            key={`td-${rec.teamId}-${rec.year}-${i}`}
+                            href={`/campeonatos/${competition.id}/${rec.year}`}
+                            className="flex items-center justify-between px-4 py-2.5 text-[13px] hover:bg-[#FAF9F6]"
+                          >
+                            <span className="flex items-center gap-2.5">
+                              <span className="font-mono w-5 text-[11.5px] text-[#8A877F]">
+                                {i + 1}º
+                              </span>
+                              <ClubBadge team={t} size="xs" />
+                              <span className="font-medium text-[#141413]">{t.shortName}</span>
+                              <span className="font-mono text-[11px] text-[#8A877F]">
+                                {rec.year} ({rec.position}º)
+                              </span>
+                            </span>
+                            <span className="font-mono tabular-nums text-[12.5px] font-semibold text-[#146C43]">
+                              {rec.value} GC
+                            </span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </section>
+
+                  {/* Melhores Ataques (1 edição) */}
+                  <section className="overflow-hidden rounded-xl border border-[#E6E3DB] bg-white">
+                    <div className="border-b border-[#E6E3DB] bg-[#F7F6F2] px-4 py-3">
+                      <h3 className="font-serif text-[18px] font-medium text-[#141413]">
+                        Melhores ataques (1 edição)
+                      </h3>
+                      <p className="font-mono text-[10.5px] text-[#8A877F]">
+                        Mais gols marcados em uma única temporada
+                      </p>
+                    </div>
+                    <div className="divide-y divide-[#EFECE5]">
+                      {analytics.topAttacksSingleSeason.map((rec, i) => {
+                        const t = TEAMS_BY_ID[rec.teamId];
+                        if (!t) return null;
+                        return (
+                          <Link
+                            key={`tatk-${rec.teamId}-${rec.year}-${i}`}
+                            href={`/campeonatos/${competition.id}/${rec.year}`}
+                            className="flex items-center justify-between px-4 py-2.5 text-[13px] hover:bg-[#FAF9F6]"
+                          >
+                            <span className="flex items-center gap-2.5">
+                              <span className="font-mono w-5 text-[11.5px] text-[#8A877F]">
+                                {i + 1}º
+                              </span>
+                              <ClubBadge team={t} size="xs" />
+                              <span className="font-medium text-[#141413]">{t.shortName}</span>
+                              <span className="font-mono text-[11px] text-[#8A877F]">
+                                {rec.year} ({rec.position}º)
+                              </span>
+                            </span>
+                            <span className="font-mono tabular-nums text-[12.5px] font-semibold text-[#141413]">
+                              {rec.value} GP
+                            </span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </section>
+
+                  {/* Defesas Mais Vazadas (1 edição) */}
+                  <section className="overflow-hidden rounded-xl border border-[#E6E3DB] bg-white">
+                    <div className="border-b border-[#E6E3DB] bg-[#F7F6F2] px-4 py-3">
+                      <h3 className="font-serif text-[18px] font-medium text-[#141413]">
+                        Defesas mais vazadas (1 edição)
+                      </h3>
+                      <p className="font-mono text-[10.5px] text-[#8A877F]">
+                        Mais gols sofridos em uma única temporada
+                      </p>
+                    </div>
+                    <div className="divide-y divide-[#EFECE5]">
+                      {analytics.worstDefensesSingleSeason.map((rec, i) => {
+                        const t = TEAMS_BY_ID[rec.teamId];
+                        if (!t) return null;
+                        return (
+                          <Link
+                            key={`wd-${rec.teamId}-${rec.year}-${i}`}
+                            href={`/campeonatos/${competition.id}/${rec.year}`}
+                            className="flex items-center justify-between px-4 py-2.5 text-[13px] hover:bg-[#FAF9F6]"
+                          >
+                            <span className="flex items-center gap-2.5">
+                              <span className="font-mono w-5 text-[11.5px] text-[#8A877F]">
+                                {i + 1}º
+                              </span>
+                              <ClubBadge team={t} size="xs" />
+                              <span className="font-medium text-[#141413]">{t.shortName}</span>
+                              <span className="font-mono text-[11px] text-[#8A877F]">
+                                {rec.year} ({rec.position}º)
+                              </span>
+                            </span>
+                            <span className="font-mono tabular-nums text-[12.5px] font-semibold text-[#B91C1C]">
+                              {rec.value} GC
+                            </span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </section>
+
+                  {/* Ataques Menos Produtivos (1 edição) */}
+                  <section className="overflow-hidden rounded-xl border border-[#E6E3DB] bg-white">
+                    <div className="border-b border-[#E6E3DB] bg-[#F7F6F2] px-4 py-3">
+                      <h3 className="font-serif text-[18px] font-medium text-[#141413]">
+                        Ataques menos produtivos (1 edição)
+                      </h3>
+                      <p className="font-mono text-[10.5px] text-[#8A877F]">
+                        Menos gols marcados em uma única temporada
+                      </p>
+                    </div>
+                    <div className="divide-y divide-[#EFECE5]">
+                      {analytics.worstAttacksSingleSeason.map((rec, i) => {
+                        const t = TEAMS_BY_ID[rec.teamId];
+                        if (!t) return null;
+                        return (
+                          <Link
+                            key={`watk-${rec.teamId}-${rec.year}-${i}`}
+                            href={`/campeonatos/${competition.id}/${rec.year}`}
+                            className="flex items-center justify-between px-4 py-2.5 text-[13px] hover:bg-[#FAF9F6]"
+                          >
+                            <span className="flex items-center gap-2.5">
+                              <span className="font-mono w-5 text-[11.5px] text-[#8A877F]">
+                                {i + 1}º
+                              </span>
+                              <ClubBadge team={t} size="xs" />
+                              <span className="font-medium text-[#141413]">{t.shortName}</span>
+                              <span className="font-mono text-[11px] text-[#8A877F]">
+                                {rec.year} ({rec.position}º)
+                              </span>
+                            </span>
+                            <span className="font-mono tabular-nums text-[12.5px] font-semibold text-[#B91C1C]">
+                              {rec.value} GP
+                            </span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </section>
+
+                  {/* Melhores Defesas por Clube (média) */}
+                  <section className="overflow-hidden rounded-xl border border-[#E6E3DB] bg-white">
+                    <div className="border-b border-[#E6E3DB] bg-[#F7F6F2] px-4 py-3">
+                      <h3 className="font-serif text-[18px] font-medium text-[#141413]">
+                        Melhores defesas por clube (média)
+                      </h3>
+                      <p className="font-mono text-[10.5px] text-[#8A877F]">
+                        Menor média de gols sofridos por jogo · mín. 5 temporadas
+                      </p>
+                    </div>
+                    <div className="divide-y divide-[#EFECE5]">
+                      {analytics.topDefensesAllTime.map((rec, i) => {
+                        const t = TEAMS_BY_ID[rec.teamId];
+                        if (!t) return null;
+                        return (
+                          <Link
+                            key={rec.teamId}
+                            href={`/times/${rec.teamId}?divisao=${competition.id}`}
+                            className="flex items-center justify-between px-4 py-2.5 text-[13px] hover:bg-[#FAF9F6]"
+                          >
+                            <span className="flex items-center gap-2.5">
+                              <span className="font-mono w-5 text-[11.5px] text-[#8A877F]">
+                                {i + 1}º
+                              </span>
+                              <ClubBadge team={t} size="xs" />
+                              <span className="font-medium text-[#141413]">{t.shortName}</span>
+                              <span className="font-mono text-[11px] text-[#8A877F]">
+                                {rec.seasonsPlayed} temp. ({rec.goalsAgainst} GC)
+                              </span>
+                            </span>
+                            <span className="font-mono tabular-nums text-[12.5px] font-semibold text-[#146C43]">
+                              {formatDecimal(rec.avgGoalsAgainstPerMatch, 2)}/J
+                            </span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </section>
+
+                  {/* Maiores Ataques Acumulados */}
+                  <section className="overflow-hidden rounded-xl border border-[#E6E3DB] bg-white">
+                    <div className="border-b border-[#E6E3DB] bg-[#F7F6F2] px-4 py-3">
+                      <h3 className="font-serif text-[18px] font-medium text-[#141413]">
+                        Maiores ataques acumulados
+                      </h3>
+                      <p className="font-mono text-[10.5px] text-[#8A877F]">
+                        Total de gols marcados no período ({competition.fromYear}–{competition.toYear})
+                      </p>
+                    </div>
+                    <div className="divide-y divide-[#EFECE5]">
+                      {analytics.topAttacksAllTime.map((rec, i) => {
+                        const t = TEAMS_BY_ID[rec.teamId];
+                        if (!t) return null;
+                        return (
+                          <Link
+                            key={rec.teamId}
+                            href={`/times/${rec.teamId}?divisao=${competition.id}`}
+                            className="flex items-center justify-between px-4 py-2.5 text-[13px] hover:bg-[#FAF9F6]"
+                          >
+                            <span className="flex items-center gap-2.5">
+                              <span className="font-mono w-5 text-[11.5px] text-[#8A877F]">
+                                {i + 1}º
+                              </span>
+                              <ClubBadge team={t} size="xs" />
+                              <span className="font-medium text-[#141413]">{t.shortName}</span>
+                              <span className="font-mono text-[11px] text-[#8A877F]">
+                                {formatDecimal(rec.avgGoalsForPerMatch, 2)}/J
+                              </span>
+                            </span>
+                            <span className="font-mono tabular-nums text-[12.5px] font-semibold text-[#141413]">
+                              {rec.goalsFor.toLocaleString("pt-BR")} gols
+                            </span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </section>
+
+                  {/* Mais Jogos sem Sofrer Gol */}
+                  <section className="overflow-hidden rounded-xl border border-[#E6E3DB] bg-white">
+                    <div className="border-b border-[#E6E3DB] bg-[#F7F6F2] px-4 py-3">
+                      <h3 className="font-serif text-[18px] font-medium text-[#141413]">
+                        Mais jogos sem sofrer gol
+                      </h3>
+                      <p className="font-mono text-[10.5px] text-[#8A877F]">
+                        Clean sheets acumulados na divisão
+                      </p>
+                    </div>
+                    <div className="divide-y divide-[#EFECE5]">
+                      {analytics.topCleanSheetsAllTime.map((rec, i) => {
+                        const t = TEAMS_BY_ID[rec.teamId];
+                        if (!t) return null;
+                        return (
+                          <Link
+                            key={rec.teamId}
+                            href={`/times/${rec.teamId}?divisao=${competition.id}`}
+                            className="flex items-center justify-between px-4 py-2.5 text-[13px] hover:bg-[#FAF9F6]"
+                          >
+                            <span className="flex items-center gap-2.5">
+                              <span className="font-mono w-5 text-[11.5px] text-[#8A877F]">
+                                {i + 1}º
+                              </span>
+                              <ClubBadge team={t} size="xs" />
+                              <span className="font-medium text-[#141413]">{t.shortName}</span>
+                              <span className="font-mono text-[11px] text-[#8A877F]">
+                                {formatDecimal(rec.pct, 0)}% dos jogos
+                              </span>
+                            </span>
+                            <span className="font-mono tabular-nums text-[12.5px] font-semibold text-[#141413]">
+                              {rec.cleanSheets} jogos
+                            </span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </section>
+                </>
+              )}
+
+              {/* ---- PONTOS & EXTREMOS ---- */}
+              {(rankingCat === "all" || rankingCat === "extremes") && (
+                <>
+                  {/* Maiores Pontuações (1 edição) */}
+                  <section className="overflow-hidden rounded-xl border border-[#E6E3DB] bg-white">
+                    <div className="border-b border-[#E6E3DB] bg-[#F7F6F2] px-4 py-3">
+                      <h3 className="font-serif text-[18px] font-medium text-[#141413]">
+                        Maiores pontuações (1 edição)
+                      </h3>
+                      <p className="font-mono text-[10.5px] text-[#8A877F]">
+                        Recordes de pontos nos pontos corridos
+                      </p>
+                    </div>
+                    <div className="divide-y divide-[#EFECE5]">
+                      {analytics.topPointsSingleSeason.map((rec, i) => {
+                        const t = TEAMS_BY_ID[rec.teamId];
+                        if (!t) return null;
+                        return (
+                          <Link
+                            key={`tp-${rec.teamId}-${rec.year}-${i}`}
+                            href={`/campeonatos/${competition.id}/${rec.year}`}
+                            className="flex items-center justify-between px-4 py-2.5 text-[13px] hover:bg-[#FAF9F6]"
+                          >
+                            <span className="flex items-center gap-2.5">
+                              <span className="font-mono w-5 text-[11.5px] text-[#8A877F]">
+                                {i + 1}º
+                              </span>
+                              <ClubBadge team={t} size="xs" />
+                              <span className="font-medium text-[#141413]">{t.shortName}</span>
+                              <span className="font-mono text-[11px] text-[#8A877F]">
+                                {rec.year} · {rec.secondary}
+                              </span>
+                            </span>
+                            <span className="font-mono tabular-nums text-[12.5px] font-semibold text-[#92400E]">
+                              {rec.value} pts
+                            </span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </section>
+
+                  {/* Piores Campanhas (1 edição) */}
+                  <section className="overflow-hidden rounded-xl border border-[#E6E3DB] bg-white">
+                    <div className="border-b border-[#E6E3DB] bg-[#F7F6F2] px-4 py-3">
+                      <h3 className="font-serif text-[18px] font-medium text-[#141413]">
+                        Piores campanhas (1 edição)
+                      </h3>
+                      <p className="font-mono text-[10.5px] text-[#8A877F]">
+                        Menores pontuações finais na era dos pontos corridos
+                      </p>
+                    </div>
+                    <div className="divide-y divide-[#EFECE5]">
+                      {analytics.worstPointsSingleSeason.map((rec, i) => {
+                        const t = TEAMS_BY_ID[rec.teamId];
+                        if (!t) return null;
+                        return (
+                          <Link
+                            key={`wp-${rec.teamId}-${rec.year}-${i}`}
+                            href={`/campeonatos/${competition.id}/${rec.year}`}
+                            className="flex items-center justify-between px-4 py-2.5 text-[13px] hover:bg-[#FAF9F6]"
+                          >
+                            <span className="flex items-center gap-2.5">
+                              <span className="font-mono w-5 text-[11.5px] text-[#8A877F]">
+                                {i + 1}º
+                              </span>
+                              <ClubBadge team={t} size="xs" />
+                              <span className="font-medium text-[#141413]">{t.shortName}</span>
+                              <span className="font-mono text-[11px] text-[#8A877F]">
+                                {rec.year} · {rec.secondary}
+                              </span>
+                            </span>
+                            <span className="font-mono tabular-nums text-[12.5px] font-semibold text-[#B91C1C]">
+                              {rec.value} pts
+                            </span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </section>
+                </>
+              )}
+            </div>
           </motion.div>
         )}
 
