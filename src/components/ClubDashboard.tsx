@@ -5,18 +5,14 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  Activity,
   ArrowDown,
   ArrowLeft,
   ArrowUp,
   ArrowUpRight,
-  CalendarRange,
   ChevronRight,
-  LayoutGrid,
   RotateCcw,
   Shield,
   SlidersHorizontal,
-  Swords,
   Table2,
   Trophy,
 } from "lucide-react";
@@ -302,15 +298,14 @@ export function ClubDashboard({ team }: ClubDashboardProps) {
 
   const tabs = useMemo(
     () => [
-      { id: "overview" as ClubTab, label: "Visão Geral", icon: LayoutGrid, badge: null },
-      { id: "rounds" as ClubTab, label: "Por Rodada", icon: Activity, badge: "1–38" },
+      { id: "overview" as ClubTab, label: "Visão Geral", badge: null },
+      { id: "rounds" as ClubTab, label: "Por Rodada", badge: "1–38" },
       {
         id: "seasons" as ClubTab,
         label: "Temporadas & Evolução",
-        icon: CalendarRange,
         badge: String(analytics.seasonsPlayed),
       },
-      { id: "h2h" as ClubTab, label: "Confronto Direto", icon: Swords, badge: null },
+      { id: "h2h" as ClubTab, label: "Confronto Direto", badge: null },
     ],
     [analytics.seasonsPlayed]
   );
@@ -549,7 +544,6 @@ export function ClubDashboard({ team }: ClubDashboardProps) {
           >
             {tabs.map((tab) => {
               const active = activeTab === tab.id;
-              const Icon = tab.icon;
               return (
                 <button
                   key={tab.id}
@@ -562,12 +556,6 @@ export function ClubDashboard({ team }: ClubDashboardProps) {
                       : "text-[#66645E] hover:bg-[#F7F6F2] hover:text-[#141413]"
                   )}
                 >
-                  <Icon
-                    className={cn(
-                      "h-3.5 w-3.5 transition-colors",
-                      active ? "text-[#146C43]" : "text-[#8A877F]"
-                    )}
-                  />
                   <span>{tab.label}</span>
                   {tab.badge && (
                     <span

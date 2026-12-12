@@ -162,9 +162,9 @@ export function TeamsDirectory() {
         </div>
       </div>
 
-      {/* Hairline Architectural Grid */}
+      {/* Clean Card Grid */}
       {filtered.length > 0 ? (
-        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-[#E6E3DB] bg-[#E6E3DB] sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((row) => {
             const team = TEAMS_BY_ID[row.teamId];
             if (!team) return null;
@@ -173,7 +173,7 @@ export function TeamsDirectory() {
               <Link
                 key={row.teamId}
                 href={`/times/${row.teamId}?divisao=${competitionId}`}
-                className="group flex flex-col justify-between bg-white p-4 transition-colors duration-150 hover:bg-[#FAF9F6]"
+                className="group flex flex-col justify-between rounded-xl border border-[#E6E3DB] bg-white p-4 transition-all duration-150 hover:border-[#141413]/35 hover:bg-[#FAF9F6]"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">

@@ -298,11 +298,11 @@ export function CompetitionDashboard({ competition }: CompetitionDashboardProps)
                   Recordes da era dos 20 clubes
                 </h2>
 
-                <div className="mt-4 grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-[#E6E3DB] bg-[#E6E3DB] sm:grid-cols-2">
+                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {bestCampTeam && (
                     <Link
                       href={`/campeonatos/${competition.id}/${analytics.bestCampaign.year}`}
-                      className="group bg-white p-4 transition-colors hover:bg-[#FAF9F6]"
+                      className="group rounded-xl border border-[#E6E3DB] bg-white p-4 transition-colors hover:border-[#141413]/35 hover:bg-[#FAF9F6]"
                     >
                       <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#146C43]">
                         Melhor campanha
@@ -325,7 +325,7 @@ export function CompetitionDashboard({ competition }: CompetitionDashboardProps)
                   {worstCampTeam && (
                     <Link
                       href={`/campeonatos/${competition.id}/${analytics.worstCampaign.year}`}
-                      className="group bg-white p-4 transition-colors hover:bg-[#FAF9F6]"
+                      className="group rounded-xl border border-[#E6E3DB] bg-white p-4 transition-colors hover:border-[#141413]/35 hover:bg-[#FAF9F6]"
                     >
                       <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#B91C1C]">
                         Pior campanha
@@ -348,7 +348,7 @@ export function CompetitionDashboard({ competition }: CompetitionDashboardProps)
                   {bestAtkTeam && (
                     <Link
                       href={`/campeonatos/${competition.id}/${analytics.bestSingleAttack.year}`}
-                      className="group bg-white p-4 transition-colors hover:bg-[#FAF9F6]"
+                      className="group rounded-xl border border-[#E6E3DB] bg-white p-4 transition-colors hover:border-[#141413]/35 hover:bg-[#FAF9F6]"
                     >
                       <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#8A877F]">
                         Melhor ataque numa edição
@@ -370,7 +370,7 @@ export function CompetitionDashboard({ competition }: CompetitionDashboardProps)
                   {bestDefTeam && (
                     <Link
                       href={`/campeonatos/${competition.id}/${analytics.bestSingleDefense.year}`}
-                      className="group bg-white p-4 transition-colors hover:bg-[#FAF9F6]"
+                      className="group rounded-xl border border-[#E6E3DB] bg-white p-4 transition-colors hover:border-[#141413]/35 hover:bg-[#FAF9F6]"
                     >
                       <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#8A877F]">
                         Melhor defesa numa edição
@@ -428,7 +428,7 @@ export function CompetitionDashboard({ competition }: CompetitionDashboardProps)
                   {bigWin && bigWinHome && bigWinAway && (
                     <Link
                       href={`/campeonatos/${competition.id}/${bigWin.year}`}
-                      className="group bg-white p-4 transition-colors hover:bg-[#FAF9F6]"
+                      className="group rounded-xl border border-[#E6E3DB] bg-white p-4 transition-colors hover:border-[#141413]/35 hover:bg-[#FAF9F6]"
                     >
                       <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#8A877F]">
                         Maior goleada registrada
@@ -448,7 +448,7 @@ export function CompetitionDashboard({ competition }: CompetitionDashboardProps)
                   {highMatch && highHome && highAway && (
                     <Link
                       href={`/campeonatos/${competition.id}/${highMatch.year}`}
-                      className="group bg-white p-4 transition-colors hover:bg-[#FAF9F6]"
+                      className="group rounded-xl border border-[#E6E3DB] bg-white p-4 transition-colors hover:border-[#141413]/35 hover:bg-[#FAF9F6]"
                     >
                       <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#8A877F]">
                         Jogo com mais gols ({highMatch.totalGoals})

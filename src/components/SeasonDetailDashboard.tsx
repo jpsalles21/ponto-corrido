@@ -343,9 +343,12 @@ export function SeasonDetailDashboard({
         <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#8A877F]">
           Destaques da Temporada
         </p>
-        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-[#E6E3DB] bg-[#E6E3DB] sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {awards.map((a) => (
-            <div key={a.label} className="bg-white p-4">
+            <div
+              key={a.label}
+              className="rounded-xl border border-[#E6E3DB] bg-white p-4 transition-colors hover:border-[#C7C3B8]"
+            >
               <span
                 className={cn(
                   "font-mono text-[10px] uppercase tracking-[0.06em]",

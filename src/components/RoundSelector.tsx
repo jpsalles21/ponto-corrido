@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Grid3X3, Pause, Play } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -27,14 +28,65 @@ export function RoundSelector({
   rightSlot,
 }: RoundSelectorProps) {
   const [gridOpen, setGridOpen] = useState(false);
-  const gridRef = useRef<HTMLDivElement>(null);
+  const [mounted, setMounted] = useState(false);
+  const [coords, setCoords] = useState<{ top: number; left: number; openUpward: boolean }>({
+    top: 0,
+    left: 0,
+    openUpward: false,
+  });
+
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const popoverRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const updatePosition = useCallback(() => {
+    const el = triggerRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const popWidth = 276;
+    const popHeight = 260;
+    const margin = 8;
+
+    const spaceBelow = window.innerHeight - rect.bottom;
+    const openUpward = spaceBelow < popHeight && rect.top > spaceBelow;
+
+    let left = rect.left;
+    if (left + popWidth > window.innerWidth - margin) {
+      left = Math.max(margin, window.innerWidth - popWidth - margin);
+    }
+    if (left < margin) left = margin;
+
+    const top = openUpward ? Math.max(margin, rect.top - 6) : rect.bottom + 6;
+    setCoords({ top, left, openUpward });
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!gridOpen) return;
+    updatePosition();
+    const raf = requestAnimationFrame(updatePosition);
+    window.addEventListener("scroll", updatePosition, true);
+    window.addEventListener("resize", updatePosition);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", updatePosition, true);
+      window.removeEventListener("resize", updatePosition);
+    };
+  }, [gridOpen, updatePosition]);
 
   useEffect(() => {
     if (!gridOpen) return;
     const handleDown = (e: MouseEvent) => {
-      if (gridRef.current && !gridRef.current.contains(e.target as Node)) {
-        setGridOpen(false);
+      const target = e.target as Node;
+      if (
+        triggerRef.current?.contains(target) ||
+        popoverRef.current?.contains(target)
+      ) {
+        return;
       }
+      setGridOpen(false);
     };
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setGridOpen(false);
@@ -49,6 +101,73 @@ export function RoundSelector({
 
   const rounds = Array.from({ length: totalRounds }, (_, i) => i + 1);
   const progress = totalRounds > 1 ? ((round - 1) / (totalRounds - 1)) * 100 : 100;
+
+  const popover = (
+    <AnimatePresence>
+      {gridOpen && (
+        <motion.div
+          ref={popoverRef}
+          initial={{ opacity: 0, y: coords.openUpward ? 4 : -4, scale: 0.985 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: coords.openUpward ? 4 : -4, scale: 0.985 }}
+          transition={{ duration: 0.14 }}
+          style={{
+            position: "fixed",
+            top: coords.top,
+            left: coords.left,
+            transform: coords.openUpward ? "translateY(-100%)" : undefined,
+          }}
+          className="z-[100] w-[276px] rounded-lg border border-[#DDD9CE] bg-white p-2.5 shadow-[0_12px_32px_rgba(20,20,19,0.16)]"
+        >
+          <div className="mb-2 flex items-center justify-between px-1">
+            <span className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#8A877F]">
+              Ir para a rodada
+            </span>
+            <div className="flex gap-1">
+              {[
+                { r: 19, label: "1ºT" },
+                { r: totalRounds, label: "Final" },
+              ].map((q) => (
+                <button
+                  key={q.r}
+                  type="button"
+                  onClick={() => {
+                    onChange(q.r);
+                    setGridOpen(false);
+                  }}
+                  className="font-mono cursor-pointer rounded bg-[#F2F0EA] px-1.5 py-0.5 text-[10px] font-medium text-[#141413] hover:bg-[#141413] hover:text-white"
+                >
+                  {q.label}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="grid grid-cols-7 gap-1">
+            {rounds.map((r) => (
+              <button
+                key={r}
+                type="button"
+                onClick={() => {
+                  onChange(r);
+                  setGridOpen(false);
+                }}
+                className={cn(
+                  "font-mono tabular-nums h-8 cursor-pointer rounded-[4px] text-[12px] font-medium transition-colors",
+                  r === round
+                    ? "bg-[#141413] font-semibold text-[#FAF9F6]"
+                    : r > 38
+                    ? "bg-[#2A9D8F]/15 text-[#141413] hover:bg-[#2A9D8F]/30"
+                    : "bg-[#F7F6F2] text-[#141413] hover:bg-[#E6E3DB]"
+                )}
+              >
+                {r > 38 ? `P${r - 38}` : r}
+              </button>
+            ))}
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
 
   return (
     <div className="space-y-3.5">
@@ -81,9 +200,10 @@ export function RoundSelector({
               <ChevronLeft className="h-4 w-4" />
             </button>
 
-            {/* Direct Round Picker Popover */}
-            <div ref={gridRef} className="relative">
+            {/* Direct Round Picker Popover (Portal) */}
+            <div className="relative">
               <button
+                ref={triggerRef}
                 type="button"
                 onClick={() => setGridOpen((v) => !v)}
                 className={cn(
@@ -98,63 +218,7 @@ export function RoundSelector({
                 </span>
               </button>
 
-              <AnimatePresence>
-                {gridOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -4, scale: 0.985 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -4, scale: 0.985 }}
-                    transition={{ duration: 0.14 }}
-                    className="absolute left-0 z-50 mt-1.5 w-[276px] rounded-lg border border-[#DDD9CE] bg-white p-2.5 shadow-[0_12px_32px_rgba(20,20,19,0.14)]"
-                  >
-                    <div className="mb-2 flex items-center justify-between px-1">
-                      <span className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#8A877F]">
-                        Ir para a rodada
-                      </span>
-                      <div className="flex gap-1">
-                        {[
-                          { r: 19, label: "1ºT" },
-                          { r: totalRounds, label: "Final" },
-                        ].map((q) => (
-                          <button
-                            key={q.r}
-                            type="button"
-                            onClick={() => {
-                              onChange(q.r);
-                              setGridOpen(false);
-                            }}
-                            className="font-mono cursor-pointer rounded bg-[#F2F0EA] px-1.5 py-0.5 text-[10px] font-medium text-[#141413] hover:bg-[#141413] hover:text-white"
-                          >
-                            {q.label}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                    <div className="grid grid-cols-7 gap-1">
-                      {rounds.map((r) => (
-                        <button
-                          key={r}
-                          type="button"
-                          onClick={() => {
-                            onChange(r);
-                            setGridOpen(false);
-                          }}
-                          className={cn(
-                            "font-mono tabular-nums h-8 cursor-pointer rounded-[4px] text-[12px] font-medium transition-colors",
-                            r === round
-                              ? "bg-[#141413] font-semibold text-[#FAF9F6]"
-                              : r > 38
-                              ? "bg-[#2A9D8F]/15 text-[#141413] hover:bg-[#2A9D8F]/30"
-                              : "bg-[#F7F6F2] text-[#141413] hover:bg-[#E6E3DB]"
-                          )}
-                        >
-                          {r > 38 ? `P${r - 38}` : r}
-                        </button>
-                      ))}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              {mounted && createPortal(popover, document.body)}
             </div>
 
             <button
