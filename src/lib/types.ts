@@ -349,6 +349,37 @@ export interface CompetitionSeasonRow {
   topFourIds: string[];
 }
 
+export interface StateRankingRow {
+  state: string;
+  clubsCount: number;
+  participations: number;
+  played: number;
+  wins: number;
+  draws: number;
+  losses: number;
+  points: number;
+  goalsFor: number;
+  goalsAgainst: number;
+  goalDiff: number;
+  efficiency: number;
+  avgPointsPerParticipation: number;
+  avgGoalsForPerMatch: number;
+  avgGoalsAgainstPerMatch: number;
+  avgPosition: number;
+  titles: number;
+  g4Count: number;
+  z4Count: number;
+  topClubId: string;
+}
+
+export interface SeasonClubRecord {
+  teamId: string;
+  year: number;
+  value: number;
+  secondary?: string;
+  position: number;
+}
+
 export interface CompetitionAnalytics {
   competitionId: string;
   totalSeasons: number;
@@ -373,6 +404,30 @@ export interface CompetitionAnalytics {
   bestSingleAttack: { teamId: string; year: number; goalsFor: number };
   bestSingleDefense: { teamId: string; year: number; goalsAgainst: number };
   highestScoringSeason: { year: number; totalGoals: number; avgGoalsPerMatch: number };
+  lowestScoringSeason: { year: number; totalGoals: number; avgGoalsPerMatch: number };
   biggestWinAllTime: BiggestMatchRecord | null;
+  highestScoringMatchAllTime: BiggestMatchRecord | null;
+  topDefensesSingleSeason: SeasonClubRecord[];
+  topAttacksSingleSeason: SeasonClubRecord[];
+  topPointsSingleSeason: SeasonClubRecord[];
+  topDefensesAllTime: {
+    teamId: string;
+    seasonsPlayed: number;
+    goalsAgainst: number;
+    avgGoalsAgainstPerMatch: number;
+  }[];
+  topAttacksAllTime: {
+    teamId: string;
+    seasonsPlayed: number;
+    goalsFor: number;
+    avgGoalsForPerMatch: number;
+  }[];
+  topCleanSheetsAllTime: {
+    teamId: string;
+    seasonsPlayed: number;
+    cleanSheets: number;
+    pct: number;
+  }[];
+  stateRankings: StateRankingRow[];
   seasons: CompetitionSeasonRow[];
 }

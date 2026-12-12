@@ -15,8 +15,10 @@ import type {
   HeadToHeadStats,
   Match,
   SeasonData,
+  SeasonClubRecord,
   SeasonDetailAnalytics,
   StandingRow,
+  StateRankingRow,
   TableFilterMode,
   ZoneType,
 } from "./types";
@@ -1309,7 +1311,13 @@ export function computeCompetitionAnalytics(
   let bestSingleAttack = { teamId: "", year: 0, goalsFor: -1 };
   let bestSingleDefense = { teamId: "", year: 0, goalsAgainst: 999 };
   let highestScoringSeason = { year: 0, totalGoals: -1, avgGoalsPerMatch: 0 };
+  let lowestScoringSeason = { year: 0, totalGoals: 999999, avgGoalsPerMatch: 0 };
   let biggestWinAllTime: BiggestMatchRecord | null = null;
+  let highestScoringMatchAllTime: BiggestMatchRecord | null = null;
+
+  const allSingleDefenses: SeasonClubRecord[] = [];
+  const allSingleAttacks: SeasonClubRecord[] = [];
+  const allSinglePoints: SeasonClubRecord[] = [];
 
   for (const s of seasons) {
     const detail = computeSeasonDetail(s);
@@ -1323,6 +1331,30 @@ export function computeCompetitionAnalytics(
     totalHomeWins += detail.homeWins;
     totalDraws += detail.draws;
     totalAwayWins += detail.awayWins;
+
+    for (const row of detail.finalStandings) {
+      allSingleDefenses.push({
+        teamId: row.teamId,
+        year: s.year,
+        value: row.goalsAgainst,
+        secondary: `${(row.goalsAgainst / Math.max(1, row.played)).toFixed(2)}/jogo`,
+        position: row.position,
+      });
+      allSingleAttacks.push({
+        teamId: row.teamId,
+        year: s.year,
+        value: row.goalsFor,
+        secondary: `${(row.goalsFor / Math.max(1, row.played)).toFixed(2)}/jogo`,
+        position: row.position,
+      });
+      allSinglePoints.push({
+        teamId: row.teamId,
+        year: s.year,
+        value: row.points,
+        secondary: `${row.wins}V · SG ${row.goalDiff >= 0 ? "+" : ""}${row.goalDiff}`,
+        position: row.position,
+      });
+    }
 
     const champ = detail.champion;
     const runner = detail.runnerUp;
@@ -1389,6 +1421,14 @@ export function computeCompetitionAnalytics(
       };
     }
 
+    if (detail.totalGoals < lowestScoringSeason.totalGoals) {
+      lowestScoringSeason = {
+        year: s.year,
+        totalGoals: detail.totalGoals,
+        avgGoalsPerMatch: detail.avgGoalsPerMatch,
+      };
+    }
+
     if (
       detail.biggestWin &&
       (!biggestWinAllTime ||
@@ -1397,6 +1437,14 @@ export function computeCompetitionAnalytics(
           detail.biggestWin.totalGoals > biggestWinAllTime.totalGoals))
     ) {
       biggestWinAllTime = detail.biggestWin;
+    }
+
+    if (
+      detail.highestScoringMatch &&
+      (!highestScoringMatchAllTime ||
+        detail.highestScoringMatch.totalGoals > highestScoringMatchAllTime.totalGoals)
+    ) {
+      highestScoringMatchAllTime = detail.highestScoringMatch;
     }
 
     seasonRows.push({
@@ -1419,6 +1467,56 @@ export function computeCompetitionAnalytics(
   const championsTally = Array.from(champMap.entries())
     .map(([teamId, years]) => ({ teamId, titles: years.length, years }))
     .sort((a, b) => b.titles - a.titles || b.years[b.years.length - 1] - a.years[a.years.length - 1]);
+
+  const topDefensesSingleSeason = [...allSingleDefenses]
+    .sort((a, b) => a.value - b.value || a.position - b.position || b.year - a.year)
+    .slice(0, 10);
+  const topAttacksSingleSeason = [...allSingleAttacks]
+    .sort((a, b) => b.value - a.value || a.position - b.position || b.year - a.year)
+    .slice(0, 10);
+  const topPointsSingleSeason = [...allSinglePoints]
+    .sort((a, b) => b.value - a.value || a.position - b.position || b.year - a.year)
+    .slice(0, 10);
+
+  // All-time club rankings for defense, attack, and clean sheets
+  const clubIds = new Set<string>();
+  for (const s of seasons) for (const t of s.teams) clubIds.add(t);
+  const clubAnalyticsList = Array.from(clubIds).map((id) => computeClubAnalytics(id, seasons));
+
+  const topDefensesAllTime = clubAnalyticsList
+    .filter((c) => c.seasonsPlayed >= 5)
+    .sort((a, b) => a.avgGoalsAgainstPerMatch - b.avgGoalsAgainstPerMatch)
+    .slice(0, 10)
+    .map((c) => ({
+      teamId: c.teamId,
+      seasonsPlayed: c.seasonsPlayed,
+      goalsAgainst: c.goalsAgainst,
+      avgGoalsAgainstPerMatch: c.avgGoalsAgainstPerMatch,
+    }));
+
+  const topAttacksAllTime = clubAnalyticsList
+    .filter((c) => c.seasonsPlayed >= 1)
+    .sort((a, b) => b.goalsFor - a.goalsFor)
+    .slice(0, 10)
+    .map((c) => ({
+      teamId: c.teamId,
+      seasonsPlayed: c.seasonsPlayed,
+      goalsFor: c.goalsFor,
+      avgGoalsForPerMatch: c.avgGoalsForPerMatch,
+    }));
+
+  const topCleanSheetsAllTime = clubAnalyticsList
+    .filter((c) => c.seasonsPlayed >= 1)
+    .sort((a, b) => b.cleanSheets - a.cleanSheets)
+    .slice(0, 10)
+    .map((c) => ({
+      teamId: c.teamId,
+      seasonsPlayed: c.seasonsPlayed,
+      cleanSheets: c.cleanSheets,
+      pct: c.matches > 0 ? (c.cleanSheets / c.matches) * 100 : 0,
+    }));
+
+  const stateRankings = computeStateRankings(seasons);
 
   return {
     competitionId,
@@ -1444,7 +1542,118 @@ export function computeCompetitionAnalytics(
     bestSingleAttack,
     bestSingleDefense,
     highestScoringSeason,
+    lowestScoringSeason,
     biggestWinAllTime,
+    highestScoringMatchAllTime,
+    topDefensesSingleSeason,
+    topAttacksSingleSeason,
+    topPointsSingleSeason,
+    topDefensesAllTime,
+    topAttacksAllTime,
+    topCleanSheetsAllTime,
+    stateRankings,
     seasons: seasonRows.reverse(),
   };
+}
+
+export function computeStateRankings(
+  seasons: SeasonData[],
+  options: { fromYear?: number; toYear?: number } = {}
+): StateRankingRow[] {
+  const { fromYear, toYear } = options;
+  const filtered = seasons.filter((s) => {
+    if (fromYear && s.year < fromYear) return false;
+    if (toYear && s.year > toYear) return false;
+    return true;
+  });
+
+  const allClubs = computeAllTimeRanking(filtered);
+  const byState = new Map<
+    string,
+    {
+      clubs: Set<string>;
+      participations: number;
+      played: number;
+      wins: number;
+      draws: number;
+      losses: number;
+      points: number;
+      goalsFor: number;
+      goalsAgainst: number;
+      posSum: number;
+      titles: number;
+      g4Count: number;
+      z4Count: number;
+      topClubId: string;
+      topClubPoints: number;
+    }
+  >();
+
+  for (const club of allClubs) {
+    const team = TEAMS_BY_ID[club.teamId];
+    if (!team) continue;
+    const uf = team.state;
+    if (!byState.has(uf)) {
+      byState.set(uf, {
+        clubs: new Set(),
+        participations: 0,
+        played: 0,
+        wins: 0,
+        draws: 0,
+        losses: 0,
+        points: 0,
+        goalsFor: 0,
+        goalsAgainst: 0,
+        posSum: 0,
+        titles: 0,
+        g4Count: 0,
+        z4Count: 0,
+        topClubId: club.teamId,
+        topClubPoints: -1,
+      });
+    }
+    const st = byState.get(uf)!;
+    st.clubs.add(club.teamId);
+    st.participations += club.seasonsPlayed;
+    st.played += club.played;
+    st.wins += club.wins;
+    st.draws += club.draws;
+    st.losses += club.losses;
+    st.points += club.points;
+    st.goalsFor += club.goalsFor;
+    st.goalsAgainst += club.goalsAgainst;
+    st.posSum += club.avgPosition * club.seasonsPlayed;
+    st.titles += club.titles;
+    st.g4Count += club.g4Count;
+    st.z4Count += club.z4Count;
+    if (club.points > st.topClubPoints) {
+      st.topClubPoints = club.points;
+      st.topClubId = club.teamId;
+    }
+  }
+
+  return Array.from(byState.entries())
+    .map(([state, st]) => ({
+      state,
+      clubsCount: st.clubs.size,
+      participations: st.participations,
+      played: st.played,
+      wins: st.wins,
+      draws: st.draws,
+      losses: st.losses,
+      points: st.points,
+      goalsFor: st.goalsFor,
+      goalsAgainst: st.goalsAgainst,
+      goalDiff: st.goalsFor - st.goalsAgainst,
+      efficiency: st.played > 0 ? (st.points / (st.played * 3)) * 100 : 0,
+      avgPointsPerParticipation: st.participations > 0 ? st.points / st.participations : 0,
+      avgGoalsForPerMatch: st.played > 0 ? st.goalsFor / st.played : 0,
+      avgGoalsAgainstPerMatch: st.played > 0 ? st.goalsAgainst / st.played : 0,
+      avgPosition: st.participations > 0 ? st.posSum / st.participations : 0,
+      titles: st.titles,
+      g4Count: st.g4Count,
+      z4Count: st.z4Count,
+      topClubId: st.topClubId,
+    }))
+    .sort((a, b) => b.avgPointsPerParticipation - a.avgPointsPerParticipation || b.points - a.points);
 }

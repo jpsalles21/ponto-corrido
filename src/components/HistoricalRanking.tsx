@@ -10,12 +10,13 @@ import {
   getSeasons,
   TEAMS_BY_ID,
 } from "@/lib/data-loader";
-import { computeAllTimeRanking } from "@/lib/standings";
+import { computeAllTimeRanking, computeStateRankings } from "@/lib/standings";
 import type { AllTimeRankingRow } from "@/lib/types";
 import { cn, formatDecimal } from "@/lib/utils";
 import { ClubBadge } from "./ClubBadge";
 import { CustomSelect } from "./CustomSelect";
 import { SegmentedControl, type SegmentedOption } from "./SegmentedControl";
+import { StateRankingTable } from "./StateRankingTable";
 
 type SortField =
   | "points"
@@ -46,6 +47,7 @@ export function HistoricalRanking() {
   const minYear = allYears[0] ?? 2006;
   const maxYear = allYears[allYears.length - 1] ?? 2026;
 
+  const [viewMode, setViewMode] = useState<"clubs" | "states">("clubs");
   const [fromYear, setFromYear] = useState<number>(minYear);
   const [toYear, setToYear] = useState<number>(maxYear);
   const [minSeasons, setMinSeasons] = useState<number>(1);
@@ -85,6 +87,11 @@ export function HistoricalRanking() {
       return sortAsc ? diff : -diff;
     });
   }, [allSeasons, fromYear, toYear, minSeasons, searchQuery, sortField, sortAsc]);
+
+  const stateRanking = useMemo(
+    () => computeStateRankings(allSeasons, { fromYear, toYear }),
+    [allSeasons, fromYear, toYear]
+  );
 
   const handleSort = (field: SortField) => {
     if (sortField === field) {
@@ -142,29 +149,60 @@ export function HistoricalRanking() {
             backgroundColor: competitionId === "serie-a" ? "#146C43" : "#2A9D8F",
           }}
         />
-        <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#66645E]">
-              Classificação Consolidada · {competitionId === "serie-a" ? "Série A" : "Série B"}
-            </p>
-            <h1 className="font-serif mt-1 text-[34px] font-medium leading-[1.05] tracking-[-0.025em] text-[#141413] sm:text-[40px]">
-              Ranking Histórico{" "}
-              <span className="tabular-nums italic">
-                {fromYear}–{toYear}
-              </span>
-            </h1>
-            <p className="mt-1.5 text-[13px] text-[#66645E]">
-              Médias calculadas apenas sobre as temporadas disputadas por cada clube.
-            </p>
+        <div className="p-5 sm:p-6">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#66645E]">
+                Classificação Consolidada · {competitionId === "serie-a" ? "Série A" : "Série B"}
+              </p>
+              <h1 className="font-serif mt-1 text-[34px] font-medium leading-[1.05] tracking-[-0.025em] text-[#141413] sm:text-[40px]">
+                Ranking Histórico{" "}
+                <span className="tabular-nums italic">
+                  {fromYear}–{toYear}
+                </span>
+              </h1>
+              <p className="mt-1.5 text-[13px] text-[#66645E]">
+                Médias calculadas apenas sobre as temporadas disputadas por cada clube.
+              </p>
+            </div>
+
+            <SegmentedControl
+              options={divisionOptions}
+              value={competitionId}
+              onChange={setCompetitionId}
+              layoutId="hist-division-pill"
+              size="md"
+            />
           </div>
 
-          <SegmentedControl
-            options={divisionOptions}
-            value={competitionId}
-            onChange={setCompetitionId}
-            layoutId="hist-division-pill"
-            size="md"
-          />
+          <div className="mt-5 flex items-center gap-6 border-t border-[#EFECE5] pt-1">
+            {[
+              { id: "clubs" as const, label: `Por Clube (${ranking.length})` },
+              { id: "states" as const, label: `Por Estado (${stateRanking.length})` },
+            ].map((tab) => {
+              const active = viewMode === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setViewMode(tab.id)}
+                  className={cn(
+                    "relative cursor-pointer py-3 text-[13.5px] font-medium transition-colors",
+                    active ? "text-[#141413]" : "text-[#66645E] hover:text-[#141413]"
+                  )}
+                >
+                  <span>{tab.label}</span>
+                  {active && (
+                    <motion.span
+                      layoutId="hist-view-underline"
+                      transition={{ type: "spring", stiffness: 480, damping: 38 }}
+                      className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#141413]"
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -237,6 +275,9 @@ export function HistoricalRanking() {
         </span>
       </div>
 
+      {viewMode === "states" ? (
+        <StateRankingTable rows={stateRanking} competitionId={competitionId} />
+      ) : (
       <section className="overflow-hidden rounded-lg border border-[#E6E3DB] bg-white">
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left">
@@ -333,6 +374,7 @@ export function HistoricalRanking() {
           </table>
         </div>
       </section>
+      )}
     </motion.div>
   );
 }

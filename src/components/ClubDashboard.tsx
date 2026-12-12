@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowUpRight, RotateCcw, Table2 } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowUp, ArrowUpRight, RotateCcw, Table2 } from "lucide-react";
 import {
   getAvailableYears,
   getClubTrophies,
@@ -57,6 +57,21 @@ const ROUND_LIST_SORT: SegmentedOption<"position" | "year">[] = [
   { value: "year", label: "Por ano" },
 ];
 
+const H2H_RESULT_FILTER: SegmentedOption<"all" | "W" | "D" | "L">[] = [
+  { value: "all", label: "Todos" },
+  { value: "W", label: "Vitórias" },
+  { value: "D", label: "Empates" },
+  { value: "L", label: "Derrotas" },
+];
+
+const H2H_VENUE_FILTER: SegmentedOption<"all" | "home" | "away">[] = [
+  { value: "all", label: "Casa & Fora" },
+  { value: "home", label: "Casa" },
+  { value: "away", label: "Fora" },
+];
+
+type SeasonTableSort = "year" | "position" | "points" | "goalsFor" | "goalsAgainst" | "goalDiff" | "efficiency";
+
 const TRAJECTORY_PALETTE = ["#141413", "#146C43", "#B47B00", "#B91C1C"];
 
 interface ClubDashboardProps {
@@ -102,6 +117,10 @@ export function ClubDashboard({ team }: ClubDashboardProps) {
   const [half, setHalf] = useState<"all" | "first" | "second">("all");
   const [selectedRound, setSelectedRound] = useState<number>(23);
   const [roundListSort, setRoundListSort] = useState<"position" | "year">("position");
+  const [seasonSort, setSeasonSort] = useState<SeasonTableSort>("year");
+  const [seasonSortAsc, setSeasonSortAsc] = useState<boolean>(false);
+  const [h2hResultFilter, setH2hResultFilter] = useState<"all" | "W" | "D" | "L">("all");
+  const [h2hVenueFilter, setH2hVenueFilter] = useState<"all" | "home" | "away">("all");
 
   const [modalState, setModalState] = useState<{ year: number; round: number } | null>(null);
 
@@ -209,6 +228,41 @@ export function ClubDashboard({ team }: ClubDashboardProps) {
         b.teamGoals - a.teamGoals
     )[0];
   }, [h2h.matches]);
+
+  const h2hBiggestLoss = useMemo(() => {
+    const losses = h2h.matches.filter((m) => m.result === "L");
+    if (losses.length === 0) return null;
+    return losses.sort(
+      (a, b) =>
+        b.opponentGoals - b.teamGoals - (a.opponentGoals - a.teamGoals) ||
+        b.opponentGoals - a.opponentGoals
+    )[0];
+  }, [h2h.matches]);
+
+  const filteredH2hMatches = useMemo(() => {
+    return h2h.matches.filter((m) => {
+      if (h2hResultFilter !== "all" && m.result !== h2hResultFilter) return false;
+      if (h2hVenueFilter === "home" && !m.isHome) return false;
+      if (h2hVenueFilter === "away" && m.isHome) return false;
+      return true;
+    });
+  }, [h2h.matches, h2hResultFilter, h2hVenueFilter]);
+
+  const sortedSeasonSummaries = useMemo(() => {
+    return [...analytics.seasonSummaries].sort((a, b) => {
+      const diff = a[seasonSort] - b[seasonSort];
+      return seasonSortAsc ? diff : -diff;
+    });
+  }, [analytics.seasonSummaries, seasonSort, seasonSortAsc]);
+
+  const handleSeasonSort = (field: SeasonTableSort) => {
+    if (seasonSort === field) {
+      setSeasonSortAsc((p) => !p);
+    } else {
+      setSeasonSort(field);
+      setSeasonSortAsc(field === "position" || field === "goalsAgainst");
+    }
+  };
 
   const currentRoundExtreme = analytics.roundExtremes[selectedRound - 1];
   const opponentTeam = TEAMS_BY_ID[opponentId];
@@ -963,59 +1017,62 @@ export function ClubDashboard({ team }: ClubDashboardProps) {
                     accentColor={team.color}
                   />
                 </div>
-              </div>
 
-              {currentRoundExtreme && currentRoundExtreme.snapshots.length > 0 && (
-                <>
-                  <div className="grid grid-cols-2 divide-y divide-[#E6E3DB] rounded-xl border border-[#E6E3DB] bg-white sm:grid-cols-4 sm:divide-x sm:divide-y-0">
-                    <div className="p-4">
+                {currentRoundExtreme && currentRoundExtreme.snapshots.length > 0 && (
+                  <div className="grid grid-cols-2 divide-y divide-[#EFECE5] border-t border-[#EFECE5] pt-4 sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+                    <div className="pb-3 pr-4 sm:pb-0">
                       <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#8A877F]">
                         Melhor na R{selectedRound}
                       </span>
-                      <div className="font-serif tabular-nums mt-1 text-[30px] font-medium leading-none text-[#146C43]">
+                      <div className="font-serif tabular-nums mt-1 text-[28px] font-medium leading-none text-[#146C43]">
                         {currentRoundExtreme.bestPosition}º
                       </div>
-                      <p className="font-mono tabular-nums mt-1.5 text-[11.5px] text-[#66645E]">
+                      <p className="font-mono tabular-nums mt-1 text-[11px] text-[#66645E]">
                         {currentRoundExtreme.bestYears.join(", ")}
                       </p>
                     </div>
 
-                    <div className="p-4">
+                    <div className="pb-3 pl-4 sm:px-4 sm:pb-0">
                       <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#8A877F]">
                         Pior na R{selectedRound}
                       </span>
-                      <div className="font-serif tabular-nums mt-1 text-[30px] font-medium leading-none text-[#B91C1C]">
+                      <div className="font-serif tabular-nums mt-1 text-[28px] font-medium leading-none text-[#B91C1C]">
                         {currentRoundExtreme.worstPosition}º
                       </div>
-                      <p className="font-mono tabular-nums mt-1.5 text-[11.5px] text-[#66645E]">
+                      <p className="font-mono tabular-nums mt-1 text-[11px] text-[#66645E]">
                         {currentRoundExtreme.worstYears.join(", ")}
                       </p>
                     </div>
 
-                    <div className="p-4">
+                    <div className="pt-3 pr-4 sm:px-4 sm:pt-0">
                       <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#8A877F]">
                         Posição média
                       </span>
-                      <div className="font-serif tabular-nums mt-1 text-[30px] font-medium leading-none text-[#141413]">
+                      <div className="font-serif tabular-nums mt-1 text-[28px] font-medium leading-none text-[#141413]">
                         {formatDecimal(currentRoundExtreme.avgPosition, 1)}º
                       </div>
-                      <p className="font-mono tabular-nums mt-1.5 text-[11.5px] text-[#66645E]">
+                      <p className="font-mono tabular-nums mt-1 text-[11px] text-[#66645E]">
                         em {currentRoundExtreme.snapshots.length} temporadas
                       </p>
                     </div>
 
-                    <div className="p-4">
+                    <div className="pt-3 pl-4 sm:pl-4 sm:pt-0">
                       <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#8A877F]">
                         Média de pontos
                       </span>
-                      <div className="font-serif tabular-nums mt-1 text-[30px] font-medium leading-none text-[#141413]">
+                      <div className="font-serif tabular-nums mt-1 text-[28px] font-medium leading-none text-[#141413]">
                         {formatDecimal(currentRoundExtreme.avgPoints, 1)}
                       </div>
-                      <p className="font-mono tabular-nums mt-1.5 text-[11.5px] text-[#66645E]">
+                      <p className="font-mono tabular-nums mt-1 text-[11px] text-[#66645E]">
                         {currentRoundExtreme.bestPoints} máx · {currentRoundExtreme.worstPoints} mín
                       </p>
                     </div>
                   </div>
+                )}
+              </div>
+
+              {currentRoundExtreme && currentRoundExtreme.snapshots.length > 0 && (
+                <>
 
                   {/* Editions at Round R */}
                   <div className="space-y-2.5">
@@ -1206,22 +1263,68 @@ export function ClubDashboard({ team }: ClubDashboardProps) {
                   <table className="w-full border-collapse text-left">
                     <thead>
                       <tr className="border-b border-[#E6E3DB] bg-[#F7F6F2] font-mono text-[10.5px] font-medium uppercase tracking-[0.06em] text-[#66645E]">
-                        <th className="py-3 pl-5 pr-2">Ano</th>
-                        <th className="px-2.5 py-3 text-right">Pos.</th>
-                        <th className="px-2.5 py-3 text-right font-semibold text-[#141413]">Pts</th>
+                        {(
+                          [
+                            { f: "year", label: "Ano", align: "left", cls: "py-3 pl-5 pr-2" },
+                            { f: "position", label: "Pos.", align: "right", cls: "px-2.5 py-3 text-right" },
+                            { f: "points", label: "Pts", align: "right", cls: "px-2.5 py-3 text-right" },
+                          ] as const
+                        ).map((col) => (
+                          <th key={col.f} className={col.cls}>
+                            <button
+                              type="button"
+                              onClick={() => handleSeasonSort(col.f)}
+                              className={cn(
+                                "inline-flex cursor-pointer items-center gap-1 uppercase hover:text-[#141413]",
+                                seasonSort === col.f && "font-semibold text-[#146C43]"
+                              )}
+                            >
+                              {col.label}
+                              {seasonSort === col.f &&
+                                (seasonSortAsc ? (
+                                  <ArrowUp className="h-3 w-3" />
+                                ) : (
+                                  <ArrowDown className="h-3 w-3" />
+                                ))}
+                            </button>
+                          </th>
+                        ))}
                         <th className="px-2.5 py-3 text-right">J</th>
                         <th className="px-2.5 py-3 text-right">V</th>
                         <th className="px-2.5 py-3 text-right">E</th>
                         <th className="px-2.5 py-3 text-right">D</th>
-                        <th className="px-2.5 py-3 text-right">GP</th>
-                        <th className="px-2.5 py-3 text-right">GC</th>
-                        <th className="px-2.5 py-3 text-right">SG</th>
-                        <th className="px-2.5 py-3 text-right">%</th>
+                        {(
+                          [
+                            { f: "goalsFor", label: "GP" },
+                            { f: "goalsAgainst", label: "GC" },
+                            { f: "goalDiff", label: "SG" },
+                            { f: "efficiency", label: "%" },
+                          ] as const
+                        ).map((col) => (
+                          <th key={col.f} className="px-2.5 py-3 text-right">
+                            <button
+                              type="button"
+                              onClick={() => handleSeasonSort(col.f)}
+                              className={cn(
+                                "inline-flex cursor-pointer items-center gap-1 uppercase hover:text-[#141413]",
+                                seasonSort === col.f && "font-semibold text-[#146C43]"
+                              )}
+                            >
+                              {col.label}
+                              {seasonSort === col.f &&
+                                (seasonSortAsc ? (
+                                  <ArrowUp className="h-3 w-3" />
+                                ) : (
+                                  <ArrowDown className="h-3 w-3" />
+                                ))}
+                            </button>
+                          </th>
+                        ))}
                         <th className="py-3 pl-2.5 pr-5 text-right">Tabela</th>
                       </tr>
                     </thead>
                     <tbody className="font-mono tabular-nums divide-y divide-[#EFECE5] text-[13px]">
-                      {[...analytics.seasonSummaries].reverse().map((s) => {
+                      {sortedSeasonSummaries.map((s) => {
                         const sData = allSeasons.find((x) => x.year === s.year);
                         const finalR = sData?.totalRounds ?? 38;
                         const href = `/?divisao=${competitionId}&ano=${s.year}&rodada=${finalR}`;
@@ -1461,62 +1564,95 @@ export function ClubDashboard({ team }: ClubDashboardProps) {
                         </div>
                       </div>
 
-                      {h2hBiggestWin && (
-                        <div className="border-t border-[#EFECE5] pt-3.5 text-[12px]">
-                          <span className="font-mono block text-[10px] uppercase tracking-[0.06em] text-[#8A877F]">
-                            Maior vitória do {team.shortName} no confronto
-                          </span>
-                          <span className="font-mono tabular-nums mt-1 block font-semibold text-[#146C43]">
-                            {team.code} {h2hBiggestWin.teamGoals} × {h2hBiggestWin.opponentGoals}{" "}
-                            {opponentTeam?.code} ({h2hBiggestWin.year} · R{h2hBiggestWin.round})
-                          </span>
+                      {(h2hBiggestWin || h2hBiggestLoss) && (
+                        <div className="grid grid-cols-1 gap-3 border-t border-[#EFECE5] pt-3.5 text-[12px] sm:grid-cols-2">
+                          {h2hBiggestWin && (
+                            <div>
+                              <span className="font-mono block text-[10px] uppercase tracking-[0.06em] text-[#8A877F]">
+                                Maior vitória
+                              </span>
+                              <span className="font-mono tabular-nums mt-1 block font-semibold text-[#146C43]">
+                                {team.code} {h2hBiggestWin.teamGoals} × {h2hBiggestWin.opponentGoals}{" "}
+                                {opponentTeam?.code} ({h2hBiggestWin.year})
+                              </span>
+                            </div>
+                          )}
+                          {h2hBiggestLoss && (
+                            <div>
+                              <span className="font-mono block text-[10px] uppercase tracking-[0.06em] text-[#8A877F]">
+                                Maior derrota
+                              </span>
+                              <span className="font-mono tabular-nums mt-1 block font-semibold text-[#B91C1C]">
+                                {team.code} {h2hBiggestLoss.teamGoals} ×{" "}
+                                {h2hBiggestLoss.opponentGoals} {opponentTeam?.code} (
+                                {h2hBiggestLoss.year})
+                              </span>
+                            </div>
+                          )}
                         </div>
                       )}
                     </div>
                   </div>
 
-                  {/* Right: Full Scrollable Match History down to the 1st game */}
+                  {/* Right: Full Scrollable Match History with Filters */}
                   <div className="rounded-xl border border-[#E6E3DB] bg-white lg:col-span-7">
-                    <div className="flex items-center justify-between border-b border-[#E6E3DB] bg-[#F7F6F2] px-5 py-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6E3DB] bg-[#F7F6F2] px-4 py-3">
                       <span className="font-mono text-[10.5px] font-medium uppercase tracking-[0.06em] text-[#66645E]">
-                        Todos os {h2h.matches.length} confrontos
+                        {filteredH2hMatches.length} de {h2h.matches.length} confrontos
                       </span>
-                      <span className="font-mono text-[10px] text-[#8A877F]">
-                        Mais recente → 1º jogo
-                      </span>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <SegmentedControl
+                          options={H2H_RESULT_FILTER}
+                          value={h2hResultFilter}
+                          onChange={setH2hResultFilter}
+                          layoutId="h2h-res-filter"
+                        />
+                        <SegmentedControl
+                          options={H2H_VENUE_FILTER}
+                          value={h2hVenueFilter}
+                          onChange={setH2hVenueFilter}
+                          layoutId="h2h-ven-filter"
+                        />
+                      </div>
                     </div>
 
                     <div className="max-h-[420px] divide-y divide-[#EFECE5] overflow-y-auto px-5">
-                      {h2h.matches.map((m, i) => (
-                        <div
-                          key={`${m.year}-${m.round}-${i}`}
-                          className="flex items-center justify-between py-2.5 text-[12.5px]"
-                        >
-                          <div className="font-mono flex items-center gap-2.5 text-[#66645E]">
-                            <span className="font-semibold text-[#141413]">{m.year}</span>
-                            <span className="text-[11px] text-[#8A877F]">
-                              R{String(m.round).padStart(2, "0")} ·{" "}
-                              {m.isHome ? "Casa" : "Fora"} · {formatDateBR(m.date)}
-                            </span>
-                          </div>
-                          <div className="flex items-center gap-2.5">
-                            <span className="font-mono tabular-nums font-semibold text-[#141413]">
-                              {team.code} {m.teamGoals} × {m.opponentGoals}{" "}
-                              {opponentTeam?.code ?? ""}
-                            </span>
-                            <span
-                              className={cn(
-                                "h-2 w-2 rounded-full",
-                                m.result === "W"
-                                  ? "bg-[#146C43]"
-                                  : m.result === "D"
-                                  ? "bg-[#C7C3B8]"
-                                  : "bg-[#B91C1C]"
-                              )}
-                            />
-                          </div>
+                      {filteredH2hMatches.length === 0 ? (
+                        <div className="py-10 text-center text-[12.5px] text-[#8A877F]">
+                          Nenhum confronto com esse filtro.
                         </div>
-                      ))}
+                      ) : (
+                        filteredH2hMatches.map((m, i) => (
+                          <div
+                            key={`${m.year}-${m.round}-${i}`}
+                            className="flex items-center justify-between py-2.5 text-[12.5px]"
+                          >
+                            <div className="font-mono flex items-center gap-2.5 text-[#66645E]">
+                              <span className="font-semibold text-[#141413]">{m.year}</span>
+                              <span className="text-[11px] text-[#8A877F]">
+                                R{String(m.round).padStart(2, "0")} ·{" "}
+                                {m.isHome ? "Casa" : "Fora"} · {formatDateBR(m.date)}
+                              </span>
+                            </div>
+                            <div className="flex items-center gap-2.5">
+                              <span className="font-mono tabular-nums font-semibold text-[#141413]">
+                                {team.code} {m.teamGoals} × {m.opponentGoals}{" "}
+                                {opponentTeam?.code ?? ""}
+                              </span>
+                              <span
+                                className={cn(
+                                  "h-2 w-2 rounded-full",
+                                  m.result === "W"
+                                    ? "bg-[#146C43]"
+                                    : m.result === "D"
+                                    ? "bg-[#C7C3B8]"
+                                    : "bg-[#B91C1C]"
+                                )}
+                              />
+                            </div>
+                          </div>
+                        ))
+                      )}
                     </div>
                   </div>
                 </div>
