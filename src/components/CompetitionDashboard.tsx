@@ -1,14 +1,15 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Table2 } from "lucide-react";
 import { getSeasons, TEAMS_BY_ID } from "@/lib/data-loader";
 import { computeCompetitionAnalytics } from "@/lib/standings";
 import type { Competition } from "@/lib/types";
 import { formatDateBR, formatDecimal } from "@/lib/utils";
 import { ClubBadge } from "./ClubBadge";
+import { StandingsModal } from "./StandingsModal";
 
 interface CompetitionDashboardProps {
   competition: Competition;
@@ -20,6 +21,7 @@ export function CompetitionDashboard({ competition }: CompetitionDashboardProps)
     () => computeCompetitionAnalytics(competition.id, seasons),
     [competition.id, seasons]
   );
+  const [modalYear, setModalYear] = useState<number | null>(null);
 
   const bestCampTeam = TEAMS_BY_ID[analytics.bestCampaign.teamId];
   const worstCampTeam = TEAMS_BY_ID[analytics.worstCampaign.teamId];
@@ -386,14 +388,24 @@ export function CompetitionDashboard({ competition }: CompetitionDashboardProps)
                     <td className="font-mono tabular-nums hidden px-2 py-2.5 text-right text-[12px] text-[#66645E] sm:table-cell">
                       {row.totalGoals} ({formatDecimal(row.avgGoalsPerMatch, 2)})
                     </td>
-                    <td className="py-2.5 pl-2 pr-4 text-right">
-                      <Link
-                        href={`/campeonatos/${competition.id}/${row.year}`}
-                        className="inline-flex items-center gap-1 text-[12px] font-medium text-[#146C43] hover:underline"
-                      >
-                        Raio-X
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </Link>
+                    <td className="py-3 pl-2 pr-4 text-right">
+                      <div className="inline-flex items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={() => setModalYear(row.year)}
+                          className="inline-flex cursor-pointer items-center gap-1 text-[12px] font-medium text-[#66645E] transition-colors hover:text-[#141413]"
+                        >
+                          <Table2 className="h-3.5 w-3.5" />
+                          Tabela
+                        </button>
+                        <Link
+                          href={`/campeonatos/${competition.id}/${row.year}`}
+                          className="inline-flex items-center gap-0.5 text-[12px] font-medium text-[#146C43] hover:underline"
+                        >
+                          Raio-X
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </Link>
+                      </div>
                     </td>
                   </tr>
                 );
@@ -402,6 +414,16 @@ export function CompetitionDashboard({ competition }: CompetitionDashboardProps)
           </table>
         </div>
       </section>
+
+      <StandingsModal
+        open={modalYear !== null}
+        onClose={() => setModalYear(null)}
+        competitionId={competition.id}
+        year={modalYear ?? competition.toYear}
+        initialRound={
+          seasons.find((s) => s.year === modalYear)?.totalRounds ?? 38
+        }
+      />
     </motion.div>
   );
 }

@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowUp } from "lucide-react";
+import { ArrowDown, ArrowUp, Search, X } from "lucide-react";
 import {
   getAvailableYears,
   getCompetitions,
@@ -49,6 +49,7 @@ export function HistoricalRanking() {
   const [fromYear, setFromYear] = useState<number>(minYear);
   const [toYear, setToYear] = useState<number>(maxYear);
   const [minSeasons, setMinSeasons] = useState<number>(1);
+  const [searchQuery, setSearchQuery] = useState<string>("");
   const [sortField, setSortField] = useState<SortField>("points");
   const [sortAsc, setSortAsc] = useState<boolean>(false);
 
@@ -64,12 +65,26 @@ export function HistoricalRanking() {
 
   const ranking = useMemo(() => {
     const raw = computeAllTimeRanking(allSeasons, { fromYear, toYear });
-    const filtered = raw.filter((r) => r.seasonsPlayed >= minSeasons);
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = raw.filter((r) => {
+      if (r.seasonsPlayed < minSeasons) return false;
+      if (q) {
+        const team = TEAMS_BY_ID[r.teamId];
+        if (!team) return false;
+        const hit =
+          team.name.toLowerCase().includes(q) ||
+          team.shortName.toLowerCase().includes(q) ||
+          team.code.toLowerCase().includes(q) ||
+          team.state.toLowerCase().includes(q);
+        if (!hit) return false;
+      }
+      return true;
+    });
     return [...filtered].sort((a, b) => {
       const diff = a[sortField] - b[sortField];
       return sortAsc ? diff : -diff;
     });
-  }, [allSeasons, fromYear, toYear, minSeasons, sortField, sortAsc]);
+  }, [allSeasons, fromYear, toYear, minSeasons, searchQuery, sortField, sortAsc]);
 
   const handleSort = (field: SortField) => {
     if (sortField === field) {
@@ -181,13 +196,42 @@ export function HistoricalRanking() {
         </div>
       </div>
 
+      {/* Search & Count Strip */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="relative w-full max-w-xs">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8A877F]" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Filtrar clube no ranking..."
+            className="h-8.5 w-full rounded-md border border-[#E6E3DB] bg-white pl-9 pr-7 text-[12.5px] text-[#141413] placeholder:text-[#9A978F] outline-none transition-colors focus:border-[#141413]"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery("")}
+              aria-label="Limpar busca"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer text-[#8A877F] hover:text-[#141413]"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          )}
+        </div>
+
+        <span className="font-mono text-[11px] text-[#8A877F]">
+          {ranking.length} {ranking.length === 1 ? "clube" : "clubes"} · clique nas colunas para
+          ordenar
+        </span>
+      </div>
+
       <section className="overflow-hidden rounded-lg border border-[#E6E3DB] bg-white">
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left">
             <thead>
               <tr className="border-b border-[#E6E3DB] bg-[#F7F6F2] font-mono text-[10.5px] font-medium tracking-[0.06em] text-[#66645E]">
-                <th className="w-10 py-2.5 pl-4 pr-2 uppercase">#</th>
-                <th className="px-2 py-2.5 uppercase">Clube</th>
+                <th className="w-11 py-3 pl-5 pr-2 uppercase">#</th>
+                <th className="px-2.5 py-3 uppercase">Clube</th>
                 <SortHeader field="seasonsPlayed" label="Temp." />
                 <SortHeader field="points" label="Pts" />
                 <SortHeader field="avgPointsPerSeason" label="Pts/T" />
@@ -212,10 +256,10 @@ export function HistoricalRanking() {
 
                 return (
                   <tr key={row.teamId} className="group transition-colors hover:bg-[#F7F6F2]">
-                    <td className="font-mono tabular-nums py-2.5 pl-4 pr-2 text-[12px] text-[#8A877F]">
+                    <td className="font-mono tabular-nums py-3 pl-5 pr-2 text-[12px] text-[#8A877F]">
                       {idx + 1}
                     </td>
-                    <td className="px-2 py-2.5">
+                    <td className="px-2.5 py-3">
                       <Link
                         href={`/times/${row.teamId}?divisao=${competitionId}`}
                         className="inline-flex items-center gap-2.5 font-medium text-[#141413] transition-colors group-hover:text-[#146C43]"

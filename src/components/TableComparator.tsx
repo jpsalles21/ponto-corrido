@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { LayoutGroup, motion } from "framer-motion";
-import { Link2, Link2Off, X } from "lucide-react";
+import { ArrowLeftRight, Link2, Link2Off, X } from "lucide-react";
 import {
   getAvailableYears,
   getCompetition,
@@ -69,13 +69,13 @@ function CompactStandingTable({
         <table className="w-full border-collapse text-left">
           <thead>
             <tr className="border-b border-[#EFECE5] font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-[#8A877F]">
-              <th className="w-9 py-2 pl-3.5 pr-1">#</th>
-              <th className="px-1.5 py-2">Clube</th>
-              <th className="px-1.5 py-2 text-right font-semibold text-[#141413]">Pts</th>
-              <th className="px-1.5 py-2 text-right">V</th>
-              <th className="px-1.5 py-2 text-right">E</th>
-              <th className="px-1.5 py-2 text-right">D</th>
-              <th className="py-2 pl-1.5 pr-3.5 text-right">SG</th>
+              <th className="w-10 py-2.5 pl-4 pr-1">#</th>
+              <th className="px-2 py-2.5">Clube</th>
+              <th className="px-2 py-2.5 text-right font-semibold text-[#141413]">Pts</th>
+              <th className="px-2 py-2.5 text-right">V</th>
+              <th className="px-2 py-2.5 text-right">E</th>
+              <th className="px-2 py-2.5 text-right">D</th>
+              <th className="py-2.5 pl-2 pr-4 text-right">SG</th>
             </tr>
           </thead>
           <LayoutGroup id={`compare-${id}-${competitionId}-${year}`}>
@@ -99,7 +99,7 @@ function CompactStandingTable({
                       isDimmed && "opacity-45"
                     )}
                   >
-                    <td className="relative py-2 pl-3.5 pr-1">
+                    <td className="relative py-2.5 pl-4 pr-1">
                       <span
                         className={cn(
                           "absolute bottom-0 left-0 top-0 w-[3px]",
@@ -110,7 +110,7 @@ function CompactStandingTable({
                         {row.position}
                       </span>
                     </td>
-                    <td className="px-1.5 py-2">
+                    <td className="px-2 py-2.5">
                       <Link
                         href={`/times/${row.teamId}?divisao=${competitionId}`}
                         className="inline-flex items-center gap-2 font-medium text-[#141413] hover:text-[#146C43]"
@@ -121,21 +121,21 @@ function CompactStandingTable({
                         </span>
                       </Link>
                     </td>
-                    <td className="font-mono tabular-nums px-1.5 py-2 text-right font-semibold text-[#141413]">
+                    <td className="font-mono tabular-nums px-2 py-2.5 text-right font-semibold text-[#141413]">
                       {row.points}
                     </td>
-                    <td className="font-mono tabular-nums px-1.5 py-2 text-right text-[11.5px] text-[#66645E]">
+                    <td className="font-mono tabular-nums px-2 py-2.5 text-right text-[11.5px] text-[#66645E]">
                       {row.wins}
                     </td>
-                    <td className="font-mono tabular-nums px-1.5 py-2 text-right text-[11.5px] text-[#66645E]">
+                    <td className="font-mono tabular-nums px-2 py-2.5 text-right text-[11.5px] text-[#66645E]">
                       {row.draws}
                     </td>
-                    <td className="font-mono tabular-nums px-1.5 py-2 text-right text-[11.5px] text-[#66645E]">
+                    <td className="font-mono tabular-nums px-2 py-2.5 text-right text-[11.5px] text-[#66645E]">
                       {row.losses}
                     </td>
                     <td
                       className={cn(
-                        "font-mono tabular-nums py-2 pl-1.5 pr-3.5 text-right text-[11.5px] font-medium",
+                        "font-mono tabular-nums py-2.5 pl-2 pr-4 text-right text-[11.5px] font-medium",
                         row.goalDiff > 0
                           ? "text-[#146C43]"
                           : row.goalDiff < 0
@@ -310,24 +310,43 @@ export function TableComparator() {
             />
           </div>
 
-          {/* Sync Rounds Toggle */}
-          <button
-            type="button"
-            onClick={() => {
-              const next = !syncRounds;
-              setSyncRounds(next);
-              if (next) setRoundB(roundA);
-            }}
-            className={cn(
-              "inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-md border px-3 text-[12px] font-medium transition-colors",
-              syncRounds
-                ? "border-[#141413] bg-[#141413] text-[#FAF9F6]"
-                : "border-[#E6E3DB] bg-[#FAF9F6] text-[#66645E] hover:border-[#141413] hover:text-[#141413]"
-            )}
-          >
-            {syncRounds ? <Link2 className="h-3.5 w-3.5" /> : <Link2Off className="h-3.5 w-3.5" />}
-            {syncRounds ? "Rodadas sincronizadas" : "Rodadas independentes"}
-          </button>
+          {/* Sync Rounds + Swap A/B */}
+          <div className="flex items-center justify-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => {
+                setDivA(divB);
+                setDivB(divA);
+                setAnoA(anoB);
+                setAnoB(anoA);
+                setRoundA(roundB);
+                setRoundB(roundA);
+              }}
+              title="Inverter Tabela A e Tabela B"
+              aria-label="Inverter Tabela A e Tabela B"
+              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-[#E6E3DB] bg-[#FAF9F6] text-[#66645E] transition-colors hover:border-[#141413] hover:text-[#141413]"
+            >
+              <ArrowLeftRight className="h-3.5 w-3.5" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                const next = !syncRounds;
+                setSyncRounds(next);
+                if (next) setRoundB(roundA);
+              }}
+              className={cn(
+                "inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-md border px-3 text-[12px] font-medium transition-colors",
+                syncRounds
+                  ? "border-[#141413] bg-[#141413] text-[#FAF9F6]"
+                  : "border-[#E6E3DB] bg-[#FAF9F6] text-[#66645E] hover:border-[#141413] hover:text-[#141413]"
+              )}
+            >
+              {syncRounds ? <Link2 className="h-3.5 w-3.5" /> : <Link2Off className="h-3.5 w-3.5" />}
+              {syncRounds ? "Rodadas sincronizadas" : "Rodadas independentes"}
+            </button>
+          </div>
 
           {/* Table B Picker */}
           <div className="flex flex-wrap items-center gap-2 md:justify-end">
@@ -360,7 +379,7 @@ export function TableComparator() {
           {syncRounds ? (
             <RoundSelector
               round={roundA}
-              totalRounds={38}
+              totalRounds={Math.max(seasonA?.totalRounds ?? 38, seasonB?.totalRounds ?? 38)}
               onChange={handleRoundAChange}
               subtitle="Ambas as tabelas sincronizadas na mesma rodada"
             />
@@ -370,13 +389,21 @@ export function TableComparator() {
                 <p className="font-mono mb-2 text-[10.5px] uppercase tracking-[0.07em] text-[#8A877F]">
                   Rodada da Tabela A ({anoA})
                 </p>
-                <RoundSelector round={roundA} totalRounds={38} onChange={setRoundA} />
+                <RoundSelector
+                  round={Math.min(roundA, seasonA?.totalRounds ?? 38)}
+                  totalRounds={seasonA?.totalRounds ?? 38}
+                  onChange={setRoundA}
+                />
               </div>
               <div className="border-t border-[#EFECE5] pt-4 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
                 <p className="font-mono mb-2 text-[10.5px] uppercase tracking-[0.07em] text-[#8A877F]">
                   Rodada da Tabela B ({anoB})
                 </p>
-                <RoundSelector round={roundB} totalRounds={38} onChange={setRoundB} />
+                <RoundSelector
+                  round={Math.min(roundB, seasonB?.totalRounds ?? 38)}
+                  totalRounds={seasonB?.totalRounds ?? 38}
+                  onChange={setRoundB}
+                />
               </div>
             </div>
           )}

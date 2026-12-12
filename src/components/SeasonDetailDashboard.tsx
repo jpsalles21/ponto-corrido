@@ -297,23 +297,25 @@ export function SeasonDetailDashboard({
           })}
         </div>
 
-        {/* 38-Round Leader Strip */}
-        <div className="grid grid-cols-6 gap-1.5 sm:grid-cols-10 md:grid-cols-13 lg:grid-cols-19">
-          {detail.leadersByRound.map((item) => {
-            const t = TEAMS_BY_ID[item.teamId];
-            if (!t) return null;
-            return (
-              <Link
-                key={item.round}
-                href={`/?divisao=${competition.id}&ano=${year}&rodada=${item.round}`}
-                title={`Rodada ${item.round}: ${t.name} (${item.points} pts)`}
-                className="group flex flex-col items-center gap-1 rounded-md border border-[#E6E3DB] bg-white py-2 transition-colors hover:border-[#141413]"
-              >
-                <span className="font-mono text-[9.5px] text-[#8A877F]">R{item.round}</span>
-                <ClubBadge team={t} size="xs" />
-              </Link>
-            );
-          })}
+        {/* 38-Round Leader Strip (2 clean rows of 19 on desktop) */}
+        <div className="grid grid-cols-6 gap-1.5 sm:grid-cols-10 md:grid-cols-[repeat(13,minmax(0,1fr))] lg:grid-cols-[repeat(19,minmax(0,1fr))]">
+          {detail.leadersByRound
+            .filter((item) => item.round <= (season.regularRounds ?? season.totalRounds))
+            .map((item) => {
+              const t = TEAMS_BY_ID[item.teamId];
+              if (!t) return null;
+              return (
+                <Link
+                  key={item.round}
+                  href={`/?divisao=${competition.id}&ano=${year}&rodada=${item.round}`}
+                  title={`Rodada ${item.round}: ${t.name} (${item.points} pts)`}
+                  className="group flex flex-col items-center gap-1 rounded-md border border-[#E6E3DB] bg-white py-2 transition-colors hover:border-[#141413]"
+                >
+                  <span className="font-mono text-[9.5px] text-[#8A877F]">R{item.round}</span>
+                  <ClubBadge team={t} size="xs" />
+                </Link>
+              );
+            })}
         </div>
       </section>
 
