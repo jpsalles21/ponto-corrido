@@ -10,6 +10,7 @@ import { formatDecimal } from "@/lib/utils";
 import { ClubBadge } from "./ClubBadge";
 import { CustomSelect } from "./CustomSelect";
 import { SegmentedControl, type SegmentedOption } from "./SegmentedControl";
+import { StateFlag } from "./StateFlag";
 
 type SortKey = "points" | "seasonsPlayed" | "avgPointsPerSeason" | "goalsFor" | "name";
 
@@ -47,7 +48,11 @@ export function TeamsDirectory() {
       { value: "ALL", label: "Todos os estados" },
       ...Array.from(s)
         .sort()
-        .map((uf) => ({ value: uf, label: uf })),
+        .map((uf) => ({
+          value: uf,
+          label: uf,
+          iconUrl: `/logos/states/${uf}.png`,
+        })),
     ];
   }, [allTime]);
 
@@ -85,28 +90,36 @@ export function TeamsDirectory() {
       transition={{ duration: 0.2 }}
       className="space-y-6"
     >
-      {/* Editorial Header */}
-      <div className="flex flex-col gap-4 border-b border-[#141413]/15 pb-5 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#66645E]">
-            Índice de Clubes · {competitionId === "serie-a" ? "Série A" : "Série B"} (2006–2026)
-          </p>
-          <h1 className="font-serif mt-1 text-[36px] font-medium leading-[1.05] tracking-[-0.025em] text-[#141413] sm:text-[42px]">
-            {allTime.length} clubes na era dos 20 times
-          </h1>
-        </div>
-
-        <SegmentedControl
-          options={divisionOptions}
-          value={competitionId}
-          onChange={(val) => {
-            setCompetitionId(val);
-            setStateFilter("ALL");
+      {/* Editorial Hero Card */}
+      <section className="overflow-hidden rounded-xl border border-[#E6E3DB] bg-white">
+        <div
+          className="h-[3px] w-full"
+          style={{
+            backgroundColor: competitionId === "serie-a" ? "#146C43" : "#2A9D8F",
           }}
-          layoutId="teams-division-pill"
-          size="md"
         />
-      </div>
+        <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#66645E]">
+              Índice de Clubes · {competitionId === "serie-a" ? "Série A" : "Série B"} (2006–2026)
+            </p>
+            <h1 className="font-serif mt-1 text-[34px] font-medium leading-[1.05] tracking-[-0.025em] text-[#141413] sm:text-[40px]">
+              {allTime.length} clubes na era dos 20 times
+            </h1>
+          </div>
+
+          <SegmentedControl
+            options={divisionOptions}
+            value={competitionId}
+            onChange={(val) => {
+              setCompetitionId(val);
+              setStateFilter("ALL");
+            }}
+            layoutId="teams-division-pill"
+            size="md"
+          />
+        </div>
+      </section>
 
       {/* Inline Filter Row — Zero Native Selects */}
       <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
@@ -166,13 +179,11 @@ export function TeamsDirectory() {
                   <div className="flex items-center gap-3">
                     <ClubBadge team={team} size="md" />
                     <div>
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center gap-2">
                         <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-[#141413] transition-colors group-hover:text-[#146C43]">
                           {team.name}
                         </h2>
-                        <span className="font-mono text-[10.5px] text-[#8A877F]">
-                          {team.state}
-                        </span>
+                        <StateFlag state={team.state} size="xs" />
                       </div>
                       <p className="font-mono tabular-nums mt-0.5 text-[11.5px] text-[#66645E]">
                         {row.seasonsPlayed}{" "}

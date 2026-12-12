@@ -28,6 +28,7 @@ import { CustomSelect } from "./CustomSelect";
 import { RoundSelector } from "./RoundSelector";
 import { SegmentedControl, type SegmentedOption } from "./SegmentedControl";
 import { StandingsModal } from "./StandingsModal";
+import { StateFlag } from "./StateFlag";
 import { TrophyCabinet } from "./TrophyCabinet";
 
 type ClubTab = "overview" | "rounds" | "seasons" | "h2h";
@@ -365,13 +366,11 @@ export function ClubDashboard({ team }: ClubDashboardProps) {
             <div className="flex items-center gap-4 sm:gap-5">
               <ClubBadge team={team} size="lg" />
               <div className="min-w-0">
-                <div className="flex flex-wrap items-baseline gap-2.5">
-                  <h1 className="font-serif text-[32px] font-medium leading-[1.05] tracking-[-0.025em] text-[#141413] sm:text-[40px]">
+                <div className="flex flex-wrap items-center gap-3">
+                  <h1 className="font-serif text-[32px] font-medium leading-none tracking-[-0.025em] text-[#141413] sm:text-[40px]">
                     {team.name}
                   </h1>
-                  <span className="font-mono rounded bg-[#F2F0EA] px-1.5 py-0.5 text-[11px] font-medium text-[#66645E]">
-                    {team.state}
-                  </span>
+                  <StateFlag state={team.state} size="sm" />
                 </div>
 
                 <div className="font-mono tabular-nums mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] text-[#66645E]">

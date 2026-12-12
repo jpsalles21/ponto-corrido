@@ -244,45 +244,48 @@ export function TableComparator() {
       transition={{ duration: 0.2 }}
       className="space-y-6"
     >
-      {/* Header */}
-      <div className="flex flex-col gap-4 border-b border-[#141413]/15 pb-5 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#66645E]">
-            Comparativo Lado a Lado
-          </p>
-          <h1 className="font-serif mt-1 text-[34px] font-medium leading-[1.05] tracking-[-0.025em] text-[#141413] sm:text-[40px]">
-            Comparar Tabelas
-          </h1>
-          <p className="mt-1 text-[13px] text-[#66645E]">
-            Cruze duas edições ou divisões na mesma rodada — ou em rodadas diferentes.
-          </p>
-        </div>
+      {/* Editorial Hero Card */}
+      <section className="overflow-hidden rounded-xl border border-[#E6E3DB] bg-white">
+        <div className="h-[3px] w-full bg-[#141413]" />
+        <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#66645E]">
+              Comparativo Lado a Lado
+            </p>
+            <h1 className="font-serif mt-1 text-[34px] font-medium leading-[1.05] tracking-[-0.025em] text-[#141413] sm:text-[40px]">
+              Comparar Tabelas
+            </h1>
+            <p className="mt-1 text-[13px] text-[#66645E]">
+              Cruze duas edições ou divisões na mesma rodada — ou em rodadas diferentes.
+            </p>
+          </div>
 
-        {/* Highlight Club Selector */}
-        <div className="flex items-center gap-2">
-          <CustomSelect
-            options={teamOptions}
-            value={highlightTeamId}
-            onChange={setHighlightTeamId}
-            ariaLabel="Destacar clube na comparação"
-            searchable
-            searchPlaceholder="Buscar clube..."
-            align="right"
-            triggerClassName="min-w-[200px]"
-            menuClassName="w-[240px]"
-          />
-          {highlightTeamId !== "NONE" && (
-            <button
-              type="button"
-              onClick={() => setHighlightTeamId("NONE")}
-              aria-label="Limpar destaque"
-              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-[#E6E3DB] bg-white text-[#66645E] hover:border-[#141413] hover:text-[#141413]"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          )}
+          {/* Highlight Club Selector */}
+          <div className="flex items-center gap-2 self-start sm:self-auto">
+            <CustomSelect
+              options={teamOptions}
+              value={highlightTeamId}
+              onChange={setHighlightTeamId}
+              ariaLabel="Destacar clube na comparação"
+              searchable
+              searchPlaceholder="Buscar clube..."
+              align="right"
+              triggerClassName="min-w-[200px]"
+              menuClassName="w-[240px]"
+            />
+            {highlightTeamId !== "NONE" && (
+              <button
+                type="button"
+                onClick={() => setHighlightTeamId("NONE")}
+                aria-label="Limpar destaque"
+                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-[#E6E3DB] bg-white text-[#66645E] hover:border-[#141413] hover:text-[#141413]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
+          </div>
         </div>
-      </div>
+      </section>
 
       {/* Controls Bar for Table A & Table B */}
       <section className="space-y-4 rounded-lg border border-[#E6E3DB] bg-white p-4 sm:p-5">

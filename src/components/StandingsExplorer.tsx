@@ -207,141 +207,149 @@ export function StandingsExplorer() {
       transition={{ duration: 0.2 }}
       className="space-y-6"
     >
-      {/* Editorial Masthead */}
-      <div className="flex flex-col gap-5 border-b border-[#141413]/15 pb-5 sm:flex-row sm:items-end sm:justify-between">
-        <div className="flex items-center gap-4">
-          {competition?.logo && (
-            /* eslint-disable-next-line @next/next/no-img-element */
-            <img
-              src={competition.logo}
-              alt={competition.name}
-              className="h-12 w-12 shrink-0 object-contain"
-            />
-          )}
-          <div>
-            <div className="flex items-center gap-2.5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#66645E]">
-                {competition?.name ?? "Campeonato Brasileiro"}
-              </p>
-              <Link
-                href={`/campeonatos/${competitionId}/${year}`}
-                className="font-mono inline-flex items-center gap-0.5 text-[11px] font-medium text-[#146C43] hover:underline"
-              >
-                Raio-X {year}
-                <ArrowUpRight className="h-3 w-3" />
-              </Link>
-            </div>
-            <h1 className="font-serif text-[36px] font-medium leading-[1.05] tracking-[-0.025em] text-[#141413] sm:text-[42px]">
-              Temporada <span className="tabular-nums italic">{year}</span>
-            </h1>
-          </div>
-        </div>
-
-        {/* Division + Year Controls */}
-        <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
-          <SegmentedControl
-            options={divisionOptions}
-            value={competitionId}
-            onChange={(val) => {
-              setIsPlaying(false);
-              setCompetitionId(val);
-            }}
-            layoutId="standings-division-pill"
-            size="md"
-          />
-
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              disabled={yearIndex <= 0}
-              onClick={() => {
-                setIsPlaying(false);
-                if (yearIndex > 0) setYear(years[yearIndex - 1]);
-              }}
-              aria-label="Temporada anterior"
-              className="flex h-9 w-8 cursor-pointer items-center justify-center rounded-md border border-[#E6E3DB] bg-white text-[#141413] transition-colors hover:border-[#141413] disabled:cursor-not-allowed disabled:opacity-25"
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
-
-            <CustomSelect
-              options={yearOptions}
-              value={year}
-              onChange={(y) => {
-                setIsPlaying(false);
-                setYear(y);
-              }}
-              ariaLabel="Selecionar temporada"
-              align="right"
-              triggerClassName="font-mono tabular-nums min-w-[88px] font-semibold"
-              menuClassName="min-w-[116px]"
-            />
-
-            <button
-              type="button"
-              disabled={yearIndex >= years.length - 1}
-              onClick={() => {
-                setIsPlaying(false);
-                if (yearIndex < years.length - 1) setYear(years[yearIndex + 1]);
-              }}
-              aria-label="Próxima temporada"
-              className="flex h-9 w-8 cursor-pointer items-center justify-center rounded-md border border-[#E6E3DB] bg-white text-[#141413] transition-colors hover:border-[#141413] disabled:cursor-not-allowed disabled:opacity-25"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Round Control Strip */}
-      <section className="space-y-3 border-b border-[#E6E3DB] pb-5">
-        <RoundSelector
-          round={round}
-          totalRounds={season.totalRounds}
-          onChange={(r) => {
-            setIsPlaying(false);
-            setRound(r);
+      {/* Editorial Masthead Card */}
+      <section className="overflow-hidden rounded-xl border border-[#E6E3DB] bg-white">
+        <div
+          className="h-[3px] w-full"
+          style={{
+            backgroundColor: competitionId === "serie-a" ? "#146C43" : "#2A9D8F",
           }}
-          showPlay
-          isPlaying={isPlaying}
-          onTogglePlay={handleTogglePlay}
-          subtitle={modeSubtitle(mode, round, season.totalRounds, currentRoundObj?.label)}
-          rightSlot={
-            <SegmentedControl
-              options={MODE_OPTIONS}
-              value={mode}
-              onChange={(val) => {
-                setMode(val);
-                if (val === "second_half" && round < 20) {
-                  setRound(season.totalRounds);
-                }
-              }}
-              layoutId="standings-mode-pill"
-            />
-          }
         />
+        <div className="space-y-5 p-5 sm:p-6">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-4">
+              {competition?.logo && (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src={competition.logo}
+                  alt={competition.name}
+                  className="h-12 w-12 shrink-0 object-contain"
+                />
+              )}
+              <div>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#66645E]">
+                    {competition?.name ?? "Campeonato Brasileiro"}
+                  </p>
+                  <Link
+                    href={`/campeonatos/${competitionId}/${year}`}
+                    className="font-mono inline-flex items-center gap-0.5 text-[11px] font-medium text-[#146C43] hover:underline"
+                  >
+                    Raio-X {year}
+                    <ArrowUpRight className="h-3 w-3" />
+                  </Link>
+                </div>
+                <h1 className="font-serif mt-0.5 text-[34px] font-medium leading-[1.05] tracking-[-0.025em] text-[#141413] sm:text-[40px]">
+                  Temporada <span className="tabular-nums italic">{year}</span>
+                </h1>
+              </div>
+            </div>
 
-        {/* Quick Club Spotlight */}
-        <div className="flex items-center justify-end">
-          <div className="relative flex items-center">
-            <Search className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-[#8A877F]" />
-            <input
-              type="text"
-              value={spotlight}
-              onChange={(e) => setSpotlight(e.target.value)}
-              placeholder="Destacar clube na tabela..."
-              className="h-7 w-52 rounded-md border border-[#E6E3DB] bg-white pl-8 pr-6 text-[12px] text-[#141413] placeholder:text-[#9A978F] outline-none transition-colors focus:border-[#141413]"
+            {/* Division + Year Controls */}
+            <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
+              <SegmentedControl
+                options={divisionOptions}
+                value={competitionId}
+                onChange={(val) => {
+                  setIsPlaying(false);
+                  setCompetitionId(val);
+                }}
+                layoutId="standings-division-pill"
+                size="md"
+              />
+
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  disabled={yearIndex <= 0}
+                  onClick={() => {
+                    setIsPlaying(false);
+                    if (yearIndex > 0) setYear(years[yearIndex - 1]);
+                  }}
+                  aria-label="Temporada anterior"
+                  className="flex h-9 w-8 cursor-pointer items-center justify-center rounded-md border border-[#E6E3DB] bg-white text-[#141413] transition-colors hover:border-[#141413] disabled:cursor-not-allowed disabled:opacity-25"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+
+                <CustomSelect
+                  options={yearOptions}
+                  value={year}
+                  onChange={(y) => {
+                    setIsPlaying(false);
+                    setYear(y);
+                  }}
+                  ariaLabel="Selecionar temporada"
+                  align="right"
+                  triggerClassName="font-mono tabular-nums min-w-[88px] font-semibold"
+                  menuClassName="min-w-[116px]"
+                />
+
+                <button
+                  type="button"
+                  disabled={yearIndex >= years.length - 1}
+                  onClick={() => {
+                    setIsPlaying(false);
+                    if (yearIndex < years.length - 1) setYear(years[yearIndex + 1]);
+                  }}
+                  aria-label="Próxima temporada"
+                  className="flex h-9 w-8 cursor-pointer items-center justify-center rounded-md border border-[#E6E3DB] bg-white text-[#141413] transition-colors hover:border-[#141413] disabled:cursor-not-allowed disabled:opacity-25"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-3 border-t border-[#EFECE5] pt-4">
+            <RoundSelector
+              round={round}
+              totalRounds={season.totalRounds}
+              onChange={(r) => {
+                setIsPlaying(false);
+                setRound(r);
+              }}
+              showPlay
+              isPlaying={isPlaying}
+              onTogglePlay={handleTogglePlay}
+              subtitle={modeSubtitle(mode, round, season.totalRounds, currentRoundObj?.label)}
+              rightSlot={
+                <SegmentedControl
+                  options={MODE_OPTIONS}
+                  value={mode}
+                  onChange={(val) => {
+                    setMode(val);
+                    if (val === "second_half" && round < 20) {
+                      setRound(season.totalRounds);
+                    }
+                  }}
+                  layoutId="standings-mode-pill"
+                />
+              }
             />
-            {spotlight && (
-              <button
-                type="button"
-                onClick={() => setSpotlight("")}
-                aria-label="Limpar busca"
-                className="absolute right-2 cursor-pointer text-[#8A877F] hover:text-[#141413]"
-              >
-                <X className="h-3 w-3" />
-              </button>
-            )}
+
+            <div className="flex items-center justify-end">
+              <div className="relative flex items-center">
+                <Search className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-[#8A877F]" />
+                <input
+                  type="text"
+                  value={spotlight}
+                  onChange={(e) => setSpotlight(e.target.value)}
+                  placeholder="Destacar clube na tabela..."
+                  className="h-7.5 w-52 rounded-md border border-[#E6E3DB] bg-[#FAF9F6] pl-8 pr-6 text-[12px] text-[#141413] placeholder:text-[#9A978F] outline-none transition-colors focus:border-[#141413] focus:bg-white"
+                />
+                {spotlight && (
+                  <button
+                    type="button"
+                    onClick={() => setSpotlight("")}
+                    aria-label="Limpar busca"
+                    className="absolute right-2 cursor-pointer text-[#8A877F] hover:text-[#141413]"
+                  >
+                    <X className="h-3 w-3" />
+                  </button>
+                )}
+              </div>
+            </div>
           </div>
         </div>
       </section>

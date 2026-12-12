@@ -180,44 +180,52 @@ export function WhatIfSimulator() {
       transition={{ duration: 0.2 }}
       className="space-y-6"
     >
-      {/* Masthead */}
-      <div className="flex flex-col gap-5 border-b border-[#141413]/15 pb-5 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#66645E]">
-            Simulador Histórico · {competition?.shortName} {year}
-          </p>
-          <h1 className="font-serif mt-1 text-[34px] font-medium leading-[1.05] tracking-[-0.025em] text-[#141413] sm:text-[42px]">
-            E Se?{" "}
-            <span className="italic text-[#66645E]">
-              {competition?.shortName} {year}
-            </span>
-          </h1>
-          <p className="mt-1.5 text-[13px] text-[#66645E]">
-            Altere qualquer placar de qualquer rodada e veja como a classificação mudaria em tempo
-            real.
-          </p>
-        </div>
+      {/* Editorial Hero Card */}
+      <section className="overflow-hidden rounded-xl border border-[#E6E3DB] bg-white">
+        <div
+          className="h-[3px] w-full"
+          style={{
+            backgroundColor: competitionId === "serie-a" ? "#146C43" : "#2A9D8F",
+          }}
+        />
+        <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#66645E]">
+              Simulador Histórico · {competition?.shortName} {year}
+            </p>
+            <h1 className="font-serif mt-1 text-[34px] font-medium leading-[1.05] tracking-[-0.025em] text-[#141413] sm:text-[40px]">
+              E Se?{" "}
+              <span className="italic text-[#66645E]">
+                {competition?.shortName} {year}
+              </span>
+            </h1>
+            <p className="mt-1.5 text-[13px] text-[#66645E]">
+              Altere qualquer placar de qualquer rodada e veja como a classificação mudaria em
+              tempo real.
+            </p>
+          </div>
 
-        <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
-          <SegmentedControl
-            options={divisionOptions}
-            value={competitionId}
-            onChange={setCompetitionId}
-            layoutId="whatif-div-pill"
-            size="md"
-          />
+          <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
+            <SegmentedControl
+              options={divisionOptions}
+              value={competitionId}
+              onChange={setCompetitionId}
+              layoutId="whatif-div-pill"
+              size="md"
+            />
 
-          <CustomSelect
-            options={yearOptions}
-            value={year}
-            onChange={setYear}
-            ariaLabel="Selecionar temporada"
-            align="right"
-            triggerClassName="font-mono tabular-nums min-w-[90px] font-semibold"
-            menuClassName="min-w-[110px]"
-          />
+            <CustomSelect
+              options={yearOptions}
+              value={year}
+              onChange={setYear}
+              ariaLabel="Selecionar temporada"
+              align="right"
+              triggerClassName="font-mono tabular-nums min-w-[90px] font-semibold"
+              menuClassName="min-w-[110px]"
+            />
+          </div>
         </div>
-      </div>
+      </section>
 
       {/* Round Selector + Scope Toggle */}
       <section className="space-y-3 border-b border-[#E6E3DB] pb-5">

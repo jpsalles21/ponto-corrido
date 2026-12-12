@@ -2,14 +2,16 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Table2 } from "lucide-react";
 import { getSeasons, TEAMS_BY_ID } from "@/lib/data-loader";
 import { computeCompetitionAnalytics } from "@/lib/standings";
 import type { Competition } from "@/lib/types";
-import { formatDateBR, formatDecimal } from "@/lib/utils";
+import { cn, formatDateBR, formatDecimal } from "@/lib/utils";
 import { ClubBadge } from "./ClubBadge";
 import { StandingsModal } from "./StandingsModal";
+
+type CompTab = "overview" | "seasons";
 
 interface CompetitionDashboardProps {
   competition: Competition;
@@ -22,6 +24,7 @@ export function CompetitionDashboard({ competition }: CompetitionDashboardProps)
     [competition.id, seasons]
   );
   const [modalYear, setModalYear] = useState<number | null>(null);
+  const [activeTab, setActiveTab] = useState<CompTab>("overview");
 
   const bestCampTeam = TEAMS_BY_ID[analytics.bestCampaign.teamId];
   const worstCampTeam = TEAMS_BY_ID[analytics.worstCampaign.teamId];
@@ -38,109 +41,161 @@ export function CompetitionDashboard({ competition }: CompetitionDashboardProps)
       transition={{ duration: 0.2 }}
       className="space-y-8"
     >
-      {/* Masthead */}
-      <section className="flex flex-col gap-5 border-b border-[#141413]/15 pb-6 sm:flex-row sm:items-end sm:justify-between">
-        <div className="flex items-center gap-4">
-          {competition.logo && (
-            /* eslint-disable-next-line @next/next/no-img-element */
-            <img
-              src={competition.logo}
-              alt={competition.name}
-              className="h-14 w-14 shrink-0 object-contain"
-            />
-          )}
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#66645E]">
-              Raio-X do Campeonato · {competition.fromYear}–{competition.toYear}
-            </p>
-            <h1 className="font-serif mt-0.5 text-[36px] font-medium leading-[1.05] tracking-[-0.025em] text-[#141413] sm:text-[42px]">
-              {competition.name}
-            </h1>
-          </div>
-        </div>
+      {/* Editorial Hero Card */}
+      <section className="overflow-hidden rounded-xl border border-[#E6E3DB] bg-white">
+        <div
+          className="h-[3px] w-full"
+          style={{
+            backgroundColor: competition.id === "serie-a" ? "#146C43" : "#2A9D8F",
+          }}
+        />
+        <div className="p-5 sm:p-6">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-4">
+              {competition.logo && (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src={competition.logo}
+                  alt={competition.name}
+                  className="h-14 w-14 shrink-0 object-contain"
+                />
+              )}
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#66645E]">
+                  Raio-X do Campeonato · {competition.fromYear}–{competition.toYear}
+                </p>
+                <h1 className="font-serif mt-0.5 text-[32px] font-medium leading-[1.05] tracking-[-0.025em] text-[#141413] sm:text-[40px]">
+                  {competition.name}
+                </h1>
+              </div>
+            </div>
 
-        <Link
-          href={`/?divisao=${competition.id}&ano=${competition.toYear}&rodada=38`}
-          className="inline-flex h-9 items-center gap-1.5 self-start rounded-md border border-[#E6E3DB] bg-white px-3.5 text-[12.5px] font-medium text-[#141413] transition-colors hover:border-[#141413] sm:self-auto"
-        >
-          Ver classificação {competition.toYear}
-          <ArrowUpRight className="h-3.5 w-3.5" />
-        </Link>
-      </section>
-
-      {/* Editorial Stat Strip */}
-      <section className="grid grid-cols-2 divide-y divide-[#E6E3DB] border-b border-[#E6E3DB] pb-6 md:grid-cols-5 md:divide-x md:divide-y-0">
-        <div className="pb-4 pr-4 md:pb-0">
-          <span className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#8A877F]">
-            Gols Totais
-          </span>
-          <div className="font-serif tabular-nums mt-1 text-[36px] font-medium leading-none text-[#141413]">
-            {analytics.totalGoals.toLocaleString("pt-BR")}
+            <Link
+              href={`/?divisao=${competition.id}&ano=${competition.toYear}&rodada=38`}
+              className="inline-flex h-9 items-center gap-1.5 self-start rounded-md border border-[#E6E3DB] bg-white px-3.5 text-[12.5px] font-medium text-[#141413] transition-colors hover:border-[#141413] sm:self-auto"
+            >
+              Ver classificação {competition.toYear}
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
-          <p className="font-mono tabular-nums mt-2 text-[11.5px] text-[#66645E]">
-            {formatDecimal(analytics.avgGoalsPerMatch, 2)} gols / jogo
-          </p>
-        </div>
 
-        <div className="pb-4 pl-4 md:px-5 md:pb-0">
-          <span className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#8A877F]">
-            Média do Campeão
-          </span>
-          <div className="font-serif tabular-nums mt-1 text-[36px] font-medium leading-none text-[#92400E]">
-            {formatDecimal(analytics.avgChampionPoints, 1)}
+          <div className="mt-6 flex items-center gap-6 border-t border-[#EFECE5] pt-1">
+            {[
+              { id: "overview" as const, label: "Visão Geral & Recordes" },
+              {
+                id: "seasons" as const,
+                label: `Todas as Temporadas (${analytics.totalSeasons})`,
+              },
+            ].map((tab) => {
+              const active = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveTab(tab.id)}
+                  className={cn(
+                    "relative cursor-pointer py-3 text-[13.5px] font-medium transition-colors",
+                    active ? "text-[#141413]" : "text-[#66645E] hover:text-[#141413]"
+                  )}
+                >
+                  <span>{tab.label}</span>
+                  {active && (
+                    <motion.span
+                      layoutId={`comp-tab-${competition.id}`}
+                      transition={{ type: "spring", stiffness: 480, damping: 38 }}
+                      className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#141413]"
+                    />
+                  )}
+                </button>
+              );
+            })}
           </div>
-          <p className="font-mono tabular-nums mt-2 text-[11.5px] text-[#66645E]">
-            pontos em {analytics.totalSeasons} edições
-          </p>
-        </div>
-
-        <div className="py-4 pr-4 md:px-5 md:py-0">
-          <span className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#8A877F]">
-            Nota de Corte G4
-          </span>
-          <div className="font-serif tabular-nums mt-1 text-[36px] font-medium leading-none text-[#146C43]">
-            {formatDecimal(analytics.avgFourthPoints, 1)}
-          </div>
-          <p className="font-mono tabular-nums mt-2 text-[11.5px] text-[#66645E]">
-            média do 4º colocado
-          </p>
-        </div>
-
-        <div className="py-4 pl-4 md:px-5 md:py-0">
-          <span className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#8A877F]">
-            Nota de Corte Z4
-          </span>
-          <div className="font-serif tabular-nums mt-1 text-[36px] font-medium leading-none text-[#B91C1C]">
-            {formatDecimal(analytics.avgSixteenthPoints, 1)}
-          </div>
-          <p className="font-mono tabular-nums mt-2 text-[11.5px] text-[#66645E]">
-            16º ({formatDecimal(analytics.avgSeventeenthPoints, 1)} pts no 17º)
-          </p>
-        </div>
-
-        <div className="col-span-2 pt-4 md:col-span-1 md:pl-5 md:pt-0">
-          <span className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#8A877F]">
-            Disciplina (Súmulas)
-          </span>
-          <div className="font-mono tabular-nums mt-2 flex items-center gap-3 text-[18px] font-semibold text-[#141413]">
-            <span className="inline-flex items-center gap-1.5" title="Total de cartões amarelos">
-              <span className="h-3.5 w-2.5 rounded-[1px] bg-[#EAB308]" />
-              {analytics.totalYellowCards.toLocaleString("pt-BR")}
-            </span>
-            <span className="inline-flex items-center gap-1.5" title="Total de cartões vermelhos">
-              <span className="h-3.5 w-2.5 rounded-[1px] bg-[#DC2626]" />
-              {analytics.totalRedCards.toLocaleString("pt-BR")}
-            </span>
-          </div>
-          <p className="font-mono tabular-nums mt-2 text-[11.5px] text-[#66645E]">
-            {formatDecimal(analytics.avgYellowPerMatch, 1)} CA ·{" "}
-            {formatDecimal(analytics.avgRedPerMatch, 2)} CV / jogo
-          </p>
         </div>
       </section>
 
-      {/* Split: Champions Tally + All-Time Records */}
-      <div className="grid grid-cols-1 gap-8 border-b border-[#E6E3DB] pb-8 lg:grid-cols-12">
+      <AnimatePresence mode="wait">
+        {activeTab === "overview" ? (
+          <motion.div
+            key="comp-overview"
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.16 }}
+            className="space-y-7"
+          >
+            {/* Editorial Stat Strip */}
+            <section className="grid grid-cols-2 divide-y divide-[#E6E3DB] rounded-xl border border-[#E6E3DB] bg-white md:grid-cols-5 md:divide-x md:divide-y-0">
+              <div className="p-4 sm:p-5">
+                <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#8A877F]">
+                  Gols Totais
+                </span>
+                <div className="font-serif tabular-nums mt-1.5 text-[34px] font-medium leading-none text-[#141413]">
+                  {analytics.totalGoals.toLocaleString("pt-BR")}
+                </div>
+                <p className="font-mono tabular-nums mt-2 text-[11px] text-[#66645E]">
+                  {formatDecimal(analytics.avgGoalsPerMatch, 2)} gols / jogo
+                </p>
+              </div>
+
+              <div className="p-4 sm:p-5">
+                <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#8A877F]">
+                  Média do Campeão
+                </span>
+                <div className="font-serif tabular-nums mt-1.5 text-[34px] font-medium leading-none text-[#92400E]">
+                  {formatDecimal(analytics.avgChampionPoints, 1)}
+                </div>
+                <p className="font-mono tabular-nums mt-2 text-[11px] text-[#66645E]">
+                  pontos em {analytics.totalSeasons} edições
+                </p>
+              </div>
+
+              <div className="p-4 sm:p-5">
+                <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#8A877F]">
+                  Nota de Corte G4
+                </span>
+                <div className="font-serif tabular-nums mt-1.5 text-[34px] font-medium leading-none text-[#146C43]">
+                  {formatDecimal(analytics.avgFourthPoints, 1)}
+                </div>
+                <p className="font-mono tabular-nums mt-2 text-[11px] text-[#66645E]">
+                  média do 4º colocado
+                </p>
+              </div>
+
+              <div className="p-4 sm:p-5">
+                <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#8A877F]">
+                  Nota de Corte Z4
+                </span>
+                <div className="font-serif tabular-nums mt-1.5 text-[34px] font-medium leading-none text-[#B91C1C]">
+                  {formatDecimal(analytics.avgSixteenthPoints, 1)}
+                </div>
+                <p className="font-mono tabular-nums mt-2 text-[11px] text-[#66645E]">
+                  16º ({formatDecimal(analytics.avgSeventeenthPoints, 1)} no 17º)
+                </p>
+              </div>
+
+              <div className="col-span-2 p-4 sm:p-5 md:col-span-1">
+                <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#8A877F]">
+                  Disciplina (Súmulas)
+                </span>
+                <div className="font-mono tabular-nums mt-2 flex items-center gap-3 text-[18px] font-semibold text-[#141413]">
+                  <span className="inline-flex items-center gap-1.5" title="Total de cartões amarelos">
+                    <span className="h-3.5 w-2.5 rounded-[1px] bg-[#EAB308]" />
+                    {analytics.totalYellowCards.toLocaleString("pt-BR")}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5" title="Total de cartões vermelhos">
+                    <span className="h-3.5 w-2.5 rounded-[1px] bg-[#DC2626]" />
+                    {analytics.totalRedCards.toLocaleString("pt-BR")}
+                  </span>
+                </div>
+                <p className="font-mono tabular-nums mt-2 text-[11px] text-[#66645E]">
+                  {formatDecimal(analytics.avgYellowPerMatch, 1)} CA ·{" "}
+                  {formatDecimal(analytics.avgRedPerMatch, 2)} CV / jogo
+                </p>
+              </div>
+            </section>
+
+            {/* Split: Champions Tally + All-Time Records */}
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Champions Tally */}
         <section className="lg:col-span-5">
           <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#8A877F]">
@@ -319,10 +374,17 @@ export function CompetitionDashboard({ competition }: CompetitionDashboardProps)
             )}
           </div>
         </section>
-      </div>
-
-      {/* All Editions Table */}
-      <section className="space-y-3">
+            </div>
+          </motion.div>
+        ) : (
+          <motion.section
+            key="comp-seasons"
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.16 }}
+            className="space-y-3"
+          >
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#8A877F]">
             Arquivo por Edição
@@ -421,7 +483,9 @@ export function CompetitionDashboard({ competition }: CompetitionDashboardProps)
             </tbody>
           </table>
         </div>
-      </section>
+          </motion.section>
+        )}
+      </AnimatePresence>
 
       <StandingsModal
         open={modalYear !== null}

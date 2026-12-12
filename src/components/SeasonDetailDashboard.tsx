@@ -151,48 +151,56 @@ export function SeasonDetailDashboard({
         </div>
       </div>
 
-      {/* Editorial Season Masthead */}
-      <section className="flex flex-col gap-5 border-b border-[#141413]/15 pb-6 sm:flex-row sm:items-end sm:justify-between">
-        <div className="flex items-center gap-4">
-          {competition.logo && (
-            /* eslint-disable-next-line @next/next/no-img-element */
-            <img
-              src={competition.logo}
-              alt={competition.shortName}
-              className="h-13 w-13 shrink-0 object-contain"
-            />
-          )}
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#66645E]">
-              Raio-X da Edição · {competition.shortName}
-            </p>
-            <h1 className="font-serif mt-0.5 text-[36px] font-medium leading-[1.05] tracking-[-0.025em] text-[#141413] sm:text-[44px]">
-              Brasileirão {competition.shortName}{" "}
-              <span className="tabular-nums italic">{year}</span>
-            </h1>
-          </div>
-        </div>
-
-        {champTeam && (
-          <Link
-            href={`/times/${champTeam.id}?divisao=${competition.id}`}
-            className="group flex items-center gap-3 rounded-lg border border-[#E6E3DB] bg-white px-4 py-2.5 transition-colors hover:border-[#141413]"
-          >
-            <ClubBadge team={champTeam} size="md" />
+      {/* Editorial Season Hero Card */}
+      <section className="overflow-hidden rounded-xl border border-[#E6E3DB] bg-white">
+        <div
+          className="h-[3px] w-full"
+          style={{
+            backgroundColor: competition.id === "serie-a" ? "#146C43" : "#2A9D8F",
+          }}
+        />
+        <div className="flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div className="flex items-center gap-4">
+            {competition.logo && (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                src={competition.logo}
+                alt={competition.shortName}
+                className="h-13 w-13 shrink-0 object-contain"
+              />
+            )}
             <div>
-              <span className="font-mono block text-[10px] uppercase tracking-[0.08em] text-[#92400E]">
-                Campeão {year}
-                {detail.champion.clinch && ` · Confirmado na R${detail.champion.clinch.round}`}
-              </span>
-              <span className="text-[15px] font-semibold text-[#141413] group-hover:text-[#146C43]">
-                {champTeam.name}
-              </span>
-              <span className="font-mono tabular-nums ml-2 text-[12px] text-[#66645E]">
-                {detail.champion.points} pts
-              </span>
+              <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#66645E]">
+                Raio-X da Edição · {competition.shortName}
+              </p>
+              <h1 className="font-serif mt-0.5 text-[34px] font-medium leading-[1.05] tracking-[-0.025em] text-[#141413] sm:text-[42px]">
+                Brasileirão {competition.shortName}{" "}
+                <span className="tabular-nums italic">{year}</span>
+              </h1>
             </div>
-          </Link>
-        )}
+          </div>
+
+          {champTeam && (
+            <Link
+              href={`/times/${champTeam.id}?divisao=${competition.id}`}
+              className="group flex items-center gap-3 rounded-lg border border-[#E6E3DB] bg-[#FAF9F6] px-4 py-2.5 transition-colors hover:border-[#141413]"
+            >
+              <ClubBadge team={champTeam} size="md" />
+              <div>
+                <span className="font-mono block text-[10px] uppercase tracking-[0.08em] text-[#92400E]">
+                  Campeão {year}
+                  {detail.champion.clinch && ` · Confirmado na R${detail.champion.clinch.round}`}
+                </span>
+                <span className="text-[15px] font-semibold text-[#141413] group-hover:text-[#146C43]">
+                  {champTeam.name}
+                </span>
+                <span className="font-mono tabular-nums ml-2 text-[12px] text-[#66645E]">
+                  {detail.champion.points} pts
+                </span>
+              </div>
+            </Link>
+          )}
+        </div>
       </section>
 
       {/* Season Numbers Strip */}

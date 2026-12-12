@@ -134,23 +134,30 @@ export function HistoricalRanking() {
       transition={{ duration: 0.2 }}
       className="space-y-6"
     >
-      <div className="flex flex-col gap-4 border-b border-[#141413]/15 pb-5 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#66645E]">
-            Classificação Consolidada · {competitionId === "serie-a" ? "Série A" : "Série B"}
-          </p>
-          <h1 className="font-serif mt-1 text-[36px] font-medium leading-[1.05] tracking-[-0.025em] text-[#141413] sm:text-[42px]">
-            Ranking Histórico{" "}
-            <span className="tabular-nums italic">
-              {fromYear}–{toYear}
-            </span>
-          </h1>
-          <p className="mt-1.5 text-[13px] text-[#66645E]">
-            Médias calculadas apenas sobre as temporadas disputadas por cada clube.
-          </p>
-        </div>
+      {/* Editorial Hero Card */}
+      <section className="overflow-hidden rounded-xl border border-[#E6E3DB] bg-white">
+        <div
+          className="h-[3px] w-full"
+          style={{
+            backgroundColor: competitionId === "serie-a" ? "#146C43" : "#2A9D8F",
+          }}
+        />
+        <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#66645E]">
+              Classificação Consolidada · {competitionId === "serie-a" ? "Série A" : "Série B"}
+            </p>
+            <h1 className="font-serif mt-1 text-[34px] font-medium leading-[1.05] tracking-[-0.025em] text-[#141413] sm:text-[40px]">
+              Ranking Histórico{" "}
+              <span className="tabular-nums italic">
+                {fromYear}–{toYear}
+              </span>
+            </h1>
+            <p className="mt-1.5 text-[13px] text-[#66645E]">
+              Médias calculadas apenas sobre as temporadas disputadas por cada clube.
+            </p>
+          </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
           <SegmentedControl
             options={divisionOptions}
             value={competitionId}
@@ -158,6 +165,32 @@ export function HistoricalRanking() {
             layoutId="hist-division-pill"
             size="md"
           />
+        </div>
+      </section>
+
+      {/* Unified Contextual Filter Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#E6E3DB] bg-white px-4 py-2.5">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="relative w-56">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8A877F]" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Filtrar clube no ranking..."
+              className="h-8 w-full rounded-md border border-[#E6E3DB] bg-[#FAF9F6] pl-8 pr-7 text-[12.5px] text-[#141413] placeholder:text-[#9A978F] outline-none transition-colors focus:border-[#141413] focus:bg-white"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                aria-label="Limpar busca"
+                className="absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer text-[#8A877F] hover:text-[#141413]"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
 
           <div className="flex items-center gap-1.5">
             <CustomSelect
@@ -168,8 +201,9 @@ export function HistoricalRanking() {
                 if (v > toYear) setToYear(v);
               }}
               ariaLabel="Ano inicial"
+              compact
               triggerClassName="font-mono tabular-nums font-semibold"
-              menuClassName="min-w-[96px]"
+              menuClassName="min-w-[92px]"
             />
             <span className="text-[#8A877F]">–</span>
             <CustomSelect
@@ -181,8 +215,9 @@ export function HistoricalRanking() {
               }}
               ariaLabel="Ano final"
               align="right"
+              compact
               triggerClassName="font-mono tabular-nums font-semibold"
-              menuClassName="min-w-[96px]"
+              menuClassName="min-w-[92px]"
             />
           </div>
 
@@ -192,31 +227,8 @@ export function HistoricalRanking() {
             onChange={setMinSeasons}
             ariaLabel="Mínimo de temporadas"
             align="right"
+            compact
           />
-        </div>
-      </div>
-
-      {/* Search & Count Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="relative w-full max-w-xs">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8A877F]" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Filtrar clube no ranking..."
-            className="h-8.5 w-full rounded-md border border-[#E6E3DB] bg-white pl-9 pr-7 text-[12.5px] text-[#141413] placeholder:text-[#9A978F] outline-none transition-colors focus:border-[#141413]"
-          />
-          {searchQuery && (
-            <button
-              type="button"
-              onClick={() => setSearchQuery("")}
-              aria-label="Limpar busca"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer text-[#8A877F] hover:text-[#141413]"
-            >
-              <X className="h-3.5 w-3.5" />
-            </button>
-          )}
         </div>
 
         <span className="font-mono text-[11px] text-[#8A877F]">
