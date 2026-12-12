@@ -150,6 +150,13 @@ export function ClubDashboard({ team }: ClubDashboardProps) {
     )[0];
   }, [analytics.seasonSummaries]);
 
+  const bestDefenseSeason = useMemo(() => {
+    if (analytics.seasonSummaries.length === 0) return null;
+    return [...analytics.seasonSummaries].sort(
+      (a, b) => a.goalsAgainst - b.goalsAgainst || b.year - a.year
+    )[0];
+  }, [analytics.seasonSummaries]);
+
   const topOpponents = useMemo(
     () => computeTopOpponents(team.id, filteredSeasons, 6),
     [team.id, filteredSeasons]
@@ -697,8 +704,8 @@ export function ClubDashboard({ team }: ClubDashboardProps) {
                 </div>
               </section>
 
-              {/* Club Highlights Row (3 crisp records) */}
-              <section className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              {/* Club Highlights Row (4 crisp records) */}
+              <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {bestSeasonByPoints && (
                   <button
                     type="button"
@@ -787,6 +794,43 @@ export function ClubDashboard({ team }: ClubDashboardProps) {
                         2
                       )}{" "}
                       gols / jogo
+                    </p>
+                  </button>
+                )}
+
+                {bestDefenseSeason && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setModalState({
+                        year: bestDefenseSeason.year,
+                        round:
+                          allSeasons.find((s) => s.year === bestDefenseSeason.year)
+                            ?.totalRounds ?? 38,
+                      })
+                    }
+                    className="group cursor-pointer rounded-lg border border-[#E6E3DB] bg-white p-4 text-left transition-colors hover:border-[#141413]"
+                  >
+                    <span className="font-mono text-[10px] uppercase tracking-[0.07em] text-[#8A877F]">
+                      Temporada menos vazada
+                    </span>
+                    <div className="mt-1.5 flex items-baseline justify-between">
+                      <span className="font-serif text-[22px] font-medium text-[#141413] group-hover:text-[#146C43]">
+                        Edição {bestDefenseSeason.year}
+                      </span>
+                      <span className="font-mono tabular-nums text-[12.5px] font-semibold text-[#146C43]">
+                        {bestDefenseSeason.goalsAgainst} GC
+                      </span>
+                    </div>
+                    <p className="font-mono tabular-nums mt-1 text-[11px] text-[#66645E]">
+                      Média de{" "}
+                      {formatDecimal(
+                        bestDefenseSeason.played > 0
+                          ? bestDefenseSeason.goalsAgainst / bestDefenseSeason.played
+                          : 0,
+                        2
+                      )}{" "}
+                      sofridos / jogo
                     </p>
                   </button>
                 )}
