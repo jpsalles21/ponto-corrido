@@ -626,6 +626,13 @@ export function computeClubAnalytics(
   let totalPoints = 0;
   let totalGF = 0;
   let totalGA = 0;
+  let totalYellow = 0;
+  let totalRed = 0;
+  let matchesWithCardData = 0;
+  let cleanSheets = 0;
+  let failedToScore = 0;
+  let longestWinStreak = 0;
+  let longestUnbeatenStreak = 0;
 
   const titles: number[] = [];
   const runnerUps: number[] = [];
@@ -692,6 +699,8 @@ export function computeClubAnalytics(
     let sPoints = 0;
     let sGF = 0;
     let sGA = 0;
+    let curWinStreak = 0;
+    let curUnbeatenStreak = 0;
 
     for (const r of season.rounds) {
       if (half === "first" && r.round > 19) continue;
@@ -707,20 +716,38 @@ export function computeClubAnalytics(
         if (m.doubleWO) {
           sLosses += 1;
           sGA += 3;
+          curWinStreak = 0;
+          curUnbeatenStreak = 0;
           continue;
         }
         const gf = isHome ? m.homeGoals : m.awayGoals;
         const ga = isHome ? m.awayGoals : m.homeGoals;
         sGF += gf;
         sGA += ga;
+        if (ga === 0) cleanSheets += 1;
+        if (gf === 0) failedToScore += 1;
+        if (m.homeYellow !== undefined || m.homeRed !== undefined) {
+          matchesWithCardData += 1;
+          totalYellow += isHome ? (m.homeYellow ?? 0) : (m.awayYellow ?? 0);
+          totalRed += isHome ? (m.homeRed ?? 0) : (m.awayRed ?? 0);
+        }
         if (gf > ga) {
           sWins += 1;
           sPoints += 3;
+          curWinStreak += 1;
+          curUnbeatenStreak += 1;
+          if (curWinStreak > longestWinStreak) longestWinStreak = curWinStreak;
+          if (curUnbeatenStreak > longestUnbeatenStreak) longestUnbeatenStreak = curUnbeatenStreak;
         } else if (gf < ga) {
           sLosses += 1;
+          curWinStreak = 0;
+          curUnbeatenStreak = 0;
         } else {
           sDraws += 1;
           sPoints += 1;
+          curWinStreak = 0;
+          curUnbeatenStreak += 1;
+          if (curUnbeatenStreak > longestUnbeatenStreak) longestUnbeatenStreak = curUnbeatenStreak;
         }
       }
     }
@@ -843,6 +870,15 @@ export function computeClubAnalytics(
     g4Count,
     g6Count,
     z4Count,
+    yellowCards: totalYellow,
+    redCards: totalRed,
+    matchesWithCardData,
+    avgYellowPerMatch: matchesWithCardData > 0 ? totalYellow / matchesWithCardData : 0,
+    avgRedPerMatch: matchesWithCardData > 0 ? totalRed / matchesWithCardData : 0,
+    cleanSheets,
+    failedToScore,
+    longestWinStreak,
+    longestUnbeatenStreak,
     libertadoresViaLeagueYears,
     sulAmericanaViaLeagueYears,
     promotionYears,
@@ -940,6 +976,97 @@ export function computeHeadToHead(
   };
 }
 
+export interface ClubTopOpponent {
+  opponentId: string;
+  played: number;
+  wins: number;
+  draws: number;
+  losses: number;
+}
+
+export function computeTopOpponents(
+  teamId: string,
+  seasons: SeasonData[],
+  limit = 6
+): ClubTopOpponent[] {
+  const map = new Map<string, ClubTopOpponent>();
+  for (const season of seasons) {
+    if (!season.teams.includes(teamId)) continue;
+    for (const r of season.rounds) {
+      for (const m of r.matches) {
+        if (m.doubleWO) continue;
+        const isHome = m.home === teamId;
+        const isAway = m.away === teamId;
+        if (!isHome && !isAway) continue;
+        const opp = isHome ? m.away : m.home;
+        const tg = isHome ? m.homeGoals : m.awayGoals;
+        const og = isHome ? m.awayGoals : m.homeGoals;
+        if (!map.has(opp)) {
+          map.set(opp, { opponentId: opp, played: 0, wins: 0, draws: 0, losses: 0 });
+        }
+        const entry = map.get(opp)!;
+        entry.played += 1;
+        if (tg > og) entry.wins += 1;
+        else if (tg < og) entry.losses += 1;
+        else entry.draws += 1;
+      }
+    }
+  }
+  return Array.from(map.values())
+    .sort((a, b) => b.played - a.played || b.wins - a.wins)
+    .slice(0, limit);
+}
+
+export interface ClubBestMatch {
+  year: number;
+  round: number;
+  date: string;
+  opponentId: string;
+  isHome: boolean;
+  teamGoals: number;
+  opponentGoals: number;
+}
+
+export function computeClubBiggestWin(
+  teamId: string,
+  seasons: SeasonData[]
+): ClubBestMatch | null {
+  let best: ClubBestMatch | null = null;
+  for (const season of seasons) {
+    if (!season.teams.includes(teamId)) continue;
+    for (const r of season.rounds) {
+      for (const m of r.matches) {
+        if (m.doubleWO) continue;
+        const isHome = m.home === teamId;
+        const isAway = m.away === teamId;
+        if (!isHome && !isAway) continue;
+        const tg = isHome ? m.homeGoals : m.awayGoals;
+        const og = isHome ? m.awayGoals : m.homeGoals;
+        if (tg <= og) continue;
+        const diff = tg - og;
+        const bestDiff = best ? best.teamGoals - best.opponentGoals : -1;
+        if (
+          !best ||
+          diff > bestDiff ||
+          (diff === bestDiff && tg > best.teamGoals) ||
+          (diff === bestDiff && tg === best.teamGoals && season.year > best.year)
+        ) {
+          best = {
+            year: season.year,
+            round: r.round,
+            date: m.date,
+            opponentId: isHome ? m.away : m.home,
+            isHome,
+            teamGoals: tg,
+            opponentGoals: og,
+          };
+        }
+      }
+    }
+  }
+  return best;
+}
+
 export function computeAllTimeRanking(
   seasons: SeasonData[],
   options: { fromYear?: number; toYear?: number } = {}
@@ -1002,19 +1129,39 @@ export function computeSeasonDetail(season: SeasonData): SeasonDetailAnalytics {
 
   let totalMatches = 0;
   let totalGoals = 0;
+  let totalYellowCards = 0;
+  let totalRedCards = 0;
+  let hasCardData = false;
   let homeWins = 0;
   let draws = 0;
   let awayWins = 0;
   let biggestWin: BiggestMatchRecord | null = null;
   let highestScoringMatch: BiggestMatchRecord | null = null;
+  const cleanSheetsMap = new Map<string, number>();
+  let highestScoringRound: { round: number; goals: number } | null = null;
 
   for (const r of season.rounds) {
+    let roundGoals = 0;
     for (const m of r.matches) {
       if (m.doubleWO) continue;
       totalMatches += 1;
       const tot = m.homeGoals + m.awayGoals;
       const diff = Math.abs(m.homeGoals - m.awayGoals);
       totalGoals += tot;
+      roundGoals += tot;
+
+      if (m.awayGoals === 0) {
+        cleanSheetsMap.set(m.home, (cleanSheetsMap.get(m.home) ?? 0) + 1);
+      }
+      if (m.homeGoals === 0) {
+        cleanSheetsMap.set(m.away, (cleanSheetsMap.get(m.away) ?? 0) + 1);
+      }
+
+      if (m.homeYellow !== undefined || m.homeRed !== undefined) {
+        hasCardData = true;
+        totalYellowCards += (m.homeYellow ?? 0) + (m.awayYellow ?? 0);
+        totalRedCards += (m.homeRed ?? 0) + (m.awayRed ?? 0);
+      }
 
       if (m.homeGoals > m.awayGoals) homeWins += 1;
       else if (m.awayGoals > m.homeGoals) awayWins += 1;
@@ -1049,6 +1196,12 @@ export function computeSeasonDetail(season: SeasonData): SeasonDetailAnalytics {
         highestScoringMatch = rec;
       }
     }
+    if (
+      r.round <= (season.regularRounds ?? season.totalRounds) &&
+      (!highestScoringRound || roundGoals > highestScoringRound.goals)
+    ) {
+      highestScoringRound = { round: r.round, goals: roundGoals };
+    }
   }
 
   const leadersByRound = allRounds.map((table, idx) => ({
@@ -1071,6 +1224,25 @@ export function computeSeasonDetail(season: SeasonData): SeasonDetailAnalytics {
   const bestDefense = [...finalStandings].sort(
     (a, b) => a.goalsAgainst - b.goalsAgainst || a.position - b.position
   )[0];
+
+  const cardScore = (r: StandingRow) => r.redCards * 3 + r.yellowCards;
+  const mostDisciplined = hasCardData
+    ? [...finalStandings].sort(
+        (a, b) => cardScore(a) - cardScore(b) || a.redCards - b.redCards || a.position - b.position
+      )[0]
+    : null;
+  const leastDisciplined = hasCardData
+    ? [...finalStandings].sort(
+        (a, b) => cardScore(b) - cardScore(a) || b.redCards - a.redCards || a.position - b.position
+      )[0]
+    : null;
+
+  let cleanSheetsLeader: { teamId: string; count: number } | null = null;
+  for (const [tid, cnt] of cleanSheetsMap.entries()) {
+    if (!cleanSheetsLeader || cnt > cleanSheetsLeader.count) {
+      cleanSheetsLeader = { teamId: tid, count: cnt };
+    }
+  }
 
   return {
     competitionId: season.competitionId,
@@ -1096,6 +1268,15 @@ export function computeSeasonDetail(season: SeasonData): SeasonDetailAnalytics {
     secondHalfChampion: secondHalf[0],
     biggestWin,
     highestScoringMatch,
+    totalYellowCards,
+    totalRedCards,
+    hasCardData,
+    avgYellowPerMatch: hasCardData && totalMatches > 0 ? totalYellowCards / totalMatches : 0,
+    avgRedPerMatch: hasCardData && totalMatches > 0 ? totalRedCards / totalMatches : 0,
+    mostDisciplined,
+    leastDisciplined,
+    cleanSheetsLeader,
+    highestScoringRound,
     leadersByRound,
     leaderCounts,
     finalStandings,
@@ -1108,6 +1289,9 @@ export function computeCompetitionAnalytics(
 ): CompetitionAnalytics {
   let totalMatches = 0;
   let totalGoals = 0;
+  let totalYellowCards = 0;
+  let totalRedCards = 0;
+  let matchesWithCardData = 0;
   let totalHomeWins = 0;
   let totalDraws = 0;
   let totalAwayWins = 0;
@@ -1131,6 +1315,11 @@ export function computeCompetitionAnalytics(
     const detail = computeSeasonDetail(s);
     totalMatches += detail.totalMatches;
     totalGoals += detail.totalGoals;
+    if (detail.hasCardData) {
+      totalYellowCards += detail.totalYellowCards;
+      totalRedCards += detail.totalRedCards;
+      matchesWithCardData += detail.totalMatches;
+    }
     totalHomeWins += detail.homeWins;
     totalDraws += detail.draws;
     totalAwayWins += detail.awayWins;
@@ -1237,6 +1426,11 @@ export function computeCompetitionAnalytics(
     totalMatches,
     totalGoals,
     avgGoalsPerMatch: totalMatches > 0 ? totalGoals / totalMatches : 0,
+    totalYellowCards,
+    totalRedCards,
+    matchesWithCardData,
+    avgYellowPerMatch: matchesWithCardData > 0 ? totalYellowCards / matchesWithCardData : 0,
+    avgRedPerMatch: matchesWithCardData > 0 ? totalRedCards / matchesWithCardData : 0,
     homeWinPct: totalMatches > 0 ? (totalHomeWins / totalMatches) * 100 : 0,
     drawPct: totalMatches > 0 ? (totalDraws / totalMatches) * 100 : 0,
     awayWinPct: totalMatches > 0 ? (totalAwayWins / totalMatches) * 100 : 0,

@@ -72,6 +72,33 @@ export function SeasonDetailDashboard({
       team: TEAMS_BY_ID[detail.secondHalfChampion.teamId],
       value: `${detail.secondHalfChampion.points} pts no returno`,
     },
+    ...(detail.cleanSheetsLeader
+      ? [
+          {
+            label: "Mais jogos sem sofrer gol",
+            team: TEAMS_BY_ID[detail.cleanSheetsLeader.teamId],
+            value: `${detail.cleanSheetsLeader.count} partidas invicto na defesa`,
+          },
+        ]
+      : []),
+    ...(detail.mostDisciplined
+      ? [
+          {
+            label: "Mais disciplinado",
+            team: TEAMS_BY_ID[detail.mostDisciplined.teamId],
+            value: `${detail.mostDisciplined.yellowCards} CA · ${detail.mostDisciplined.redCards} CV`,
+          },
+        ]
+      : []),
+    ...(detail.leastDisciplined
+      ? [
+          {
+            label: "Mais cartões recebidos",
+            team: TEAMS_BY_ID[detail.leastDisciplined.teamId],
+            value: `${detail.leastDisciplined.yellowCards} CA · ${detail.leastDisciplined.redCards} CV`,
+          },
+        ]
+      : []),
   ];
 
   return (
@@ -169,7 +196,7 @@ export function SeasonDetailDashboard({
       </section>
 
       {/* Season Numbers Strip */}
-      <section className="grid grid-cols-2 divide-y divide-[#E6E3DB] border-b border-[#E6E3DB] pb-6 md:grid-cols-4 md:divide-x md:divide-y-0">
+      <section className="grid grid-cols-2 divide-y divide-[#E6E3DB] border-b border-[#E6E3DB] pb-6 md:grid-cols-5 md:divide-x md:divide-y-0">
         <div className="pb-4 pr-4 md:pb-0">
           <span className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#8A877F]">
             Gols na Edição
@@ -178,8 +205,38 @@ export function SeasonDetailDashboard({
             {detail.totalGoals}
           </div>
           <p className="font-mono tabular-nums mt-2 text-[11.5px] text-[#66645E]">
-            {formatDecimal(detail.avgGoalsPerMatch, 2)} gols / jogo ({detail.totalMatches} jogos)
+            {formatDecimal(detail.avgGoalsPerMatch, 2)}/jogo
+            {detail.highestScoringRound &&
+              ` · Pico R${detail.highestScoringRound.round} (${detail.highestScoringRound.goals}g)`}
           </p>
+        </div>
+
+        <div className="pb-4 pl-4 md:px-5 md:pb-0">
+          <span className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#8A877F]">
+            Cartões na Edição
+          </span>
+          {detail.hasCardData ? (
+            <>
+              <div className="font-mono tabular-nums mt-2 flex items-center gap-3 text-[18px] font-semibold text-[#141413]">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-3.5 w-2.5 rounded-[1px] bg-[#EAB308]" />
+                  {detail.totalYellowCards.toLocaleString("pt-BR")}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-3.5 w-2.5 rounded-[1px] bg-[#DC2626]" />
+                  {detail.totalRedCards}
+                </span>
+              </div>
+              <p className="font-mono tabular-nums mt-2 text-[11.5px] text-[#66645E]">
+                {formatDecimal(detail.avgYellowPerMatch, 1)} CA ·{" "}
+                {formatDecimal(detail.avgRedPerMatch, 2)} CV / jogo
+              </p>
+            </>
+          ) : (
+            <p className="font-mono mt-3 text-[12px] text-[#8A877F]">
+              Sem súmula eletrônica
+            </p>
+          )}
         </div>
 
         <div className="pb-4 pl-4 md:px-5 md:pb-0">

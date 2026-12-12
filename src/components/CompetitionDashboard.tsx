@@ -120,13 +120,21 @@ export function CompetitionDashboard({ competition }: CompetitionDashboardProps)
 
         <div className="col-span-2 pt-4 md:col-span-1 md:pl-5 md:pt-0">
           <span className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#8A877F]">
-            Mando de Campo
+            Disciplina (Súmulas)
           </span>
-          <div className="font-serif tabular-nums mt-1 text-[36px] font-medium leading-none text-[#141413]">
-            {formatDecimal(analytics.homeWinPct, 1)}%
+          <div className="font-mono tabular-nums mt-2 flex items-center gap-3 text-[18px] font-semibold text-[#141413]">
+            <span className="inline-flex items-center gap-1.5" title="Total de cartões amarelos">
+              <span className="h-3.5 w-2.5 rounded-[1px] bg-[#EAB308]" />
+              {analytics.totalYellowCards.toLocaleString("pt-BR")}
+            </span>
+            <span className="inline-flex items-center gap-1.5" title="Total de cartões vermelhos">
+              <span className="h-3.5 w-2.5 rounded-[1px] bg-[#DC2626]" />
+              {analytics.totalRedCards.toLocaleString("pt-BR")}
+            </span>
           </div>
           <p className="font-mono tabular-nums mt-2 text-[11.5px] text-[#66645E]">
-            E {formatDecimal(analytics.drawPct, 1)}% · Fora {formatDecimal(analytics.awayWinPct, 1)}%
+            {formatDecimal(analytics.avgYellowPerMatch, 1)} CA ·{" "}
+            {formatDecimal(analytics.avgRedPerMatch, 2)} CV / jogo
           </p>
         </div>
       </section>

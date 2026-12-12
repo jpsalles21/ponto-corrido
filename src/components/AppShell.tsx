@@ -10,6 +10,7 @@ import {
   Menu,
   Search,
   Shield,
+  Sparkles,
   Table2,
   X,
 } from "lucide-react";
@@ -29,6 +30,7 @@ const QUICK_CLUBS = [
 
 function getRouteContext(pathname: string): { section: string; title: string } {
   if (pathname === "/") return { section: "Explorar", title: "Classificação" };
+  if (pathname.startsWith("/e-se")) return { section: "Explorar", title: "E Se? (Simulador)" };
   if (pathname.startsWith("/comparar")) return { section: "Explorar", title: "Comparar Tabelas" };
   if (pathname.startsWith("/historico")) return { section: "Explorar", title: "Ranking Histórico" };
   if (pathname.startsWith("/campeonatos/serie-a/")) {
@@ -223,6 +225,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <div className="space-y-0.5">
             {[
               { href: "/", label: "Classificação", icon: Table2, active: pathname === "/" },
+              {
+                href: "/e-se",
+                label: "E Se? (Simulador)",
+                icon: Sparkles,
+                active: pathname.startsWith("/e-se"),
+              },
               {
                 href: "/comparar",
                 label: "Comparar Tabelas",
