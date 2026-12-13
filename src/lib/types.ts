@@ -487,6 +487,8 @@ export interface PlayerStint {
   clubName: string;
   from: string; // YYYY-MM
   to: string | null; // YYYY-MM or null (atual)
+  matches?: number;
+  goals?: number;
 }
 
 export interface PlayerRecord {

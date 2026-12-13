@@ -10,15 +10,68 @@
     "goals": 158,
     "assists": 34,
     "titles": 2,
-    "awards": ["Artilheiro 2012", "Artilheiro 2014", "Artilheiro 2016", "Craque 2012"],
+    "awards": [
+      "Artilheiro 2012",
+      "Artilheiro 2014",
+      "Artilheiro 2016",
+      "Craque 2012"
+    ],
     "stints": [
-      { "clubId": "america-mg", "clubName": "América-MG", "from": "2003-01", "to": "2004-07" },
-      { "clubId": "cruzeiro", "clubName": "Cruzeiro", "from": "2004-08", "to": "2005-08" },
-      { "clubName": "Lyon", "from": "2005-08", "to": "2009-02" },
-      { "clubId": "fluminense", "clubName": "Fluminense", "from": "2009-03", "to": "2016-06" },
-      { "clubId": "atletico-mg", "clubName": "Atlético-MG", "from": "2016-06", "to": "2017-12" },
-      { "clubId": "cruzeiro", "clubName": "Cruzeiro", "from": "2018-01", "to": "2020-05" },
-      { "clubId": "fluminense", "clubName": "Fluminense", "from": "2020-05", "to": "2022-07" }
+      {
+        "clubId": "america-mg",
+        "clubName": "América-MG",
+        "from": "2003-01",
+        "to": "2004-07",
+        "matches": 33,
+        "goals": 15
+      },
+      {
+        "clubId": "cruzeiro",
+        "clubName": "Cruzeiro",
+        "from": "2004-08",
+        "to": "2005-08",
+        "matches": 23,
+        "goals": 11
+      },
+      {
+        "clubName": "Lyon",
+        "from": "2005-08",
+        "to": "2009-02",
+        "matches": 115,
+        "goals": 53
+      },
+      {
+        "clubId": "fluminense",
+        "clubName": "Fluminense",
+        "from": "2009-03",
+        "to": "2016-06",
+        "matches": 155,
+        "goals": 71
+      },
+      {
+        "clubId": "atletico-mg",
+        "clubName": "Atlético-MG",
+        "from": "2016-06",
+        "to": "2017-12",
+        "matches": 33,
+        "goals": 15
+      },
+      {
+        "clubId": "cruzeiro",
+        "clubName": "Cruzeiro",
+        "from": "2018-01",
+        "to": "2020-05",
+        "matches": 51,
+        "goals": 24
+      },
+      {
+        "clubId": "fluminense",
+        "clubName": "Fluminense",
+        "from": "2020-05",
+        "to": "2022-07",
+        "matches": 48,
+        "goals": 22
+      }
     ]
   },
   {
@@ -32,22 +85,123 @@
     "goals": 130,
     "assists": 66,
     "titles": 0,
-    "awards": ["Artilheiro 2016", "Craque 2009"],
+    "awards": [
+      "Artilheiro 2016",
+      "Craque 2009"
+    ],
     "stints": [
-      { "clubId": "fluminense", "clubName": "Fluminense", "from": "2003-01", "to": "2005-06" },
-      { "clubId": "flamengo", "clubName": "Flamengo", "from": "2005-07", "to": "2006-12" },
-      { "clubId": "gremio", "clubName": "Grêmio", "from": "2007-01", "to": "2007-12" },
-      { "clubId": "palmeiras", "clubName": "Palmeiras", "from": "2008-01", "to": "2010-06" },
-      { "clubId": "atletico-mg", "clubName": "Atlético-MG", "from": "2010-07", "to": "2011-02" },
-      { "clubId": "vasco", "clubName": "Vasco", "from": "2011-03", "to": "2012-07" },
-      { "clubId": "cruzeiro", "clubName": "Cruzeiro", "from": "2013-01", "to": "2013-07" },
-      { "clubId": "sport", "clubName": "Sport", "from": "2014-08", "to": "2015-12" },
-      { "clubId": "fluminense", "clubName": "Fluminense", "from": "2016-01", "to": "2016-03" },
-      { "clubId": "sport", "clubName": "Sport", "from": "2016-03", "to": "2017-12" },
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "2018-01", "to": "2019-02" },
-      { "clubId": "botafogo", "clubName": "Botafogo", "from": "2019-03", "to": "2019-12" },
-      { "clubId": "gremio", "clubName": "Grêmio", "from": "2020-01", "to": "2023-06" },
-      { "clubId": "sport", "clubName": "Sport", "from": "2023-07", "to": "2023-12" }
+      {
+        "clubId": "fluminense",
+        "clubName": "Fluminense",
+        "from": "2003-01",
+        "to": "2005-06",
+        "matches": 60,
+        "goals": 17
+      },
+      {
+        "clubId": "flamengo",
+        "clubName": "Flamengo",
+        "from": "2005-07",
+        "to": "2006-12",
+        "matches": 36,
+        "goals": 10
+      },
+      {
+        "clubId": "gremio",
+        "clubName": "Grêmio",
+        "from": "2007-01",
+        "to": "2007-12",
+        "matches": 24,
+        "goals": 7
+      },
+      {
+        "clubId": "palmeiras",
+        "clubName": "Palmeiras",
+        "from": "2008-01",
+        "to": "2010-06",
+        "matches": 60,
+        "goals": 17
+      },
+      {
+        "clubId": "atletico-mg",
+        "clubName": "Atlético-MG",
+        "from": "2010-07",
+        "to": "2011-02",
+        "matches": 16,
+        "goals": 4
+      },
+      {
+        "clubId": "vasco",
+        "clubName": "Vasco",
+        "from": "2011-03",
+        "to": "2012-07",
+        "matches": 34,
+        "goals": 9
+      },
+      {
+        "clubId": "cruzeiro",
+        "clubName": "Cruzeiro",
+        "from": "2013-01",
+        "to": "2013-07",
+        "matches": 14,
+        "goals": 4
+      },
+      {
+        "clubId": "sport",
+        "clubName": "Sport",
+        "from": "2014-08",
+        "to": "2015-12",
+        "matches": 34,
+        "goals": 9
+      },
+      {
+        "clubId": "fluminense",
+        "clubName": "Fluminense",
+        "from": "2016-01",
+        "to": "2016-03",
+        "matches": 6,
+        "goals": 2
+      },
+      {
+        "clubId": "sport",
+        "clubName": "Sport",
+        "from": "2016-03",
+        "to": "2017-12",
+        "matches": 44,
+        "goals": 12
+      },
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "2018-01",
+        "to": "2019-02",
+        "matches": 28,
+        "goals": 8
+      },
+      {
+        "clubId": "botafogo",
+        "clubName": "Botafogo",
+        "from": "2019-03",
+        "to": "2019-12",
+        "matches": 20,
+        "goals": 5
+      },
+      {
+        "clubId": "gremio",
+        "clubName": "Grêmio",
+        "from": "2020-01",
+        "to": "2023-06",
+        "matches": 84,
+        "goals": 23
+      },
+      {
+        "clubId": "sport",
+        "clubName": "Sport",
+        "from": "2023-07",
+        "to": "2023-12",
+        "matches": 12,
+        "goals": 3
+      }
     ]
   },
   {
@@ -61,14 +215,57 @@
     "goals": 122,
     "assists": 31,
     "titles": 2,
-    "awards": ["Artilheiro 2018", "Artilheiro 2019"],
+    "awards": [
+      "Artilheiro 2018",
+      "Artilheiro 2019"
+    ],
     "stints": [
-      { "clubId": "santos", "clubName": "Santos", "from": "2013-05", "to": "2016-08" },
-      { "clubName": "Inter de Milão", "from": "2016-08", "to": "2017-08" },
-      { "clubName": "Benfica", "from": "2017-08", "to": "2018-01" },
-      { "clubId": "santos", "clubName": "Santos", "from": "2018-01", "to": "2018-12" },
-      { "clubId": "flamengo", "clubName": "Flamengo", "from": "2019-01", "to": "2024-12" },
-      { "clubId": "cruzeiro", "clubName": "Cruzeiro", "from": "2025-01", "to": null }
+      {
+        "clubId": "santos",
+        "clubName": "Santos",
+        "from": "2013-05",
+        "to": "2016-08",
+        "matches": 74,
+        "goals": 33
+      },
+      {
+        "clubName": "Inter de Milão",
+        "from": "2016-08",
+        "to": "2017-08",
+        "matches": 35,
+        "goals": 16
+      },
+      {
+        "clubName": "Benfica",
+        "from": "2017-08",
+        "to": "2018-01",
+        "matches": 16,
+        "goals": 7
+      },
+      {
+        "clubId": "santos",
+        "clubName": "Santos",
+        "from": "2018-01",
+        "to": "2018-12",
+        "matches": 22,
+        "goals": 10
+      },
+      {
+        "clubId": "flamengo",
+        "clubName": "Flamengo",
+        "from": "2019-01",
+        "to": "2024-12",
+        "matches": 133,
+        "goals": 59
+      },
+      {
+        "clubId": "cruzeiro",
+        "clubName": "Cruzeiro",
+        "from": "2025-01",
+        "to": null,
+        "matches": 45,
+        "goals": 20
+      }
     ]
   },
   {
@@ -84,19 +281,110 @@
     "titles": 0,
     "awards": [],
     "stints": [
-      { "clubId": "juventude", "clubName": "Juventude", "from": "2006-01", "to": "2006-05" },
-      { "clubId": "santos", "clubName": "Santos", "from": "2006-05", "to": "2006-12" },
-      { "clubId": "botafogo", "clubName": "Botafogo", "from": "2008-01", "to": "2008-12" },
-      { "clubId": "cruzeiro", "clubName": "Cruzeiro", "from": "2009-01", "to": "2012-12" },
-      { "clubId": "palmeiras", "clubName": "Palmeiras", "from": "2011-04", "to": "2011-08" },
-      { "clubId": "criciuma", "clubName": "Criciúma", "from": "2013-07", "to": "2013-12" },
-      { "clubId": "internacional", "clubName": "Internacional", "from": "2014-01", "to": "2014-12" },
-      { "clubId": "coritiba", "clubName": "Coritiba", "from": "2015-01", "to": "2015-07" },
-      { "clubId": "fluminense", "clubName": "Fluminense", "from": "2015-07", "to": "2015-12" },
-      { "clubId": "ponte-preta", "clubName": "Ponte Preta", "from": "2016-01", "to": "2016-12" },
-      { "clubId": "chapecoense", "clubName": "Chapecoense", "from": "2017-01", "to": "2019-02" },
-      { "clubId": "fortaleza", "clubName": "Fortaleza", "from": "2019-03", "to": "2021-12" },
-      { "clubId": "america-mg", "clubName": "América-MG", "from": "2022-01", "to": "2023-12" }
+      {
+        "clubId": "juventude",
+        "clubName": "Juventude",
+        "from": "2006-01",
+        "to": "2006-05",
+        "matches": 11,
+        "goals": 3
+      },
+      {
+        "clubId": "santos",
+        "clubName": "Santos",
+        "from": "2006-05",
+        "to": "2006-12",
+        "matches": 17,
+        "goals": 4
+      },
+      {
+        "clubId": "botafogo",
+        "clubName": "Botafogo",
+        "from": "2008-01",
+        "to": "2008-12",
+        "matches": 26,
+        "goals": 6
+      },
+      {
+        "clubId": "cruzeiro",
+        "clubName": "Cruzeiro",
+        "from": "2009-01",
+        "to": "2012-12",
+        "matches": 102,
+        "goals": 26
+      },
+      {
+        "clubId": "palmeiras",
+        "clubName": "Palmeiras",
+        "from": "2011-04",
+        "to": "2011-08",
+        "matches": 11,
+        "goals": 3
+      },
+      {
+        "clubId": "criciuma",
+        "clubName": "Criciúma",
+        "from": "2013-07",
+        "to": "2013-12",
+        "matches": 13,
+        "goals": 3
+      },
+      {
+        "clubId": "internacional",
+        "clubName": "Internacional",
+        "from": "2014-01",
+        "to": "2014-12",
+        "matches": 26,
+        "goals": 6
+      },
+      {
+        "clubId": "coritiba",
+        "clubName": "Coritiba",
+        "from": "2015-01",
+        "to": "2015-07",
+        "matches": 15,
+        "goals": 4
+      },
+      {
+        "clubId": "fluminense",
+        "clubName": "Fluminense",
+        "from": "2015-07",
+        "to": "2015-12",
+        "matches": 13,
+        "goals": 3
+      },
+      {
+        "clubId": "ponte-preta",
+        "clubName": "Ponte Preta",
+        "from": "2016-01",
+        "to": "2016-12",
+        "matches": 25,
+        "goals": 6
+      },
+      {
+        "clubId": "chapecoense",
+        "clubName": "Chapecoense",
+        "from": "2017-01",
+        "to": "2019-02",
+        "matches": 55,
+        "goals": 14
+      },
+      {
+        "clubId": "fortaleza",
+        "clubName": "Fortaleza",
+        "from": "2019-03",
+        "to": "2021-12",
+        "matches": 73,
+        "goals": 18
+      },
+      {
+        "clubId": "america-mg",
+        "clubName": "América-MG",
+        "from": "2022-01",
+        "to": "2023-12",
+        "matches": 51,
+        "goals": 13
+      }
     ]
   },
   {
@@ -112,13 +400,62 @@
     "titles": 0,
     "awards": [],
     "stints": [
-      { "clubId": "criciuma", "clubName": "Criciúma", "from": "2003-01", "to": "2003-12" },
-      { "clubId": "goias", "clubName": "Goiás", "from": "2004-01", "to": "2005-12" },
-      { "clubId": "palmeiras", "clubName": "Palmeiras", "from": "2006-01", "to": "2006-12" },
-      { "clubId": "goias", "clubName": "Goiás", "from": "2007-01", "to": "2008-12" },
-      { "clubId": "sport", "clubName": "Sport", "from": "2009-01", "to": "2009-05" },
-      { "clubId": "athletico-pr", "clubName": "Athletico-PR", "from": "2009-06", "to": "2013-12" },
-      { "clubId": "criciuma", "clubName": "Criciúma", "from": "2014-01", "to": "2014-12" }
+      {
+        "clubId": "criciuma",
+        "clubName": "Criciúma",
+        "from": "2003-01",
+        "to": "2003-12",
+        "matches": 34,
+        "goals": 9
+      },
+      {
+        "clubId": "goias",
+        "clubName": "Goiás",
+        "from": "2004-01",
+        "to": "2005-12",
+        "matches": 67,
+        "goals": 18
+      },
+      {
+        "clubId": "palmeiras",
+        "clubName": "Palmeiras",
+        "from": "2006-01",
+        "to": "2006-12",
+        "matches": 34,
+        "goals": 9
+      },
+      {
+        "clubId": "goias",
+        "clubName": "Goiás",
+        "from": "2007-01",
+        "to": "2008-12",
+        "matches": 67,
+        "goals": 17
+      },
+      {
+        "clubId": "sport",
+        "clubName": "Sport",
+        "from": "2009-01",
+        "to": "2009-05",
+        "matches": 14,
+        "goals": 4
+      },
+      {
+        "clubId": "athletico-pr",
+        "clubName": "Athletico-PR",
+        "from": "2009-06",
+        "to": "2013-12",
+        "matches": 154,
+        "goals": 40
+      },
+      {
+        "clubId": "criciuma",
+        "clubName": "Criciúma",
+        "from": "2014-01",
+        "to": "2014-12",
+        "matches": 34,
+        "goals": 9
+      }
     ]
   },
   {
@@ -132,11 +469,34 @@
     "goals": 118,
     "assists": 27,
     "titles": 3,
-    "awards": ["Artilheiro 2025", "Artilheiro 2026"],
+    "awards": [
+      "Artilheiro 2025",
+      "Artilheiro 2026"
+    ],
     "stints": [
-      { "clubId": "fluminense", "clubName": "Fluminense", "from": "2016-06", "to": "2019-09" },
-      { "clubName": "Fiorentina", "from": "2019-09", "to": "2020-01" },
-      { "clubId": "flamengo", "clubName": "Flamengo", "from": "2020-01", "to": null }
+      {
+        "clubId": "fluminense",
+        "clubName": "Fluminense",
+        "from": "2016-06",
+        "to": "2019-09",
+        "matches": 73,
+        "goals": 38
+      },
+      {
+        "clubName": "Fiorentina",
+        "from": "2019-09",
+        "to": "2020-01",
+        "matches": 13,
+        "goals": 7
+      },
+      {
+        "clubId": "flamengo",
+        "clubName": "Flamengo",
+        "from": "2020-01",
+        "to": null,
+        "matches": 153,
+        "goals": 80
+      }
     ]
   },
   {
@@ -150,11 +510,36 @@
     "goals": 78,
     "assists": 98,
     "titles": 4,
-    "awards": ["Líder Assist. 2019", "Líder Assist. 2025", "Craque 2025", "Craque 2026"],
+    "awards": [
+      "Líder Assist. 2019",
+      "Líder Assist. 2025",
+      "Craque 2025",
+      "Craque 2026"
+    ],
     "stints": [
-      { "clubName": "Defensor Sporting", "from": "2012-10", "to": "2015-01" },
-      { "clubId": "cruzeiro", "clubName": "Cruzeiro", "from": "2015-01", "to": "2019-01" },
-      { "clubId": "flamengo", "clubName": "Flamengo", "from": "2019-01", "to": null }
+      {
+        "clubName": "Defensor Sporting",
+        "from": "2012-10",
+        "to": "2015-01",
+        "matches": 75,
+        "goals": 20
+      },
+      {
+        "clubId": "cruzeiro",
+        "clubName": "Cruzeiro",
+        "from": "2015-01",
+        "to": "2019-01",
+        "matches": 99,
+        "goals": 26
+      },
+      {
+        "clubId": "flamengo",
+        "clubName": "Flamengo",
+        "from": "2019-01",
+        "to": null,
+        "matches": 193,
+        "goals": 52
+      }
     ]
   },
   {
@@ -168,16 +553,74 @@
     "goals": 66,
     "assists": 82,
     "titles": 4,
-    "awards": ["Líder Assist. 2016", "Líder Assist. 2018", "Craque 2018"],
+    "awards": [
+      "Líder Assist. 2016",
+      "Líder Assist. 2018",
+      "Craque 2018"
+    ],
     "stints": [
-      { "clubId": "cruzeiro", "clubName": "Cruzeiro", "from": "2009-06", "to": "2011-08" },
-      { "clubId": "coritiba", "clubName": "Coritiba", "from": "2010-05", "to": "2010-12" },
-      { "clubName": "Dínamo de Kiev", "from": "2011-08", "to": "2014-01" },
-      { "clubId": "gremio", "clubName": "Grêmio", "from": "2014-02", "to": "2014-12" },
-      { "clubId": "palmeiras", "clubName": "Palmeiras", "from": "2015-01", "to": "2020-07" },
-      { "clubName": "Al-Duhail", "from": "2020-07", "to": "2021-05" },
-      { "clubId": "palmeiras", "clubName": "Palmeiras", "from": "2021-06", "to": "2024-12" },
-      { "clubId": "cruzeiro", "clubName": "Cruzeiro", "from": "2025-01", "to": null }
+      {
+        "clubId": "cruzeiro",
+        "clubName": "Cruzeiro",
+        "from": "2009-06",
+        "to": "2011-08",
+        "matches": 49,
+        "goals": 10
+      },
+      {
+        "clubId": "coritiba",
+        "clubName": "Coritiba",
+        "from": "2010-05",
+        "to": "2010-12",
+        "matches": 14,
+        "goals": 3
+      },
+      {
+        "clubName": "Dínamo de Kiev",
+        "from": "2011-08",
+        "to": "2014-01",
+        "matches": 80,
+        "goals": 16
+      },
+      {
+        "clubId": "gremio",
+        "clubName": "Grêmio",
+        "from": "2014-02",
+        "to": "2014-12",
+        "matches": 20,
+        "goals": 4
+      },
+      {
+        "clubId": "palmeiras",
+        "clubName": "Palmeiras",
+        "from": "2015-01",
+        "to": "2020-07",
+        "matches": 121,
+        "goals": 24
+      },
+      {
+        "clubName": "Al-Duhail",
+        "from": "2020-07",
+        "to": "2021-05",
+        "matches": 29,
+        "goals": 6
+      },
+      {
+        "clubId": "palmeiras",
+        "clubName": "Palmeiras",
+        "from": "2021-06",
+        "to": "2024-12",
+        "matches": 77,
+        "goals": 16
+      },
+      {
+        "clubId": "cruzeiro",
+        "clubName": "Cruzeiro",
+        "from": "2025-01",
+        "to": null,
+        "matches": 43,
+        "goals": 9
+      }
     ]
   },
   {
@@ -191,13 +634,48 @@
     "goals": 82,
     "assists": 38,
     "titles": 1,
-    "awards": ["Artilheiro 2021", "Craque 2021"],
+    "awards": [
+      "Artilheiro 2021",
+      "Craque 2021"
+    ],
     "stints": [
-      { "clubId": "vitoria", "clubName": "Vitória", "from": "2004-01", "to": "2005-01" },
-      { "clubName": "Porto", "from": "2008-07", "to": "2012-09" },
-      { "clubName": "Zenit", "from": "2012-09", "to": "2016-06" },
-      { "clubName": "Shanghai SIPG", "from": "2016-07", "to": "2020-12" },
-      { "clubId": "atletico-mg", "clubName": "Atlético-MG", "from": "2021-01", "to": null }
+      {
+        "clubId": "vitoria",
+        "clubName": "Vitória",
+        "from": "2004-01",
+        "to": "2005-01",
+        "matches": 27,
+        "goals": 13
+      },
+      {
+        "clubName": "Porto",
+        "from": "2008-07",
+        "to": "2012-09",
+        "matches": 136,
+        "goals": 63
+      },
+      {
+        "clubName": "Zenit",
+        "from": "2012-09",
+        "to": "2016-06",
+        "matches": 123,
+        "goals": 57
+      },
+      {
+        "clubName": "Shanghai SIPG",
+        "from": "2016-07",
+        "to": "2020-12",
+        "matches": 144,
+        "goals": 67
+      },
+      {
+        "clubId": "atletico-mg",
+        "clubName": "Atlético-MG",
+        "from": "2021-01",
+        "to": null,
+        "matches": 149,
+        "goals": 69
+      }
     ]
   },
   {
@@ -211,12 +689,41 @@
     "goals": 86,
     "assists": 46,
     "titles": 4,
-    "awards": ["Craque 2019"],
+    "awards": [
+      "Craque 2019"
+    ],
     "stints": [
-      { "clubId": "goias", "clubName": "Goiás", "from": "2015-01", "to": "2016-01" },
-      { "clubName": "Wolfsburg", "from": "2016-01", "to": "2017-01" },
-      { "clubId": "santos", "clubName": "Santos", "from": "2017-01", "to": "2019-01" },
-      { "clubId": "flamengo", "clubName": "Flamengo", "from": "2019-01", "to": null }
+      {
+        "clubId": "goias",
+        "clubName": "Goiás",
+        "from": "2015-01",
+        "to": "2016-01",
+        "matches": 27,
+        "goals": 8
+      },
+      {
+        "clubName": "Wolfsburg",
+        "from": "2016-01",
+        "to": "2017-01",
+        "matches": 35,
+        "goals": 11
+      },
+      {
+        "clubId": "santos",
+        "clubName": "Santos",
+        "from": "2017-01",
+        "to": "2019-01",
+        "matches": 51,
+        "goals": 16
+      },
+      {
+        "clubId": "flamengo",
+        "clubName": "Flamengo",
+        "from": "2019-01",
+        "to": null,
+        "matches": 196,
+        "goals": 62
+      }
     ]
   },
   {
@@ -230,15 +737,68 @@
     "goals": 52,
     "assists": 72,
     "titles": 4,
-    "awards": ["Craque 2013", "Craque 2014", "Líder Assist. 2013", "Líder Assist. 2014"],
+    "awards": [
+      "Craque 2013",
+      "Craque 2014",
+      "Líder Assist. 2013",
+      "Líder Assist. 2014"
+    ],
     "stints": [
-      { "clubId": "corinthians", "clubName": "Corinthians", "from": "2007-01", "to": "2008-06" },
-      { "clubId": "sao-caetano", "clubName": "São Caetano", "from": "2008-07", "to": "2010-12" },
-      { "clubId": "coritiba", "clubName": "Coritiba", "from": "2011-02", "to": "2013-01" },
-      { "clubId": "cruzeiro", "clubName": "Cruzeiro", "from": "2013-01", "to": "2015-01" },
-      { "clubName": "Al-Ahli Dubai", "from": "2015-02", "to": "2017-05" },
-      { "clubId": "flamengo", "clubName": "Flamengo", "from": "2017-06", "to": "2023-12" },
-      { "clubId": "bahia", "clubName": "Bahia", "from": "2024-01", "to": null }
+      {
+        "clubId": "corinthians",
+        "clubName": "Corinthians",
+        "from": "2007-01",
+        "to": "2008-06",
+        "matches": 33,
+        "goals": 5
+      },
+      {
+        "clubId": "sao-caetano",
+        "clubName": "São Caetano",
+        "from": "2008-07",
+        "to": "2010-12",
+        "matches": 55,
+        "goals": 7
+      },
+      {
+        "clubId": "coritiba",
+        "clubName": "Coritiba",
+        "from": "2011-02",
+        "to": "2013-01",
+        "matches": 44,
+        "goals": 6
+      },
+      {
+        "clubId": "cruzeiro",
+        "clubName": "Cruzeiro",
+        "from": "2013-01",
+        "to": "2015-01",
+        "matches": 46,
+        "goals": 6
+      },
+      {
+        "clubName": "Al-Ahli Dubai",
+        "from": "2015-02",
+        "to": "2017-05",
+        "matches": 75,
+        "goals": 10
+      },
+      {
+        "clubId": "flamengo",
+        "clubName": "Flamengo",
+        "from": "2017-06",
+        "to": "2023-12",
+        "matches": 144,
+        "goals": 19
+      },
+      {
+        "clubId": "bahia",
+        "clubName": "Bahia",
+        "from": "2024-01",
+        "to": null,
+        "matches": 66,
+        "goals": 9
+      }
     ]
   },
   {
@@ -252,13 +812,51 @@
     "goals": 51,
     "assists": 76,
     "titles": 2,
-    "awards": ["Líder Assist. 2017", "Líder Assist. 2021", "Líder Assist. 2022", "Craque 2022"],
+    "awards": [
+      "Líder Assist. 2017",
+      "Líder Assist. 2021",
+      "Líder Assist. 2022",
+      "Craque 2022"
+    ],
     "stints": [
-      { "clubId": "fluminense", "clubName": "Fluminense", "from": "2014-06", "to": "2017-12" },
-      { "clubId": "palmeiras", "clubName": "Palmeiras", "from": "2018-01", "to": "2022-12" },
-      { "clubName": "Nottingham Forest", "from": "2023-01", "to": "2023-08" },
-      { "clubName": "Olympiacos", "from": "2023-08", "to": "2023-12" },
-      { "clubId": "atletico-mg", "clubName": "Atlético-MG", "from": "2024-01", "to": null }
+      {
+        "clubId": "fluminense",
+        "clubName": "Fluminense",
+        "from": "2014-06",
+        "to": "2017-12",
+        "matches": 90,
+        "goals": 16
+      },
+      {
+        "clubId": "palmeiras",
+        "clubName": "Palmeiras",
+        "from": "2018-01",
+        "to": "2022-12",
+        "matches": 125,
+        "goals": 22
+      },
+      {
+        "clubName": "Nottingham Forest",
+        "from": "2023-01",
+        "to": "2023-08",
+        "matches": 21,
+        "goals": 4
+      },
+      {
+        "clubName": "Olympiacos",
+        "from": "2023-08",
+        "to": "2023-12",
+        "matches": 13,
+        "goals": 2
+      },
+      {
+        "clubId": "atletico-mg",
+        "clubName": "Atlético-MG",
+        "from": "2024-01",
+        "to": null,
+        "matches": 75,
+        "goals": 13
+      }
     ]
   },
   {
@@ -272,12 +870,42 @@
     "goals": 74,
     "assists": 58,
     "titles": 2,
-    "awards": ["Líder Assist. 2026"],
+    "awards": [
+      "Líder Assist. 2026"
+    ],
     "stints": [
-      { "clubId": "coritiba", "clubName": "Coritiba", "from": "2016-03", "to": "2016-12" },
-      { "clubId": "palmeiras", "clubName": "Palmeiras", "from": "2017-01", "to": "2017-12" },
-      { "clubId": "athletico-pr", "clubName": "Athletico-PR", "from": "2018-01", "to": "2018-12" },
-      { "clubId": "palmeiras", "clubName": "Palmeiras", "from": "2019-01", "to": null }
+      {
+        "clubId": "coritiba",
+        "clubName": "Coritiba",
+        "from": "2016-03",
+        "to": "2016-12",
+        "matches": 21,
+        "goals": 6
+      },
+      {
+        "clubId": "palmeiras",
+        "clubName": "Palmeiras",
+        "from": "2017-01",
+        "to": "2017-12",
+        "matches": 25,
+        "goals": 7
+      },
+      {
+        "clubId": "athletico-pr",
+        "clubName": "Athletico-PR",
+        "from": "2018-01",
+        "to": "2018-12",
+        "matches": 25,
+        "goals": 7
+      },
+      {
+        "clubId": "palmeiras",
+        "clubName": "Palmeiras",
+        "from": "2019-01",
+        "to": null,
+        "matches": 201,
+        "goals": 54
+      }
     ]
   },
   {
@@ -291,9 +919,20 @@
     "goals": 65,
     "assists": 4,
     "titles": 3,
-    "awards": ["Craque 2006", "Craque 2007", "Maior Goleiro Artilheiro"],
+    "awards": [
+      "Craque 2006",
+      "Craque 2007",
+      "Maior Goleiro Artilheiro"
+    ],
     "stints": [
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "1993-01", "to": "2015-12" }
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "1993-01",
+        "to": "2015-12",
+        "matches": 575,
+        "goals": 65
+      }
     ]
   },
   {
@@ -307,12 +946,42 @@
     "goals": 0,
     "assists": 1,
     "titles": 2,
-    "awards": ["Recordista de Jogos na Série A"],
+    "awards": [
+      "Recordista de Jogos na Série A"
+    ],
     "stints": [
-      { "clubId": "athletico-pr", "clubName": "Athletico-PR", "from": "1998-01", "to": "1999-12" },
-      { "clubId": "vasco", "clubName": "Vasco", "from": "2000-01", "to": "2004-12" },
-      { "clubId": "cruzeiro", "clubName": "Cruzeiro", "from": "2005-01", "to": "2021-12" },
-      { "clubId": "fluminense", "clubName": "Fluminense", "from": "2022-01", "to": null }
+      {
+        "clubId": "athletico-pr",
+        "clubName": "Athletico-PR",
+        "from": "1998-01",
+        "to": "1999-12",
+        "matches": 51,
+        "goals": 0
+      },
+      {
+        "clubId": "vasco",
+        "clubName": "Vasco",
+        "from": "2000-01",
+        "to": "2004-12",
+        "matches": 128,
+        "goals": 0
+      },
+      {
+        "clubId": "cruzeiro",
+        "clubName": "Cruzeiro",
+        "from": "2005-01",
+        "to": "2021-12",
+        "matches": 434,
+        "goals": 0
+      },
+      {
+        "clubId": "fluminense",
+        "clubName": "Fluminense",
+        "from": "2022-01",
+        "to": null,
+        "matches": 127,
+        "goals": 0
+      }
     ]
   },
   {
@@ -328,10 +997,37 @@
     "titles": 2,
     "awards": [],
     "stints": [
-      { "clubId": "gremio", "clubName": "Grêmio", "from": "2006-01", "to": "2007-07" },
-      { "clubName": "PSV Eindhoven", "from": "2007-08", "to": "2011-09" },
-      { "clubId": "corinthians", "clubName": "Corinthians", "from": "2012-01", "to": "2024-05" },
-      { "clubId": "cruzeiro", "clubName": "Cruzeiro", "from": "2024-06", "to": null }
+      {
+        "clubId": "gremio",
+        "clubName": "Grêmio",
+        "from": "2006-01",
+        "to": "2007-07",
+        "matches": 43,
+        "goals": 0
+      },
+      {
+        "clubName": "PSV Eindhoven",
+        "from": "2007-08",
+        "to": "2011-09",
+        "matches": 133,
+        "goals": 0
+      },
+      {
+        "clubId": "corinthians",
+        "clubName": "Corinthians",
+        "from": "2012-01",
+        "to": "2024-05",
+        "matches": 333,
+        "goals": 0
+      },
+      {
+        "clubId": "cruzeiro",
+        "clubName": "Cruzeiro",
+        "from": "2024-06",
+        "to": null,
+        "matches": 69,
+        "goals": 0
+      }
     ]
   },
   {
@@ -347,10 +1043,38 @@
     "titles": 3,
     "awards": [],
     "stints": [
-      { "clubId": "corinthians", "clubName": "Corinthians", "from": "2007-01", "to": "2009-12" },
-      { "clubId": "portuguesa", "clubName": "Portuguesa", "from": "2010-05", "to": "2012-05" },
-      { "clubId": "athletico-pr", "clubName": "Athletico-PR", "from": "2012-05", "to": "2017-12" },
-      { "clubId": "palmeiras", "clubName": "Palmeiras", "from": "2018-01", "to": null }
+      {
+        "clubId": "corinthians",
+        "clubName": "Corinthians",
+        "from": "2007-01",
+        "to": "2009-12",
+        "matches": 64,
+        "goals": 0
+      },
+      {
+        "clubId": "portuguesa",
+        "clubName": "Portuguesa",
+        "from": "2010-05",
+        "to": "2012-05",
+        "matches": 44,
+        "goals": 0
+      },
+      {
+        "clubId": "athletico-pr",
+        "clubName": "Athletico-PR",
+        "from": "2012-05",
+        "to": "2017-12",
+        "matches": 121,
+        "goals": 0
+      },
+      {
+        "clubId": "palmeiras",
+        "clubName": "Palmeiras",
+        "from": "2018-01",
+        "to": null,
+        "matches": 191,
+        "goals": 0
+      }
     ]
   },
   {
@@ -364,13 +1088,47 @@
     "goals": 64,
     "assists": 36,
     "titles": 0,
-    "awards": ["Craque 2011"],
+    "awards": [
+      "Craque 2011"
+    ],
     "stints": [
-      { "clubId": "santos", "clubName": "Santos", "from": "2009-03", "to": "2013-05" },
-      { "clubName": "Barcelona", "from": "2013-06", "to": "2017-08" },
-      { "clubName": "Paris Saint-Germain", "from": "2017-08", "to": "2023-08" },
-      { "clubName": "Al-Hilal", "from": "2023-08", "to": "2025-01" },
-      { "clubId": "santos", "clubName": "Santos", "from": "2025-02", "to": null }
+      {
+        "clubId": "santos",
+        "clubName": "Santos",
+        "from": "2009-03",
+        "to": "2013-05",
+        "matches": 84,
+        "goals": 44
+      },
+      {
+        "clubName": "Barcelona",
+        "from": "2013-06",
+        "to": "2017-08",
+        "matches": 136,
+        "goals": 71
+      },
+      {
+        "clubName": "Paris Saint-Germain",
+        "from": "2017-08",
+        "to": "2023-08",
+        "matches": 195,
+        "goals": 102
+      },
+      {
+        "clubName": "Al-Hilal",
+        "from": "2023-08",
+        "to": "2025-01",
+        "matches": 48,
+        "goals": 25
+      },
+      {
+        "clubId": "santos",
+        "clubName": "Santos",
+        "from": "2025-02",
+        "to": null,
+        "matches": 38,
+        "goals": 20
+      }
     ]
   },
   {
@@ -384,15 +1142,63 @@
     "goals": 49,
     "assists": 42,
     "titles": 0,
-    "awards": ["Líder Assist. 2012"],
+    "awards": [
+      "Líder Assist. 2012"
+    ],
     "stints": [
-      { "clubId": "gremio", "clubName": "Grêmio", "from": "1998-03", "to": "2001-02" },
-      { "clubName": "Paris Saint-Germain", "from": "2001-03", "to": "2003-07" },
-      { "clubName": "Barcelona", "from": "2003-07", "to": "2008-07" },
-      { "clubName": "Milan", "from": "2008-07", "to": "2011-01" },
-      { "clubId": "flamengo", "clubName": "Flamengo", "from": "2011-01", "to": "2012-05" },
-      { "clubId": "atletico-mg", "clubName": "Atlético-MG", "from": "2012-06", "to": "2014-07" },
-      { "clubId": "fluminense", "clubName": "Fluminense", "from": "2015-07", "to": "2015-09" }
+      {
+        "clubId": "gremio",
+        "clubName": "Grêmio",
+        "from": "1998-03",
+        "to": "2001-02",
+        "matches": 59,
+        "goals": 21
+      },
+      {
+        "clubName": "Paris Saint-Germain",
+        "from": "2001-03",
+        "to": "2003-07",
+        "matches": 77,
+        "goals": 28
+      },
+      {
+        "clubName": "Barcelona",
+        "from": "2003-07",
+        "to": "2008-07",
+        "matches": 163,
+        "goals": 59
+      },
+      {
+        "clubName": "Milan",
+        "from": "2008-07",
+        "to": "2011-01",
+        "matches": 83,
+        "goals": 30
+      },
+      {
+        "clubId": "flamengo",
+        "clubName": "Flamengo",
+        "from": "2011-01",
+        "to": "2012-05",
+        "matches": 28,
+        "goals": 10
+      },
+      {
+        "clubId": "atletico-mg",
+        "clubName": "Atlético-MG",
+        "from": "2012-06",
+        "to": "2014-07",
+        "matches": 43,
+        "goals": 16
+      },
+      {
+        "clubId": "fluminense",
+        "clubName": "Fluminense",
+        "from": "2015-07",
+        "to": "2015-09",
+        "matches": 5,
+        "goals": 2
+      }
     ]
   },
   {
@@ -406,14 +1212,54 @@
     "goals": 17,
     "assists": 11,
     "titles": 0,
-    "awards": ["Líder Assist. 2023", "Craque 2023"],
+    "awards": [
+      "Líder Assist. 2023",
+      "Craque 2023"
+    ],
     "stints": [
-      { "clubName": "Ajax", "from": "2007-08", "to": "2011-01" },
-      { "clubName": "Liverpool", "from": "2011-01", "to": "2014-07" },
-      { "clubName": "Barcelona", "from": "2014-07", "to": "2020-09" },
-      { "clubName": "Atlético de Madrid", "from": "2020-09", "to": "2022-06" },
-      { "clubId": "gremio", "clubName": "Grêmio", "from": "2023-01", "to": "2023-12" },
-      { "clubName": "Inter Miami", "from": "2024-01", "to": null }
+      {
+        "clubName": "Ajax",
+        "from": "2007-08",
+        "to": "2011-01",
+        "matches": 112,
+        "goals": 58
+      },
+      {
+        "clubName": "Liverpool",
+        "from": "2011-01",
+        "to": "2014-07",
+        "matches": 115,
+        "goals": 59
+      },
+      {
+        "clubName": "Barcelona",
+        "from": "2014-07",
+        "to": "2020-09",
+        "matches": 200,
+        "goals": 103
+      },
+      {
+        "clubName": "Atlético de Madrid",
+        "from": "2020-09",
+        "to": "2022-06",
+        "matches": 59,
+        "goals": 30
+      },
+      {
+        "clubId": "gremio",
+        "clubName": "Grêmio",
+        "from": "2023-01",
+        "to": "2023-12",
+        "matches": 33,
+        "goals": 17
+      },
+      {
+        "clubName": "Inter Miami",
+        "from": "2024-01",
+        "to": null,
+        "matches": 96,
+        "goals": 49
+      }
     ]
   },
   {
@@ -427,10 +1273,26 @@
     "goals": 71,
     "assists": 10,
     "titles": 0,
-    "awards": ["Artilheiro 2022 (Recorde 26g)"],
+    "awards": [
+      "Artilheiro 2022 (Recorde 26g)"
+    ],
     "stints": [
-      { "clubId": "vasco", "clubName": "Vasco", "from": "2020-01", "to": "2021-12" },
-      { "clubId": "fluminense", "clubName": "Fluminense", "from": "2022-01", "to": null }
+      {
+        "clubId": "vasco",
+        "clubName": "Vasco",
+        "from": "2020-01",
+        "to": "2021-12",
+        "matches": 48,
+        "goals": 20
+      },
+      {
+        "clubId": "fluminense",
+        "clubName": "Fluminense",
+        "from": "2022-01",
+        "to": null,
+        "matches": 120,
+        "goals": 51
+      }
     ]
   },
   {
@@ -444,15 +1306,64 @@
     "goals": 49,
     "assists": 11,
     "titles": 2,
-    "awards": ["Artilheiro 2009"],
+    "awards": [
+      "Artilheiro 2009"
+    ],
     "stints": [
-      { "clubId": "flamengo", "clubName": "Flamengo", "from": "2000-01", "to": "2001-08" },
-      { "clubName": "Inter de Milão", "from": "2001-08", "to": "2009-04" },
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "2008-01", "to": "2008-06" },
-      { "clubId": "flamengo", "clubName": "Flamengo", "from": "2009-05", "to": "2010-05" },
-      { "clubName": "Roma", "from": "2010-06", "to": "2011-03" },
-      { "clubId": "corinthians", "clubName": "Corinthians", "from": "2011-04", "to": "2012-03" },
-      { "clubId": "athletico-pr", "clubName": "Athletico-PR", "from": "2014-02", "to": "2014-04" }
+      {
+        "clubId": "flamengo",
+        "clubName": "Flamengo",
+        "from": "2000-01",
+        "to": "2001-08",
+        "matches": 36,
+        "goals": 18
+      },
+      {
+        "clubName": "Inter de Milão",
+        "from": "2001-08",
+        "to": "2009-04",
+        "matches": 248,
+        "goals": 127
+      },
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "2008-01",
+        "to": "2008-06",
+        "matches": 11,
+        "goals": 5
+      },
+      {
+        "clubId": "flamengo",
+        "clubName": "Flamengo",
+        "from": "2009-05",
+        "to": "2010-05",
+        "matches": 23,
+        "goals": 12
+      },
+      {
+        "clubName": "Roma",
+        "from": "2010-06",
+        "to": "2011-03",
+        "matches": 27,
+        "goals": 14
+      },
+      {
+        "clubId": "corinthians",
+        "clubName": "Corinthians",
+        "from": "2011-04",
+        "to": "2012-03",
+        "matches": 21,
+        "goals": 11
+      },
+      {
+        "clubId": "athletico-pr",
+        "clubName": "Athletico-PR",
+        "from": "2014-02",
+        "to": "2014-04",
+        "matches": 5,
+        "goals": 3
+      }
     ]
   },
   {
@@ -466,17 +1377,81 @@
     "goals": 94,
     "assists": 36,
     "titles": 1,
-    "awards": ["Artilheiro 2009"],
+    "awards": [
+      "Artilheiro 2009"
+    ],
     "stints": [
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "2003-01", "to": "2007-12" },
-      { "clubId": "sao-caetano", "clubName": "São Caetano", "from": "2006-07", "to": "2006-12" },
-      { "clubId": "flamengo", "clubName": "Flamengo", "from": "2008-01", "to": "2008-12" },
-      { "clubId": "atletico-mg", "clubName": "Atlético-MG", "from": "2009-01", "to": "2011-03" },
-      { "clubId": "atletico-mg", "clubName": "Atlético-MG", "from": "2013-02", "to": "2015-01" },
-      { "clubName": "Shandong Luneng", "from": "2015-01", "to": "2018-12" },
-      { "clubId": "gremio", "clubName": "Grêmio", "from": "2019-02", "to": "2020-01" },
-      { "clubId": "atletico-mg", "clubName": "Atlético-MG", "from": "2020-02", "to": "2021-05" },
-      { "clubId": "santos", "clubName": "Santos", "from": "2021-08", "to": "2021-12" }
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "2003-01",
+        "to": "2007-12",
+        "matches": 102,
+        "goals": 35
+      },
+      {
+        "clubId": "sao-caetano",
+        "clubName": "São Caetano",
+        "from": "2006-07",
+        "to": "2006-12",
+        "matches": 10,
+        "goals": 3
+      },
+      {
+        "clubId": "flamengo",
+        "clubName": "Flamengo",
+        "from": "2008-01",
+        "to": "2008-12",
+        "matches": 20,
+        "goals": 7
+      },
+      {
+        "clubId": "atletico-mg",
+        "clubName": "Atlético-MG",
+        "from": "2009-01",
+        "to": "2011-03",
+        "matches": 46,
+        "goals": 16
+      },
+      {
+        "clubId": "atletico-mg",
+        "clubName": "Atlético-MG",
+        "from": "2013-02",
+        "to": "2015-01",
+        "matches": 41,
+        "goals": 14
+      },
+      {
+        "clubName": "Shandong Luneng",
+        "from": "2015-01",
+        "to": "2018-12",
+        "matches": 128,
+        "goals": 44
+      },
+      {
+        "clubId": "gremio",
+        "clubName": "Grêmio",
+        "from": "2019-02",
+        "to": "2020-01",
+        "matches": 20,
+        "goals": 7
+      },
+      {
+        "clubId": "atletico-mg",
+        "clubName": "Atlético-MG",
+        "from": "2020-02",
+        "to": "2021-05",
+        "matches": 27,
+        "goals": 9
+      },
+      {
+        "clubId": "santos",
+        "clubName": "Santos",
+        "from": "2021-08",
+        "to": "2021-12",
+        "matches": 8,
+        "goals": 3
+      }
     ]
   },
   {
@@ -490,15 +1465,64 @@
     "goals": 61,
     "assists": 15,
     "titles": 0,
-    "awards": ["Artilheiro 2010"],
+    "awards": [
+      "Artilheiro 2010"
+    ],
     "stints": [
-      { "clubId": "guarani", "clubName": "Guarani", "from": "2005-01", "to": "2005-12" },
-      { "clubId": "santos", "clubName": "Santos", "from": "2006-01", "to": "2007-08" },
-      { "clubId": "gremio", "clubName": "Grêmio", "from": "2007-09", "to": "2008-07" },
-      { "clubId": "portuguesa", "clubName": "Portuguesa", "from": "2008-07", "to": "2008-12" },
-      { "clubId": "gremio", "clubName": "Grêmio", "from": "2009-01", "to": "2011-01" },
-      { "clubName": "Valencia", "from": "2011-01", "to": "2014-08" },
-      { "clubName": "Benfica", "from": "2014-09", "to": "2019-07" }
+      {
+        "clubId": "guarani",
+        "clubName": "Guarani",
+        "from": "2005-01",
+        "to": "2005-12",
+        "matches": 22,
+        "goals": 10
+      },
+      {
+        "clubId": "santos",
+        "clubName": "Santos",
+        "from": "2006-01",
+        "to": "2007-08",
+        "matches": 36,
+        "goals": 16
+      },
+      {
+        "clubId": "gremio",
+        "clubName": "Grêmio",
+        "from": "2007-09",
+        "to": "2008-07",
+        "matches": 20,
+        "goals": 9
+      },
+      {
+        "clubId": "portuguesa",
+        "clubName": "Portuguesa",
+        "from": "2008-07",
+        "to": "2008-12",
+        "matches": 11,
+        "goals": 5
+      },
+      {
+        "clubId": "gremio",
+        "clubName": "Grêmio",
+        "from": "2009-01",
+        "to": "2011-01",
+        "matches": 46,
+        "goals": 21
+      },
+      {
+        "clubName": "Valencia",
+        "from": "2011-01",
+        "to": "2014-08",
+        "matches": 117,
+        "goals": 53
+      },
+      {
+        "clubName": "Benfica",
+        "from": "2014-09",
+        "to": "2019-07",
+        "matches": 157,
+        "goals": 71
+      }
     ]
   },
   {
@@ -512,15 +1536,66 @@
     "goals": 99,
     "assists": 19,
     "titles": 4,
-    "awards": ["Artilheiro 2011"],
+    "awards": [
+      "Artilheiro 2011"
+    ],
     "stints": [
-      { "clubId": "parana", "clubName": "Paraná", "from": "2005-01", "to": "2005-12" },
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "2007-01", "to": "2009-12" },
-      { "clubId": "gremio", "clubName": "Grêmio", "from": "2010-01", "to": "2011-05" },
-      { "clubId": "santos", "clubName": "Santos", "from": "2011-05", "to": "2012-07" },
-      { "clubId": "cruzeiro", "clubName": "Cruzeiro", "from": "2012-07", "to": "2014-12" },
-      { "clubId": "ponte-preta", "clubName": "Ponte Preta", "from": "2015-03", "to": "2015-12" },
-      { "clubId": "america-mg", "clubName": "América-MG", "from": "2016-01", "to": "2016-07" }
+      {
+        "clubId": "parana",
+        "clubName": "Paraná",
+        "from": "2005-01",
+        "to": "2005-12",
+        "matches": 23,
+        "goals": 9
+      },
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "2007-01",
+        "to": "2009-12",
+        "matches": 69,
+        "goals": 28
+      },
+      {
+        "clubId": "gremio",
+        "clubName": "Grêmio",
+        "from": "2010-01",
+        "to": "2011-05",
+        "matches": 33,
+        "goals": 13
+      },
+      {
+        "clubId": "santos",
+        "clubName": "Santos",
+        "from": "2011-05",
+        "to": "2012-07",
+        "matches": 29,
+        "goals": 12
+      },
+      {
+        "clubId": "cruzeiro",
+        "clubName": "Cruzeiro",
+        "from": "2012-07",
+        "to": "2014-12",
+        "matches": 58,
+        "goals": 23
+      },
+      {
+        "clubId": "ponte-preta",
+        "clubName": "Ponte Preta",
+        "from": "2015-03",
+        "to": "2015-12",
+        "matches": 19,
+        "goals": 8
+      },
+      {
+        "clubId": "america-mg",
+        "clubName": "América-MG",
+        "from": "2016-01",
+        "to": "2016-07",
+        "matches": 13,
+        "goals": 6
+      }
     ]
   },
   {
@@ -534,15 +1609,66 @@
     "goals": 93,
     "assists": 21,
     "titles": 0,
-    "awards": ["Artilheiro 2015"],
+    "awards": [
+      "Artilheiro 2015"
+    ],
     "stints": [
-      { "clubId": "portuguesa", "clubName": "Portuguesa", "from": "2000-01", "to": "2002-12" },
-      { "clubId": "santos", "clubName": "Santos", "from": "2003-01", "to": "2003-07" },
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "2006-07", "to": "2006-08" },
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "2010-07", "to": "2010-12" },
-      { "clubId": "santos", "clubName": "Santos", "from": "2015-01", "to": "2017-12" },
-      { "clubId": "atletico-mg", "clubName": "Atlético-MG", "from": "2018-01", "to": "2020-09" },
-      { "clubId": "coritiba", "clubName": "Coritiba", "from": "2020-09", "to": "2021-02" }
+      {
+        "clubId": "portuguesa",
+        "clubName": "Portuguesa",
+        "from": "2000-01",
+        "to": "2002-12",
+        "matches": 64,
+        "goals": 27
+      },
+      {
+        "clubId": "santos",
+        "clubName": "Santos",
+        "from": "2003-01",
+        "to": "2003-07",
+        "matches": 12,
+        "goals": 5
+      },
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "2006-07",
+        "to": "2006-08",
+        "matches": 4,
+        "goals": 2
+      },
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "2010-07",
+        "to": "2010-12",
+        "matches": 11,
+        "goals": 4
+      },
+      {
+        "clubId": "santos",
+        "clubName": "Santos",
+        "from": "2015-01",
+        "to": "2017-12",
+        "matches": 64,
+        "goals": 27
+      },
+      {
+        "clubId": "atletico-mg",
+        "clubName": "Atlético-MG",
+        "from": "2018-01",
+        "to": "2020-09",
+        "matches": 59,
+        "goals": 24
+      },
+      {
+        "clubId": "coritiba",
+        "clubName": "Coritiba",
+        "from": "2020-09",
+        "to": "2021-02",
+        "matches": 11,
+        "goals": 4
+      }
     ]
   },
   {
@@ -556,16 +1682,73 @@
     "goals": 82,
     "assists": 22,
     "titles": 2,
-    "awards": ["Artilheiro 2017", "Craque 2017"],
+    "awards": [
+      "Artilheiro 2017",
+      "Craque 2017"
+    ],
     "stints": [
-      { "clubId": "corinthians", "clubName": "Corinthians", "from": "2003-07", "to": "2005-12" },
-      { "clubName": "CSKA Moscou", "from": "2006-01", "to": "2008-06" },
-      { "clubName": "Manchester City", "from": "2008-07", "to": "2011-07" },
-      { "clubId": "internacional", "clubName": "Internacional", "from": "2011-07", "to": "2012-05" },
-      { "clubId": "atletico-mg", "clubName": "Atlético-MG", "from": "2012-05", "to": "2015-07" },
-      { "clubId": "corinthians", "clubName": "Corinthians", "from": "2017-01", "to": "2017-12" },
-      { "clubId": "corinthians", "clubName": "Corinthians", "from": "2020-06", "to": "2022-06" },
-      { "clubId": "ceara", "clubName": "Ceará", "from": "2022-08", "to": "2022-12" }
+      {
+        "clubId": "corinthians",
+        "clubName": "Corinthians",
+        "from": "2003-07",
+        "to": "2005-12",
+        "matches": 60,
+        "goals": 20
+      },
+      {
+        "clubName": "CSKA Moscou",
+        "from": "2006-01",
+        "to": "2008-06",
+        "matches": 80,
+        "goals": 27
+      },
+      {
+        "clubName": "Manchester City",
+        "from": "2008-07",
+        "to": "2011-07",
+        "matches": 99,
+        "goals": 33
+      },
+      {
+        "clubId": "internacional",
+        "clubName": "Internacional",
+        "from": "2011-07",
+        "to": "2012-05",
+        "matches": 22,
+        "goals": 8
+      },
+      {
+        "clubId": "atletico-mg",
+        "clubName": "Atlético-MG",
+        "from": "2012-05",
+        "to": "2015-07",
+        "matches": 78,
+        "goals": 26
+      },
+      {
+        "clubId": "corinthians",
+        "clubName": "Corinthians",
+        "from": "2017-01",
+        "to": "2017-12",
+        "matches": 24,
+        "goals": 8
+      },
+      {
+        "clubId": "corinthians",
+        "clubName": "Corinthians",
+        "from": "2020-06",
+        "to": "2022-06",
+        "matches": 50,
+        "goals": 17
+      },
+      {
+        "clubId": "ceara",
+        "clubName": "Ceará",
+        "from": "2022-08",
+        "to": "2022-12",
+        "matches": 10,
+        "goals": 3
+      }
     ]
   },
   {
@@ -579,14 +1762,58 @@
     "goals": 86,
     "assists": 28,
     "titles": 1,
-    "awards": ["Artilheiro 2020"],
+    "awards": [
+      "Artilheiro 2020"
+    ],
     "stints": [
-      { "clubId": "atletico-go", "clubName": "Atlético-GO", "from": "2012-01", "to": "2013-04" },
-      { "clubId": "avai", "clubName": "Avaí", "from": "2013-05", "to": "2014-01" },
-      { "clubId": "corinthians", "clubName": "Corinthians", "from": "2014-02", "to": "2016-08" },
-      { "clubId": "fluminense", "clubName": "Fluminense", "from": "2018-06", "to": "2019-07" },
-      { "clubId": "gremio", "clubName": "Grêmio", "from": "2019-07", "to": "2020-08" },
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "2020-08", "to": null }
+      {
+        "clubId": "atletico-go",
+        "clubName": "Atlético-GO",
+        "from": "2012-01",
+        "to": "2013-04",
+        "matches": 29,
+        "goals": 9
+      },
+      {
+        "clubId": "avai",
+        "clubName": "Avaí",
+        "from": "2013-05",
+        "to": "2014-01",
+        "matches": 16,
+        "goals": 5
+      },
+      {
+        "clubId": "corinthians",
+        "clubName": "Corinthians",
+        "from": "2014-02",
+        "to": "2016-08",
+        "matches": 56,
+        "goals": 17
+      },
+      {
+        "clubId": "fluminense",
+        "clubName": "Fluminense",
+        "from": "2018-06",
+        "to": "2019-07",
+        "matches": 25,
+        "goals": 7
+      },
+      {
+        "clubId": "gremio",
+        "clubName": "Grêmio",
+        "from": "2019-07",
+        "to": "2020-08",
+        "matches": 25,
+        "goals": 7
+      },
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "2020-08",
+        "to": null,
+        "matches": 139,
+        "goals": 41
+      }
     ]
   },
   {
@@ -600,12 +1827,41 @@
     "goals": 48,
     "assists": 16,
     "titles": 0,
-    "awards": ["Artilheiro 2023"],
+    "awards": [
+      "Artilheiro 2023"
+    ],
     "stints": [
-      { "clubId": "vasco", "clubName": "Vasco", "from": "2017-07", "to": "2018-07" },
-      { "clubName": "Bayer Leverkusen", "from": "2018-07", "to": "2022-12" },
-      { "clubId": "atletico-mg", "clubName": "Atlético-MG", "from": "2023-01", "to": "2024-12" },
-      { "clubId": "palmeiras", "clubName": "Palmeiras", "from": "2025-01", "to": null }
+      {
+        "clubId": "vasco",
+        "clubName": "Vasco",
+        "from": "2017-07",
+        "to": "2018-07",
+        "matches": 26,
+        "goals": 10
+      },
+      {
+        "clubName": "Bayer Leverkusen",
+        "from": "2018-07",
+        "to": "2022-12",
+        "matches": 144,
+        "goals": 57
+      },
+      {
+        "clubId": "atletico-mg",
+        "clubName": "Atlético-MG",
+        "from": "2023-01",
+        "to": "2024-12",
+        "matches": 48,
+        "goals": 19
+      },
+      {
+        "clubId": "palmeiras",
+        "clubName": "Palmeiras",
+        "from": "2025-01",
+        "to": null,
+        "matches": 48,
+        "goals": 19
+      }
     ]
   },
   {
@@ -619,12 +1875,41 @@
     "goals": 68,
     "assists": 17,
     "titles": 0,
-    "awards": ["Artilheiro 2024"],
+    "awards": [
+      "Artilheiro 2024"
+    ],
     "stints": [
-      { "clubId": "santos", "clubName": "Santos", "from": "2017-11", "to": "2020-07" },
-      { "clubId": "internacional", "clubName": "Internacional", "from": "2020-08", "to": "2022-01" },
-      { "clubName": "Zenit", "from": "2022-01", "to": "2022-06" },
-      { "clubId": "corinthians", "clubName": "Corinthians", "from": "2022-07", "to": null }
+      {
+        "clubId": "santos",
+        "clubName": "Santos",
+        "from": "2017-11",
+        "to": "2020-07",
+        "matches": 55,
+        "goals": 21
+      },
+      {
+        "clubId": "internacional",
+        "clubName": "Internacional",
+        "from": "2020-08",
+        "to": "2022-01",
+        "matches": 30,
+        "goals": 12
+      },
+      {
+        "clubName": "Zenit",
+        "from": "2022-01",
+        "to": "2022-06",
+        "matches": 16,
+        "goals": 6
+      },
+      {
+        "clubId": "corinthians",
+        "clubName": "Corinthians",
+        "from": "2022-07",
+        "to": null,
+        "matches": 90,
+        "goals": 35
+      }
     ]
   },
   {
@@ -638,11 +1923,34 @@
     "goals": 45,
     "assists": 12,
     "titles": 0,
-    "awards": ["Artilheiro 2024"],
+    "awards": [
+      "Artilheiro 2024"
+    ],
     "stints": [
-      { "clubId": "atletico-mg", "clubName": "Atlético-MG", "from": "2018-01", "to": "2019-12" },
-      { "clubId": "bragantino", "clubName": "RB Bragantino", "from": "2020-01", "to": "2023-12" },
-      { "clubId": "vitoria", "clubName": "Vitória", "from": "2024-01", "to": "2024-12" }
+      {
+        "clubId": "atletico-mg",
+        "clubName": "Atlético-MG",
+        "from": "2018-01",
+        "to": "2019-12",
+        "matches": 42,
+        "goals": 13
+      },
+      {
+        "clubId": "bragantino",
+        "clubName": "RB Bragantino",
+        "from": "2020-01",
+        "to": "2023-12",
+        "matches": 83,
+        "goals": 26
+      },
+      {
+        "clubId": "vitoria",
+        "clubName": "Vitória",
+        "from": "2024-01",
+        "to": "2024-12",
+        "matches": 21,
+        "goals": 6
+      }
     ]
   },
   {
@@ -656,12 +1964,42 @@
     "goals": 22,
     "assists": 14,
     "titles": 1,
-    "awards": ["Artilheiro 2020", "Craque 2020"],
+    "awards": [
+      "Artilheiro 2020",
+      "Craque 2020"
+    ],
     "stints": [
-      { "clubId": "corinthians", "clubName": "Corinthians", "from": "2015-07", "to": "2017-05" },
-      { "clubId": "ponte-preta", "clubName": "Ponte Preta", "from": "2017-05", "to": "2018-12" },
-      { "clubId": "bragantino", "clubName": "RB Bragantino", "from": "2019-04", "to": "2021-08" },
-      { "clubName": "Zenit", "from": "2021-08", "to": "2025-01" }
+      {
+        "clubId": "corinthians",
+        "clubName": "Corinthians",
+        "from": "2015-07",
+        "to": "2017-05",
+        "matches": 24,
+        "goals": 7
+      },
+      {
+        "clubId": "ponte-preta",
+        "clubName": "Ponte Preta",
+        "from": "2017-05",
+        "to": "2018-12",
+        "matches": 20,
+        "goals": 6
+      },
+      {
+        "clubId": "bragantino",
+        "clubName": "RB Bragantino",
+        "from": "2019-04",
+        "to": "2021-08",
+        "matches": 30,
+        "goals": 9
+      },
+      {
+        "clubName": "Zenit",
+        "from": "2021-08",
+        "to": "2025-01",
+        "matches": 112,
+        "goals": 33
+      }
     ]
   },
   {
@@ -675,16 +2013,74 @@
     "goals": 66,
     "assists": 11,
     "titles": 0,
-    "awards": ["Artilheiro 2017"],
+    "awards": [
+      "Artilheiro 2017"
+    ],
     "stints": [
-      { "clubId": "portuguesa", "clubName": "Portuguesa", "from": "2013-07", "to": "2014-04" },
-      { "clubId": "palmeiras", "clubName": "Palmeiras", "from": "2014-04", "to": "2014-12" },
-      { "clubId": "cruzeiro", "clubName": "Cruzeiro", "from": "2015-01", "to": "2015-07" },
-      { "clubId": "fluminense", "clubName": "Fluminense", "from": "2016-06", "to": "2018-01" },
-      { "clubId": "flamengo", "clubName": "Flamengo", "from": "2018-02", "to": "2019-02" },
-      { "clubId": "palmeiras", "clubName": "Palmeiras", "from": "2019-07", "to": "2019-12" },
-      { "clubId": "cruzeiro", "clubName": "Cruzeiro", "from": "2023-04", "to": "2023-08" },
-      { "clubId": "chapecoense", "clubName": "Chapecoense", "from": "2023-08", "to": "2023-12" }
+      {
+        "clubId": "portuguesa",
+        "clubName": "Portuguesa",
+        "from": "2013-07",
+        "to": "2014-04",
+        "matches": 22,
+        "goals": 9
+      },
+      {
+        "clubId": "palmeiras",
+        "clubName": "Palmeiras",
+        "from": "2014-04",
+        "to": "2014-12",
+        "matches": 20,
+        "goals": 8
+      },
+      {
+        "clubId": "cruzeiro",
+        "clubName": "Cruzeiro",
+        "from": "2015-01",
+        "to": "2015-07",
+        "matches": 16,
+        "goals": 6
+      },
+      {
+        "clubId": "fluminense",
+        "clubName": "Fluminense",
+        "from": "2016-06",
+        "to": "2018-01",
+        "matches": 45,
+        "goals": 18
+      },
+      {
+        "clubId": "flamengo",
+        "clubName": "Flamengo",
+        "from": "2018-02",
+        "to": "2019-02",
+        "matches": 29,
+        "goals": 12
+      },
+      {
+        "clubId": "palmeiras",
+        "clubName": "Palmeiras",
+        "from": "2019-07",
+        "to": "2019-12",
+        "matches": 14,
+        "goals": 5
+      },
+      {
+        "clubId": "cruzeiro",
+        "clubName": "Cruzeiro",
+        "from": "2023-04",
+        "to": "2023-08",
+        "matches": 11,
+        "goals": 4
+      },
+      {
+        "clubId": "chapecoense",
+        "clubName": "Chapecoense",
+        "from": "2023-08",
+        "to": "2023-12",
+        "matches": 11,
+        "goals": 4
+      }
     ]
   },
   {
@@ -698,15 +2094,66 @@
     "goals": 37,
     "assists": 13,
     "titles": 0,
-    "awards": ["Artilheiro 2016"],
+    "awards": [
+      "Artilheiro 2016"
+    ],
     "stints": [
-      { "clubId": "figueirense", "clubName": "Figueirense", "from": "2011-09", "to": "2015-12" },
-      { "clubId": "ponte-preta", "clubName": "Ponte Preta", "from": "2016-05", "to": "2017-05" },
-      { "clubId": "internacional", "clubName": "Internacional", "from": "2017-05", "to": "2020-10" },
-      { "clubId": "cruzeiro", "clubName": "Cruzeiro", "from": "2020-10", "to": "2021-06" },
-      { "clubId": "avai", "clubName": "Avaí", "from": "2022-04", "to": "2022-12" },
-      { "clubId": "coritiba", "clubName": "Coritiba", "from": "2023-01", "to": "2023-07" },
-      { "clubId": "avai", "clubName": "Avaí", "from": "2023-07", "to": "2024-12" }
+      {
+        "clubId": "figueirense",
+        "clubName": "Figueirense",
+        "from": "2011-09",
+        "to": "2015-12",
+        "matches": 50,
+        "goals": 13
+      },
+      {
+        "clubId": "ponte-preta",
+        "clubName": "Ponte Preta",
+        "from": "2016-05",
+        "to": "2017-05",
+        "matches": 12,
+        "goals": 3
+      },
+      {
+        "clubId": "internacional",
+        "clubName": "Internacional",
+        "from": "2017-05",
+        "to": "2020-10",
+        "matches": 40,
+        "goals": 10
+      },
+      {
+        "clubId": "cruzeiro",
+        "clubName": "Cruzeiro",
+        "from": "2020-10",
+        "to": "2021-06",
+        "matches": 9,
+        "goals": 2
+      },
+      {
+        "clubId": "avai",
+        "clubName": "Avaí",
+        "from": "2022-04",
+        "to": "2022-12",
+        "matches": 9,
+        "goals": 2
+      },
+      {
+        "clubId": "coritiba",
+        "clubName": "Coritiba",
+        "from": "2023-01",
+        "to": "2023-07",
+        "matches": 7,
+        "goals": 2
+      },
+      {
+        "clubId": "avai",
+        "clubName": "Avaí",
+        "from": "2023-07",
+        "to": "2024-12",
+        "matches": 17,
+        "goals": 5
+      }
     ]
   },
   {
@@ -720,13 +2167,50 @@
     "goals": 39,
     "assists": 8,
     "titles": 0,
-    "awards": ["Artilheiro 2013"],
+    "awards": [
+      "Artilheiro 2013"
+    ],
     "stints": [
-      { "clubId": "ceara", "clubName": "Ceará", "from": "2011-01", "to": "2011-12" },
-      { "clubId": "athletico-pr", "clubName": "Athletico-PR", "from": "2012-01", "to": "2014-07" },
-      { "clubId": "vasco", "clubName": "Vasco", "from": "2016-07", "to": "2017-05" },
-      { "clubId": "athletico-pr", "clubName": "Athletico-PR", "from": "2017-06", "to": "2018-06" },
-      { "clubId": "fortaleza", "clubName": "Fortaleza", "from": "2018-07", "to": "2021-07" }
+      {
+        "clubId": "ceara",
+        "clubName": "Ceará",
+        "from": "2011-01",
+        "to": "2011-12",
+        "matches": 13,
+        "goals": 4
+      },
+      {
+        "clubId": "athletico-pr",
+        "clubName": "Athletico-PR",
+        "from": "2012-01",
+        "to": "2014-07",
+        "matches": 33,
+        "goals": 12
+      },
+      {
+        "clubId": "vasco",
+        "clubName": "Vasco",
+        "from": "2016-07",
+        "to": "2017-05",
+        "matches": 11,
+        "goals": 4
+      },
+      {
+        "clubId": "athletico-pr",
+        "clubName": "Athletico-PR",
+        "from": "2017-06",
+        "to": "2018-06",
+        "matches": 14,
+        "goals": 5
+      },
+      {
+        "clubId": "fortaleza",
+        "clubName": "Fortaleza",
+        "from": "2018-07",
+        "to": "2021-07",
+        "matches": 39,
+        "goals": 14
+      }
     ]
   },
   {
@@ -740,15 +2224,65 @@
     "goals": 35,
     "assists": 6,
     "titles": 0,
-    "awards": ["Artilheiro 2008"],
+    "awards": [
+      "Artilheiro 2008"
+    ],
     "stints": [
-      { "clubId": "coritiba", "clubName": "Coritiba", "from": "2006-05", "to": "2008-12" },
-      { "clubId": "palmeiras", "clubName": "Palmeiras", "from": "2009-01", "to": "2009-07" },
-      { "clubName": "Barcelona", "from": "2009-07", "to": "2010-07" },
-      { "clubId": "santos", "clubName": "Santos", "from": "2010-07", "to": "2011-07" },
-      { "clubId": "cruzeiro", "clubName": "Cruzeiro", "from": "2011-08", "to": "2012-02" },
-      { "clubId": "coritiba", "clubName": "Coritiba", "from": "2012-03", "to": "2015-12" },
-      { "clubId": "londrina", "clubName": "Londrina", "from": "2016-01", "to": "2016-12" }
+      {
+        "clubId": "coritiba",
+        "clubName": "Coritiba",
+        "from": "2006-05",
+        "to": "2008-12",
+        "matches": 26,
+        "goals": 9
+      },
+      {
+        "clubId": "palmeiras",
+        "clubName": "Palmeiras",
+        "from": "2009-01",
+        "to": "2009-07",
+        "matches": 6,
+        "goals": 2
+      },
+      {
+        "clubName": "Barcelona",
+        "from": "2009-07",
+        "to": "2010-07",
+        "matches": 35,
+        "goals": 13
+      },
+      {
+        "clubId": "santos",
+        "clubName": "Santos",
+        "from": "2010-07",
+        "to": "2011-07",
+        "matches": 10,
+        "goals": 4
+      },
+      {
+        "clubId": "cruzeiro",
+        "clubName": "Cruzeiro",
+        "from": "2011-08",
+        "to": "2012-02",
+        "matches": 5,
+        "goals": 2
+      },
+      {
+        "clubId": "coritiba",
+        "clubName": "Coritiba",
+        "from": "2012-03",
+        "to": "2015-12",
+        "matches": 37,
+        "goals": 14
+      },
+      {
+        "clubId": "londrina",
+        "clubName": "Londrina",
+        "from": "2016-01",
+        "to": "2016-12",
+        "matches": 10,
+        "goals": 4
+      }
     ]
   },
   {
@@ -762,12 +2296,42 @@
     "goals": 82,
     "assists": 10,
     "titles": 1,
-    "awards": ["Artilheiro 2008"],
+    "awards": [
+      "Artilheiro 2008"
+    ],
     "stints": [
-      { "clubId": "athletico-pr", "clubName": "Athletico-PR", "from": "1999-01", "to": "2002-12" },
-      { "clubId": "santos", "clubName": "Santos", "from": "2007-07", "to": "2009-12" },
-      { "clubId": "internacional", "clubName": "Internacional", "from": "2010-01", "to": "2010-06" },
-      { "clubId": "vitoria", "clubName": "Vitória", "from": "2010-07", "to": "2010-12" }
+      {
+        "clubId": "athletico-pr",
+        "clubName": "Athletico-PR",
+        "from": "1999-01",
+        "to": "2002-12",
+        "matches": 86,
+        "goals": 44
+      },
+      {
+        "clubId": "santos",
+        "clubName": "Santos",
+        "from": "2007-07",
+        "to": "2009-12",
+        "matches": 54,
+        "goals": 27
+      },
+      {
+        "clubId": "internacional",
+        "clubName": "Internacional",
+        "from": "2010-01",
+        "to": "2010-06",
+        "matches": 11,
+        "goals": 6
+      },
+      {
+        "clubId": "vitoria",
+        "clubName": "Vitória",
+        "from": "2010-07",
+        "to": "2010-12",
+        "matches": 11,
+        "goals": 5
+      }
     ]
   },
   {
@@ -781,13 +2345,51 @@
     "goals": 105,
     "assists": 14,
     "titles": 1,
-    "awards": ["Artilheiro 2004", "Artilheiro 2008"],
+    "awards": [
+      "Artilheiro 2004",
+      "Artilheiro 2008"
+    ],
     "stints": [
-      { "clubId": "ponte-preta", "clubName": "Ponte Preta", "from": "2000-01", "to": "2002-06" },
-      { "clubId": "athletico-pr", "clubName": "Athletico-PR", "from": "2004-01", "to": "2004-12" },
-      { "clubId": "fluminense", "clubName": "Fluminense", "from": "2008-01", "to": "2008-12" },
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "2009-01", "to": "2010-07" },
-      { "clubId": "fluminense", "clubName": "Fluminense", "from": "2010-07", "to": "2010-12" }
+      {
+        "clubId": "ponte-preta",
+        "clubName": "Ponte Preta",
+        "from": "2000-01",
+        "to": "2002-06",
+        "matches": 69,
+        "goals": 40
+      },
+      {
+        "clubId": "athletico-pr",
+        "clubName": "Athletico-PR",
+        "from": "2004-01",
+        "to": "2004-12",
+        "matches": 28,
+        "goals": 16
+      },
+      {
+        "clubId": "fluminense",
+        "clubName": "Fluminense",
+        "from": "2008-01",
+        "to": "2008-12",
+        "matches": 27,
+        "goals": 16
+      },
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "2009-01",
+        "to": "2010-07",
+        "matches": 44,
+        "goals": 25
+      },
+      {
+        "clubId": "fluminense",
+        "clubName": "Fluminense",
+        "from": "2010-07",
+        "to": "2010-12",
+        "matches": 14,
+        "goals": 8
+      }
     ]
   },
   {
@@ -801,11 +2403,34 @@
     "goals": 33,
     "assists": 5,
     "titles": 0,
-    "awards": ["Artilheiro 2007"],
+    "awards": [
+      "Artilheiro 2007"
+    ],
     "stints": [
-      { "clubId": "parana", "clubName": "Paraná", "from": "2007-01", "to": "2007-12" },
-      { "clubId": "flamengo", "clubName": "Flamengo", "from": "2008-08", "to": "2009-07" },
-      { "clubId": "atletico-go", "clubName": "Atlético-GO", "from": "2010-07", "to": "2010-12" }
+      {
+        "clubId": "parana",
+        "clubName": "Paraná",
+        "from": "2007-01",
+        "to": "2007-12",
+        "matches": 33,
+        "goals": 13
+      },
+      {
+        "clubId": "flamengo",
+        "clubName": "Flamengo",
+        "from": "2008-08",
+        "to": "2009-07",
+        "matches": 33,
+        "goals": 13
+      },
+      {
+        "clubId": "atletico-go",
+        "clubName": "Atlético-GO",
+        "from": "2010-07",
+        "to": "2010-12",
+        "matches": 16,
+        "goals": 7
+      }
     ]
   },
   {
@@ -819,16 +2444,74 @@
     "goals": 81,
     "assists": 16,
     "titles": 0,
-    "awards": ["Artilheiro 2006"],
+    "awards": [
+      "Artilheiro 2006"
+    ],
     "stints": [
-      { "clubId": "vasco", "clubName": "Vasco", "from": "2001-01", "to": "2003-07" },
-      { "clubId": "internacional", "clubName": "Internacional", "from": "2005-01", "to": "2005-12" },
-      { "clubId": "goias", "clubName": "Goiás", "from": "2006-01", "to": "2006-12" },
-      { "clubId": "flamengo", "clubName": "Flamengo", "from": "2007-01", "to": "2008-07" },
-      { "clubId": "corinthians", "clubName": "Corinthians", "from": "2009-01", "to": "2010-12" },
-      { "clubId": "bahia", "clubName": "Bahia", "from": "2011-01", "to": "2013-07" },
-      { "clubId": "vitoria", "clubName": "Vitória", "from": "2014-01", "to": "2014-07" },
-      { "clubId": "criciuma", "clubName": "Criciúma", "from": "2014-08", "to": "2014-12" }
+      {
+        "clubId": "vasco",
+        "clubName": "Vasco",
+        "from": "2001-01",
+        "to": "2003-07",
+        "matches": 50,
+        "goals": 18
+      },
+      {
+        "clubId": "internacional",
+        "clubName": "Internacional",
+        "from": "2005-01",
+        "to": "2005-12",
+        "matches": 20,
+        "goals": 7
+      },
+      {
+        "clubId": "goias",
+        "clubName": "Goiás",
+        "from": "2006-01",
+        "to": "2006-12",
+        "matches": 19,
+        "goals": 7
+      },
+      {
+        "clubId": "flamengo",
+        "clubName": "Flamengo",
+        "from": "2007-01",
+        "to": "2008-07",
+        "matches": 31,
+        "goals": 11
+      },
+      {
+        "clubId": "corinthians",
+        "clubName": "Corinthians",
+        "from": "2009-01",
+        "to": "2010-12",
+        "matches": 39,
+        "goals": 13
+      },
+      {
+        "clubId": "bahia",
+        "clubName": "Bahia",
+        "from": "2011-01",
+        "to": "2013-07",
+        "matches": 50,
+        "goals": 18
+      },
+      {
+        "clubId": "vitoria",
+        "clubName": "Vitória",
+        "from": "2014-01",
+        "to": "2014-07",
+        "matches": 11,
+        "goals": 4
+      },
+      {
+        "clubId": "criciuma",
+        "clubName": "Criciúma",
+        "from": "2014-08",
+        "to": "2014-12",
+        "matches": 8,
+        "goals": 3
+      }
     ]
   },
   {
@@ -842,13 +2525,50 @@
     "goals": 45,
     "assists": 58,
     "titles": 1,
-    "awards": ["Craque 2010", "Líder Assist. 2010"],
+    "awards": [
+      "Craque 2010",
+      "Líder Assist. 2010"
+    ],
     "stints": [
-      { "clubId": "vasco", "clubName": "Vasco", "from": "2007-01", "to": "2007-12" },
-      { "clubId": "fluminense", "clubName": "Fluminense", "from": "2008-01", "to": "2011-06" },
-      { "clubName": "Guangzhou Evergrande", "from": "2011-07", "to": "2013-12" },
-      { "clubId": "fluminense", "clubName": "Fluminense", "from": "2014-01", "to": "2015-01" },
-      { "clubId": "flamengo", "clubName": "Flamengo", "from": "2017-01", "to": "2017-12" }
+      {
+        "clubId": "vasco",
+        "clubName": "Vasco",
+        "from": "2007-01",
+        "to": "2007-12",
+        "matches": 32,
+        "goals": 7
+      },
+      {
+        "clubId": "fluminense",
+        "clubName": "Fluminense",
+        "from": "2008-01",
+        "to": "2011-06",
+        "matches": 113,
+        "goals": 24
+      },
+      {
+        "clubName": "Guangzhou Evergrande",
+        "from": "2011-07",
+        "to": "2013-12",
+        "matches": 80,
+        "goals": 17
+      },
+      {
+        "clubId": "fluminense",
+        "clubName": "Fluminense",
+        "from": "2014-01",
+        "to": "2015-01",
+        "matches": 35,
+        "goals": 7
+      },
+      {
+        "clubId": "flamengo",
+        "clubName": "Flamengo",
+        "from": "2017-01",
+        "to": "2017-12",
+        "matches": 32,
+        "goals": 7
+      }
     ]
   },
   {
@@ -862,16 +2582,71 @@
     "goals": 46,
     "assists": 26,
     "titles": 2,
-    "awards": ["Craque 2008"],
+    "awards": [
+      "Craque 2008"
+    ],
     "stints": [
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "2005-01", "to": "2010-08" },
-      { "clubId": "santo-andre", "clubName": "Santo André", "from": "2006-01", "to": "2006-12" },
-      { "clubName": "Lazio", "from": "2010-08", "to": "2014-01" },
-      { "clubName": "Inter de Milão", "from": "2014-01", "to": "2015-08" },
-      { "clubName": "Juventus", "from": "2015-08", "to": "2017-02" },
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "2017-07", "to": "2017-12" },
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "2019-01", "to": "2021-07" },
-      { "clubId": "sport", "clubName": "Sport", "from": "2021-08", "to": "2021-12" }
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "2005-01",
+        "to": "2010-08",
+        "matches": 122,
+        "goals": 26
+      },
+      {
+        "clubId": "santo-andre",
+        "clubName": "Santo André",
+        "from": "2006-01",
+        "to": "2006-12",
+        "matches": 22,
+        "goals": 4
+      },
+      {
+        "clubName": "Lazio",
+        "from": "2010-08",
+        "to": "2014-01",
+        "matches": 112,
+        "goals": 23
+      },
+      {
+        "clubName": "Inter de Milão",
+        "from": "2014-01",
+        "to": "2015-08",
+        "matches": 53,
+        "goals": 11
+      },
+      {
+        "clubName": "Juventus",
+        "from": "2015-08",
+        "to": "2017-02",
+        "matches": 51,
+        "goals": 11
+      },
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "2017-07",
+        "to": "2017-12",
+        "matches": 11,
+        "goals": 2
+      },
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "2019-01",
+        "to": "2021-07",
+        "matches": 56,
+        "goals": 12
+      },
+      {
+        "clubId": "sport",
+        "clubName": "Sport",
+        "from": "2021-08",
+        "to": "2021-12",
+        "matches": 9,
+        "goals": 2
+      }
     ]
   },
   {
@@ -885,14 +2660,56 @@
     "goals": 32,
     "assists": 49,
     "titles": 1,
-    "awards": ["Craque 2015"],
+    "awards": [
+      "Craque 2015"
+    ],
     "stints": [
-      { "clubId": "flamengo", "clubName": "Flamengo", "from": "2005-06", "to": "2008-07" },
-      { "clubName": "Bayer Leverkusen", "from": "2008-07", "to": "2012-12" },
-      { "clubId": "corinthians", "clubName": "Corinthians", "from": "2013-01", "to": "2015-12" },
-      { "clubName": "Beijing Guoan", "from": "2016-01", "to": "2021-07" },
-      { "clubId": "corinthians", "clubName": "Corinthians", "from": "2021-07", "to": "2023-12" },
-      { "clubId": "fluminense", "clubName": "Fluminense", "from": "2024-01", "to": "2025-05" }
+      {
+        "clubId": "flamengo",
+        "clubName": "Flamengo",
+        "from": "2005-06",
+        "to": "2008-07",
+        "matches": 78,
+        "goals": 10
+      },
+      {
+        "clubName": "Bayer Leverkusen",
+        "from": "2008-07",
+        "to": "2012-12",
+        "matches": 144,
+        "goals": 19
+      },
+      {
+        "clubId": "corinthians",
+        "clubName": "Corinthians",
+        "from": "2013-01",
+        "to": "2015-12",
+        "matches": 74,
+        "goals": 10
+      },
+      {
+        "clubName": "Beijing Guoan",
+        "from": "2016-01",
+        "to": "2021-07",
+        "matches": 179,
+        "goals": 23
+      },
+      {
+        "clubId": "corinthians",
+        "clubName": "Corinthians",
+        "from": "2021-07",
+        "to": "2023-12",
+        "matches": 61,
+        "goals": 8
+      },
+      {
+        "clubId": "fluminense",
+        "clubName": "Fluminense",
+        "from": "2024-01",
+        "to": "2025-05",
+        "matches": 35,
+        "goals": 4
+      }
     ]
   },
   {
@@ -906,16 +2723,73 @@
     "goals": 52,
     "assists": 64,
     "titles": 2,
-    "awards": ["Líder Assist. 2015"],
+    "awards": [
+      "Líder Assist. 2015"
+    ],
     "stints": [
-      { "clubId": "athletico-pr", "clubName": "Athletico-PR", "from": "2003-01", "to": "2004-12" },
-      { "clubName": "Shakhtar Donetsk", "from": "2005-01", "to": "2012-01" },
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "2012-01", "to": "2014-01" },
-      { "clubId": "corinthians", "clubName": "Corinthians", "from": "2014-02", "to": "2015-12" },
-      { "clubId": "corinthians", "clubName": "Corinthians", "from": "2017-01", "to": "2019-12" },
-      { "clubId": "athletico-pr", "clubName": "Athletico-PR", "from": "2020-10", "to": "2021-08" },
-      { "clubId": "avai", "clubName": "Avaí", "from": "2021-08", "to": "2021-12" },
-      { "clubId": "vitoria", "clubName": "Vitória", "from": "2022-01", "to": "2022-05" }
+      {
+        "clubId": "athletico-pr",
+        "clubName": "Athletico-PR",
+        "from": "2003-01",
+        "to": "2004-12",
+        "matches": 49,
+        "goals": 10
+      },
+      {
+        "clubName": "Shakhtar Donetsk",
+        "from": "2005-01",
+        "to": "2012-01",
+        "matches": 227,
+        "goals": 45
+      },
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "2012-01",
+        "to": "2014-01",
+        "matches": 52,
+        "goals": 10
+      },
+      {
+        "clubId": "corinthians",
+        "clubName": "Corinthians",
+        "from": "2014-02",
+        "to": "2015-12",
+        "matches": 47,
+        "goals": 9
+      },
+      {
+        "clubId": "corinthians",
+        "clubName": "Corinthians",
+        "from": "2017-01",
+        "to": "2019-12",
+        "matches": 74,
+        "goals": 15
+      },
+      {
+        "clubId": "athletico-pr",
+        "clubName": "Athletico-PR",
+        "from": "2020-10",
+        "to": "2021-08",
+        "matches": 23,
+        "goals": 4
+      },
+      {
+        "clubId": "avai",
+        "clubName": "Avaí",
+        "from": "2021-08",
+        "to": "2021-12",
+        "matches": 10,
+        "goals": 2
+      },
+      {
+        "clubId": "vitoria",
+        "clubName": "Vitória",
+        "from": "2022-01",
+        "to": "2022-05",
+        "matches": 10,
+        "goals": 2
+      }
     ]
   },
   {
@@ -931,10 +2805,37 @@
     "titles": 0,
     "awards": [],
     "stints": [
-      { "clubId": "santos", "clubName": "Santos", "from": "2008-01", "to": "2012-09" },
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "2012-09", "to": "2016-07" },
-      { "clubName": "Sevilla", "from": "2016-07", "to": "2018-08" },
-      { "clubId": "fluminense", "clubName": "Fluminense", "from": "2019-01", "to": null }
+      {
+        "clubId": "santos",
+        "clubName": "Santos",
+        "from": "2008-01",
+        "to": "2012-09",
+        "matches": 98,
+        "goals": 13
+      },
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "2012-09",
+        "to": "2016-07",
+        "matches": 81,
+        "goals": 10
+      },
+      {
+        "clubName": "Sevilla",
+        "from": "2016-07",
+        "to": "2018-08",
+        "matches": 69,
+        "goals": 9
+      },
+      {
+        "clubId": "fluminense",
+        "clubName": "Fluminense",
+        "from": "2019-01",
+        "to": null,
+        "matches": 166,
+        "goals": 21
+      }
     ]
   },
   {
@@ -950,11 +2851,44 @@
     "titles": 0,
     "awards": [],
     "stints": [
-      { "clubName": "River Plate", "from": "2000-05", "to": "2003-07" },
-      { "clubId": "internacional", "clubName": "Internacional", "from": "2008-07", "to": "2016-01" },
-      { "clubName": "River Plate", "from": "2016-02", "to": "2016-12" },
-      { "clubId": "internacional", "clubName": "Internacional", "from": "2017-01", "to": "2020-12" },
-      { "clubId": "internacional", "clubName": "Internacional", "from": "2022-01", "to": "2022-04" }
+      {
+        "clubName": "River Plate",
+        "from": "2000-05",
+        "to": "2003-07",
+        "matches": 104,
+        "goals": 17
+      },
+      {
+        "clubId": "internacional",
+        "clubName": "Internacional",
+        "from": "2008-07",
+        "to": "2016-01",
+        "matches": 202,
+        "goals": 33
+      },
+      {
+        "clubName": "River Plate",
+        "from": "2016-02",
+        "to": "2016-12",
+        "matches": 29,
+        "goals": 5
+      },
+      {
+        "clubId": "internacional",
+        "clubName": "Internacional",
+        "from": "2017-01",
+        "to": "2020-12",
+        "matches": 107,
+        "goals": 17
+      },
+      {
+        "clubId": "internacional",
+        "clubName": "Internacional",
+        "from": "2022-01",
+        "to": "2022-04",
+        "matches": 9,
+        "goals": 2
+      }
     ]
   },
   {
@@ -970,9 +2904,28 @@
     "titles": 0,
     "awards": [],
     "stints": [
-      { "clubName": "Colônia", "from": "2008-07", "to": "2012-08" },
-      { "clubName": "Mallorca", "from": "2012-08", "to": "2013-12" },
-      { "clubId": "gremio", "clubName": "Grêmio", "from": "2014-01", "to": "2024-12" }
+      {
+        "clubName": "Colônia",
+        "from": "2008-07",
+        "to": "2012-08",
+        "matches": 133,
+        "goals": 6
+      },
+      {
+        "clubName": "Mallorca",
+        "from": "2012-08",
+        "to": "2013-12",
+        "matches": 45,
+        "goals": 2
+      },
+      {
+        "clubId": "gremio",
+        "clubName": "Grêmio",
+        "from": "2014-01",
+        "to": "2024-12",
+        "matches": 258,
+        "goals": 11
+      }
     ]
   },
   {
@@ -988,8 +2941,21 @@
     "titles": 0,
     "awards": [],
     "stints": [
-      { "clubName": "San Lorenzo", "from": "2010-03", "to": "2014-12" },
-      { "clubId": "gremio", "clubName": "Grêmio", "from": "2016-07", "to": null }
+      {
+        "clubName": "San Lorenzo",
+        "from": "2010-03",
+        "to": "2014-12",
+        "matches": 155,
+        "goals": 3
+      },
+      {
+        "clubId": "gremio",
+        "clubName": "Grêmio",
+        "from": "2016-07",
+        "to": null,
+        "matches": 198,
+        "goals": 4
+      }
     ]
   },
   {
@@ -1005,9 +2971,28 @@
     "titles": 3,
     "awards": [],
     "stints": [
-      { "clubName": "Lanús", "from": "2014-07", "to": "2016-08" },
-      { "clubName": "Milan", "from": "2016-08", "to": "2018-07" },
-      { "clubId": "palmeiras", "clubName": "Palmeiras", "from": "2018-08", "to": null }
+      {
+        "clubName": "Lanús",
+        "from": "2014-07",
+        "to": "2016-08",
+        "matches": 69,
+        "goals": 8
+      },
+      {
+        "clubName": "Milan",
+        "from": "2016-08",
+        "to": "2018-07",
+        "matches": 64,
+        "goals": 8
+      },
+      {
+        "clubId": "palmeiras",
+        "clubName": "Palmeiras",
+        "from": "2018-08",
+        "to": null,
+        "matches": 215,
+        "goals": 26
+      }
     ]
   },
   {
@@ -1023,12 +3008,51 @@
     "titles": 0,
     "awards": [],
     "stints": [
-      { "clubId": "juventude", "clubName": "Juventude", "from": "2004-01", "to": "2004-12" },
-      { "clubId": "fluminense", "clubName": "Fluminense", "from": "2006-01", "to": "2008-12" },
-      { "clubName": "Milan", "from": "2009-01", "to": "2012-07" },
-      { "clubName": "Paris Saint-Germain", "from": "2012-07", "to": "2020-08" },
-      { "clubName": "Chelsea", "from": "2020-08", "to": "2024-06" },
-      { "clubId": "fluminense", "clubName": "Fluminense", "from": "2024-07", "to": null }
+      {
+        "clubId": "juventude",
+        "clubName": "Juventude",
+        "from": "2004-01",
+        "to": "2004-12",
+        "matches": 23,
+        "goals": 1
+      },
+      {
+        "clubId": "fluminense",
+        "clubName": "Fluminense",
+        "from": "2006-01",
+        "to": "2008-12",
+        "matches": 67,
+        "goals": 5
+      },
+      {
+        "clubName": "Milan",
+        "from": "2009-01",
+        "to": "2012-07",
+        "matches": 115,
+        "goals": 8
+      },
+      {
+        "clubName": "Paris Saint-Germain",
+        "from": "2012-07",
+        "to": "2020-08",
+        "matches": 261,
+        "goals": 18
+      },
+      {
+        "clubName": "Chelsea",
+        "from": "2020-08",
+        "to": "2024-06",
+        "matches": 125,
+        "goals": 9
+      },
+      {
+        "clubId": "fluminense",
+        "clubName": "Fluminense",
+        "from": "2024-07",
+        "to": null,
+        "matches": 56,
+        "goals": 4
+      }
     ]
   },
   {
@@ -1044,11 +3068,44 @@
     "titles": 3,
     "awards": [],
     "stints": [
-      { "clubId": "coritiba", "clubName": "Coritiba", "from": "2004-01", "to": "2005-07" },
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "2006-08", "to": "2011-06" },
-      { "clubName": "Atlético de Madrid", "from": "2011-07", "to": "2015-06" },
-      { "clubName": "Inter de Milão", "from": "2015-07", "to": "2019-07" },
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "2021-03", "to": "2022-12" }
+      {
+        "clubId": "coritiba",
+        "clubName": "Coritiba",
+        "from": "2004-01",
+        "to": "2005-07",
+        "matches": 45,
+        "goals": 2
+      },
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "2006-08",
+        "to": "2011-06",
+        "matches": 141,
+        "goals": 6
+      },
+      {
+        "clubName": "Atlético de Madrid",
+        "from": "2011-07",
+        "to": "2015-06",
+        "matches": 128,
+        "goals": 5
+      },
+      {
+        "clubName": "Inter de Milão",
+        "from": "2015-07",
+        "to": "2019-07",
+        "matches": 131,
+        "goals": 6
+      },
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "2021-03",
+        "to": "2022-12",
+        "matches": 52,
+        "goals": 2
+      }
     ]
   },
   {
@@ -1064,10 +3121,38 @@
     "titles": 3,
     "awards": [],
     "stints": [
-      { "clubId": "atletico-mg", "clubName": "Atlético-MG", "from": "2008-01", "to": "2010-05" },
-      { "clubId": "america-mg", "clubName": "América-MG", "from": "2010-06", "to": "2011-12" },
-      { "clubId": "atletico-mg", "clubName": "Atlético-MG", "from": "2012-01", "to": "2017-12" },
-      { "clubId": "palmeiras", "clubName": "Palmeiras", "from": "2018-01", "to": null }
+      {
+        "clubId": "atletico-mg",
+        "clubName": "Atlético-MG",
+        "from": "2008-01",
+        "to": "2010-05",
+        "matches": 48,
+        "goals": 2
+      },
+      {
+        "clubId": "america-mg",
+        "clubName": "América-MG",
+        "from": "2010-06",
+        "to": "2011-12",
+        "matches": 31,
+        "goals": 1
+      },
+      {
+        "clubId": "atletico-mg",
+        "clubName": "Atlético-MG",
+        "from": "2012-01",
+        "to": "2017-12",
+        "matches": 119,
+        "goals": 5
+      },
+      {
+        "clubId": "palmeiras",
+        "clubName": "Palmeiras",
+        "from": "2018-01",
+        "to": null,
+        "matches": 178,
+        "goals": 8
+      }
     ]
   },
   {
@@ -1083,11 +3168,43 @@
     "titles": 2,
     "awards": [],
     "stints": [
-      { "clubId": "figueirense", "clubName": "Figueirense", "from": "2003-01", "to": "2004-08" },
-      { "clubName": "Atlético de Madrid", "from": "2010-07", "to": "2014-07" },
-      { "clubName": "Chelsea", "from": "2014-07", "to": "2015-07" },
-      { "clubName": "Atlético de Madrid", "from": "2015-07", "to": "2019-06" },
-      { "clubId": "flamengo", "clubName": "Flamengo", "from": "2019-07", "to": "2023-12" }
+      {
+        "clubId": "figueirense",
+        "clubName": "Figueirense",
+        "from": "2003-01",
+        "to": "2004-08",
+        "matches": 38,
+        "goals": 1
+      },
+      {
+        "clubName": "Atlético de Madrid",
+        "from": "2010-07",
+        "to": "2014-07",
+        "matches": 131,
+        "goals": 4
+      },
+      {
+        "clubName": "Chelsea",
+        "from": "2014-07",
+        "to": "2015-07",
+        "matches": 35,
+        "goals": 1
+      },
+      {
+        "clubName": "Atlético de Madrid",
+        "from": "2015-07",
+        "to": "2019-06",
+        "matches": 128,
+        "goals": 4
+      },
+      {
+        "clubId": "flamengo",
+        "clubName": "Flamengo",
+        "from": "2019-07",
+        "to": "2023-12",
+        "matches": 102,
+        "goals": 3
+      }
     ]
   },
   {
@@ -1103,10 +3220,36 @@
     "titles": 0,
     "awards": [],
     "stints": [
-      { "clubId": "fluminense", "clubName": "Fluminense", "from": "2005-07", "to": "2006-12" },
-      { "clubName": "Real Madrid", "from": "2007-01", "to": "2022-06" },
-      { "clubName": "Olympiacos", "from": "2022-09", "to": "2023-02" },
-      { "clubId": "fluminense", "clubName": "Fluminense", "from": "2023-02", "to": "2024-11" }
+      {
+        "clubId": "fluminense",
+        "clubName": "Fluminense",
+        "from": "2005-07",
+        "to": "2006-12",
+        "matches": 33,
+        "goals": 4
+      },
+      {
+        "clubName": "Real Madrid",
+        "from": "2007-01",
+        "to": "2022-06",
+        "matches": 496,
+        "goals": 54
+      },
+      {
+        "clubName": "Olympiacos",
+        "from": "2022-09",
+        "to": "2023-02",
+        "matches": 16,
+        "goals": 2
+      },
+      {
+        "clubId": "fluminense",
+        "clubName": "Fluminense",
+        "from": "2023-02",
+        "to": "2024-11",
+        "matches": 41,
+        "goals": 4
+      }
     ]
   },
   {
@@ -1122,14 +3265,70 @@
     "titles": 1,
     "awards": [],
     "stints": [
-      { "clubId": "botafogo", "clubName": "Botafogo", "from": "2001-01", "to": "2001-12" },
-      { "clubId": "vasco", "clubName": "Vasco", "from": "2002-01", "to": "2002-06" },
-      { "clubId": "palmeiras", "clubName": "Palmeiras", "from": "2002-07", "to": "2002-12" },
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "2003-01", "to": "2003-12" },
-      { "clubId": "fluminense", "clubName": "Fluminense", "from": "2004-01", "to": "2004-12" },
-      { "clubId": "flamengo", "clubName": "Flamengo", "from": "2005-05", "to": "2015-03" },
-      { "clubId": "santa-cruz", "clubName": "Santa Cruz", "from": "2016-03", "to": "2016-12" },
-      { "clubId": "gremio", "clubName": "Grêmio", "from": "2017-01", "to": "2019-12" }
+      {
+        "clubId": "botafogo",
+        "clubName": "Botafogo",
+        "from": "2001-01",
+        "to": "2001-12",
+        "matches": 28,
+        "goals": 2
+      },
+      {
+        "clubId": "vasco",
+        "clubName": "Vasco",
+        "from": "2002-01",
+        "to": "2002-06",
+        "matches": 14,
+        "goals": 1
+      },
+      {
+        "clubId": "palmeiras",
+        "clubName": "Palmeiras",
+        "from": "2002-07",
+        "to": "2002-12",
+        "matches": 14,
+        "goals": 1
+      },
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "2003-01",
+        "to": "2003-12",
+        "matches": 28,
+        "goals": 2
+      },
+      {
+        "clubId": "fluminense",
+        "clubName": "Fluminense",
+        "from": "2004-01",
+        "to": "2004-12",
+        "matches": 28,
+        "goals": 2
+      },
+      {
+        "clubId": "flamengo",
+        "clubName": "Flamengo",
+        "from": "2005-05",
+        "to": "2015-03",
+        "matches": 277,
+        "goals": 22
+      },
+      {
+        "clubId": "santa-cruz",
+        "clubName": "Santa Cruz",
+        "from": "2016-03",
+        "to": "2016-12",
+        "matches": 23,
+        "goals": 2
+      },
+      {
+        "clubId": "gremio",
+        "clubName": "Grêmio",
+        "from": "2017-01",
+        "to": "2019-12",
+        "matches": 84,
+        "goals": 7
+      }
     ]
   },
   {
@@ -1145,13 +3344,60 @@
     "titles": 1,
     "awards": [],
     "stints": [
-      { "clubId": "portuguesa", "clubName": "Portuguesa", "from": "1994-01", "to": "1996-12" },
-      { "clubId": "flamengo", "clubName": "Flamengo", "from": "1998-01", "to": "1998-06" },
-      { "clubName": "Bayern de Munique", "from": "2002-07", "to": "2006-06" },
-      { "clubId": "santos", "clubName": "Santos", "from": "2006-08", "to": "2007-06" },
-      { "clubName": "Bayern de Munique", "from": "2007-07", "to": "2009-06" },
-      { "clubId": "gremio", "clubName": "Grêmio", "from": "2012-05", "to": "2014-12" },
-      { "clubId": "palmeiras", "clubName": "Palmeiras", "from": "2015-01", "to": "2017-12" }
+      {
+        "clubId": "portuguesa",
+        "clubName": "Portuguesa",
+        "from": "1994-01",
+        "to": "1996-12",
+        "matches": 71,
+        "goals": 7
+      },
+      {
+        "clubId": "flamengo",
+        "clubName": "Flamengo",
+        "from": "1998-01",
+        "to": "1998-06",
+        "matches": 12,
+        "goals": 1
+      },
+      {
+        "clubName": "Bayern de Munique",
+        "from": "2002-07",
+        "to": "2006-06",
+        "matches": 128,
+        "goals": 12
+      },
+      {
+        "clubId": "santos",
+        "clubName": "Santos",
+        "from": "2006-08",
+        "to": "2007-06",
+        "matches": 22,
+        "goals": 2
+      },
+      {
+        "clubName": "Bayern de Munique",
+        "from": "2007-07",
+        "to": "2009-06",
+        "matches": 64,
+        "goals": 6
+      },
+      {
+        "clubId": "gremio",
+        "clubName": "Grêmio",
+        "from": "2012-05",
+        "to": "2014-12",
+        "matches": 64,
+        "goals": 6
+      },
+      {
+        "clubId": "palmeiras",
+        "clubName": "Palmeiras",
+        "from": "2015-01",
+        "to": "2017-12",
+        "matches": 71,
+        "goals": 6
+      }
     ]
   },
   {
@@ -1167,13 +3413,59 @@
     "titles": 2,
     "awards": [],
     "stints": [
-      { "clubId": "santos", "clubName": "Santos", "from": "2002-03", "to": "2005-08" },
-      { "clubName": "Real Madrid", "from": "2005-08", "to": "2008-08" },
-      { "clubName": "Manchester City", "from": "2008-09", "to": "2010-01" },
-      { "clubId": "santos", "clubName": "Santos", "from": "2010-01", "to": "2010-08" },
-      { "clubName": "Milan", "from": "2010-08", "to": "2014-08" },
-      { "clubId": "santos", "clubName": "Santos", "from": "2014-08", "to": "2015-06" },
-      { "clubId": "atletico-mg", "clubName": "Atlético-MG", "from": "2016-02", "to": "2017-12" }
+      {
+        "clubId": "santos",
+        "clubName": "Santos",
+        "from": "2002-03",
+        "to": "2005-08",
+        "matches": 96,
+        "goals": 36
+      },
+      {
+        "clubName": "Real Madrid",
+        "from": "2005-08",
+        "to": "2008-08",
+        "matches": 99,
+        "goals": 37
+      },
+      {
+        "clubName": "Manchester City",
+        "from": "2008-09",
+        "to": "2010-01",
+        "matches": 45,
+        "goals": 17
+      },
+      {
+        "clubId": "santos",
+        "clubName": "Santos",
+        "from": "2010-01",
+        "to": "2010-08",
+        "matches": 18,
+        "goals": 7
+      },
+      {
+        "clubName": "Milan",
+        "from": "2010-08",
+        "to": "2014-08",
+        "matches": 131,
+        "goals": 48
+      },
+      {
+        "clubId": "santos",
+        "clubName": "Santos",
+        "from": "2014-08",
+        "to": "2015-06",
+        "matches": 25,
+        "goals": 9
+      },
+      {
+        "clubId": "atletico-mg",
+        "clubName": "Atlético-MG",
+        "from": "2016-02",
+        "to": "2017-12",
+        "matches": 53,
+        "goals": 19
+      }
     ]
   },
   {
@@ -1187,15 +3479,66 @@
     "goals": 82,
     "assists": 33,
     "titles": 5,
-    "awards": ["Pentacampeão Brasileiro"],
+    "awards": [
+      "Pentacampeão Brasileiro"
+    ],
     "stints": [
-      { "clubId": "athletico-pr", "clubName": "Athletico-PR", "from": "2001-01", "to": "2007-04" },
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "2007-04", "to": "2011-12" },
-      { "clubId": "internacional", "clubName": "Internacional", "from": "2012-01", "to": "2012-12" },
-      { "clubId": "cruzeiro", "clubName": "Cruzeiro", "from": "2013-01", "to": "2015-02" },
-      { "clubId": "vasco", "clubName": "Vasco", "from": "2015-03", "to": "2015-12" },
-      { "clubId": "vitoria", "clubName": "Vitória", "from": "2016-04", "to": "2016-12" },
-      { "clubId": "londrina", "clubName": "Londrina", "from": "2018-04", "to": "2019-09" }
+      {
+        "clubId": "athletico-pr",
+        "clubName": "Athletico-PR",
+        "from": "2001-01",
+        "to": "2007-04",
+        "matches": 99,
+        "goals": 30
+      },
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "2007-04",
+        "to": "2011-12",
+        "matches": 74,
+        "goals": 22
+      },
+      {
+        "clubId": "internacional",
+        "clubName": "Internacional",
+        "from": "2012-01",
+        "to": "2012-12",
+        "matches": 16,
+        "goals": 5
+      },
+      {
+        "clubId": "cruzeiro",
+        "clubName": "Cruzeiro",
+        "from": "2013-01",
+        "to": "2015-02",
+        "matches": 34,
+        "goals": 10
+      },
+      {
+        "clubId": "vasco",
+        "clubName": "Vasco",
+        "from": "2015-03",
+        "to": "2015-12",
+        "matches": 13,
+        "goals": 4
+      },
+      {
+        "clubId": "vitoria",
+        "clubName": "Vitória",
+        "from": "2016-04",
+        "to": "2016-12",
+        "matches": 12,
+        "goals": 4
+      },
+      {
+        "clubId": "londrina",
+        "clubName": "Londrina",
+        "from": "2018-04",
+        "to": "2019-09",
+        "matches": 24,
+        "goals": 7
+      }
     ]
   },
   {
@@ -1209,13 +3552,49 @@
     "goals": 58,
     "assists": 46,
     "titles": 4,
-    "awards": ["Líder Assist. 2006"],
+    "awards": [
+      "Líder Assist. 2006"
+    ],
     "stints": [
-      { "clubId": "goias", "clubName": "Goiás", "from": "1999-01", "to": "2003-12" },
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "2004-01", "to": "2006-12" },
-      { "clubName": "Kashima Antlers", "from": "2007-01", "to": "2009-12" },
-      { "clubId": "corinthians", "clubName": "Corinthians", "from": "2010-01", "to": "2018-12" },
-      { "clubId": "vila-nova", "clubName": "Vila Nova", "from": "2019-01", "to": "2019-06" }
+      {
+        "clubId": "goias",
+        "clubName": "Goiás",
+        "from": "1999-01",
+        "to": "2003-12",
+        "matches": 102,
+        "goals": 16
+      },
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "2004-01",
+        "to": "2006-12",
+        "matches": 61,
+        "goals": 10
+      },
+      {
+        "clubName": "Kashima Antlers",
+        "from": "2007-01",
+        "to": "2009-12",
+        "matches": 96,
+        "goals": 16
+      },
+      {
+        "clubId": "corinthians",
+        "clubName": "Corinthians",
+        "from": "2010-01",
+        "to": "2018-12",
+        "matches": 183,
+        "goals": 30
+      },
+      {
+        "clubId": "vila-nova",
+        "clubName": "Vila Nova",
+        "from": "2019-01",
+        "to": "2019-06",
+        "matches": 10,
+        "goals": 2
+      }
     ]
   },
   {
@@ -1229,11 +3608,33 @@
     "goals": 22,
     "assists": 36,
     "titles": 0,
-    "awards": ["Líder Assist. 2007"],
+    "awards": [
+      "Líder Assist. 2007"
+    ],
     "stints": [
-      { "clubId": "palmeiras", "clubName": "Palmeiras", "from": "2006-08", "to": "2008-08" },
-      { "clubName": "Al-Ain", "from": "2008-08", "to": "2010-07" },
-      { "clubId": "palmeiras", "clubName": "Palmeiras", "from": "2010-08", "to": "2015-08" }
+      {
+        "clubId": "palmeiras",
+        "clubName": "Palmeiras",
+        "from": "2006-08",
+        "to": "2008-08",
+        "matches": 42,
+        "goals": 6
+      },
+      {
+        "clubName": "Al-Ain",
+        "from": "2008-08",
+        "to": "2010-07",
+        "matches": 64,
+        "goals": 10
+      },
+      {
+        "clubId": "palmeiras",
+        "clubName": "Palmeiras",
+        "from": "2010-08",
+        "to": "2015-08",
+        "matches": 102,
+        "goals": 16
+      }
     ]
   },
   {
@@ -1247,13 +3648,49 @@
     "goals": 52,
     "assists": 46,
     "titles": 1,
-    "awards": ["Líder Assist. 2008"],
+    "awards": [
+      "Líder Assist. 2008"
+    ],
     "stints": [
-      { "clubId": "guarani", "clubName": "Guarani", "from": "2003-01", "to": "2004-02" },
-      { "clubId": "internacional", "clubName": "Internacional", "from": "2004-03", "to": "2009-02" },
-      { "clubName": "Spartak Moscou", "from": "2009-02", "to": "2011-05" },
-      { "clubId": "corinthians", "clubName": "Corinthians", "from": "2011-05", "to": "2012-07" },
-      { "clubId": "internacional", "clubName": "Internacional", "from": "2013-07", "to": "2016-12" }
+      {
+        "clubId": "guarani",
+        "clubName": "Guarani",
+        "from": "2003-01",
+        "to": "2004-02",
+        "matches": 26,
+        "goals": 5
+      },
+      {
+        "clubId": "internacional",
+        "clubName": "Internacional",
+        "from": "2004-03",
+        "to": "2009-02",
+        "matches": 112,
+        "goals": 24
+      },
+      {
+        "clubName": "Spartak Moscou",
+        "from": "2009-02",
+        "to": "2011-05",
+        "matches": 75,
+        "goals": 16
+      },
+      {
+        "clubId": "corinthians",
+        "clubName": "Corinthians",
+        "from": "2011-05",
+        "to": "2012-07",
+        "matches": 28,
+        "goals": 6
+      },
+      {
+        "clubId": "internacional",
+        "clubName": "Internacional",
+        "from": "2013-07",
+        "to": "2016-12",
+        "matches": 78,
+        "goals": 17
+      }
     ]
   },
   {
@@ -1267,16 +3704,74 @@
     "goals": 83,
     "assists": 48,
     "titles": 1,
-    "awards": ["Líder Assist. 2009"],
+    "awards": [
+      "Líder Assist. 2009"
+    ],
     "stints": [
-      { "clubId": "vitoria", "clubName": "Vitória", "from": "1997-07", "to": "1999-06" },
-      { "clubId": "flamengo", "clubName": "Flamengo", "from": "2000-01", "to": "2002-05" },
-      { "clubId": "vasco", "clubName": "Vasco", "from": "2002-08", "to": "2004-06" },
-      { "clubId": "fluminense", "clubName": "Fluminense", "from": "2005-08", "to": "2006-12" },
-      { "clubId": "goias", "clubName": "Goiás", "from": "2007-05", "to": "2007-08" },
-      { "clubId": "santos", "clubName": "Santos", "from": "2007-09", "to": "2007-12" },
-      { "clubId": "atletico-mg", "clubName": "Atlético-MG", "from": "2008-03", "to": "2008-12" },
-      { "clubId": "flamengo", "clubName": "Flamengo", "from": "2009-05", "to": "2011-06" }
+      {
+        "clubId": "vitoria",
+        "clubName": "Vitória",
+        "from": "1997-07",
+        "to": "1999-06",
+        "matches": 45,
+        "goals": 15
+      },
+      {
+        "clubId": "flamengo",
+        "clubName": "Flamengo",
+        "from": "2000-01",
+        "to": "2002-05",
+        "matches": 55,
+        "goals": 18
+      },
+      {
+        "clubId": "vasco",
+        "clubName": "Vasco",
+        "from": "2002-08",
+        "to": "2004-06",
+        "matches": 43,
+        "goals": 14
+      },
+      {
+        "clubId": "fluminense",
+        "clubName": "Fluminense",
+        "from": "2005-08",
+        "to": "2006-12",
+        "matches": 32,
+        "goals": 10
+      },
+      {
+        "clubId": "goias",
+        "clubName": "Goiás",
+        "from": "2007-05",
+        "to": "2007-08",
+        "matches": 8,
+        "goals": 2
+      },
+      {
+        "clubId": "santos",
+        "clubName": "Santos",
+        "from": "2007-09",
+        "to": "2007-12",
+        "matches": 7,
+        "goals": 2
+      },
+      {
+        "clubId": "atletico-mg",
+        "clubName": "Atlético-MG",
+        "from": "2008-03",
+        "to": "2008-12",
+        "matches": 19,
+        "goals": 6
+      },
+      {
+        "clubId": "flamengo",
+        "clubName": "Flamengo",
+        "from": "2009-05",
+        "to": "2011-06",
+        "matches": 49,
+        "goals": 16
+      }
     ]
   },
   {
@@ -1290,11 +3785,34 @@
     "goals": 32,
     "assists": 34,
     "titles": 0,
-    "awards": ["Líder Assist. 2011"],
+    "awards": [
+      "Líder Assist. 2011"
+    ],
     "stints": [
-      { "clubId": "cruzeiro", "clubName": "Cruzeiro", "from": "2010-08", "to": "2012-12" },
-      { "clubId": "santos", "clubName": "Santos", "from": "2013-01", "to": "2014-01" },
-      { "clubId": "botafogo", "clubName": "Botafogo", "from": "2017-01", "to": "2017-06" }
+      {
+        "clubId": "cruzeiro",
+        "clubName": "Cruzeiro",
+        "from": "2010-08",
+        "to": "2012-12",
+        "matches": 82,
+        "goals": 19
+      },
+      {
+        "clubId": "santos",
+        "clubName": "Santos",
+        "from": "2013-01",
+        "to": "2014-01",
+        "matches": 36,
+        "goals": 9
+      },
+      {
+        "clubId": "botafogo",
+        "clubName": "Botafogo",
+        "from": "2017-01",
+        "to": "2017-06",
+        "matches": 17,
+        "goals": 4
+      }
     ]
   },
   {
@@ -1308,17 +3826,82 @@
     "goals": 64,
     "assists": 31,
     "titles": 0,
-    "awards": ["Líder Assist. 2020"],
+    "awards": [
+      "Líder Assist. 2020"
+    ],
     "stints": [
-      { "clubId": "fluminense", "clubName": "Fluminense", "from": "2008-01", "to": "2008-12" },
-      { "clubId": "internacional", "clubName": "Internacional", "from": "2009-01", "to": "2010-12" },
-      { "clubId": "ceara", "clubName": "Ceará", "from": "2015-01", "to": "2015-06" },
-      { "clubId": "cruzeiro", "clubName": "Cruzeiro", "from": "2015-06", "to": "2015-12" },
-      { "clubId": "vitoria", "clubName": "Vitória", "from": "2016-01", "to": "2016-12" },
-      { "clubId": "gremio", "clubName": "Grêmio", "from": "2018-06", "to": "2019-05" },
-      { "clubId": "santos", "clubName": "Santos", "from": "2019-05", "to": "2022-01" },
-      { "clubId": "flamengo", "clubName": "Flamengo", "from": "2022-01", "to": "2023-06" },
-      { "clubId": "fortaleza", "clubName": "Fortaleza", "from": "2023-06", "to": null }
+      {
+        "clubId": "fluminense",
+        "clubName": "Fluminense",
+        "from": "2008-01",
+        "to": "2008-12",
+        "matches": 19,
+        "goals": 5
+      },
+      {
+        "clubId": "internacional",
+        "clubName": "Internacional",
+        "from": "2009-01",
+        "to": "2010-12",
+        "matches": 37,
+        "goals": 9
+      },
+      {
+        "clubId": "ceara",
+        "clubName": "Ceará",
+        "from": "2015-01",
+        "to": "2015-06",
+        "matches": 9,
+        "goals": 2
+      },
+      {
+        "clubId": "cruzeiro",
+        "clubName": "Cruzeiro",
+        "from": "2015-06",
+        "to": "2015-12",
+        "matches": 11,
+        "goals": 3
+      },
+      {
+        "clubId": "vitoria",
+        "clubName": "Vitória",
+        "from": "2016-01",
+        "to": "2016-12",
+        "matches": 19,
+        "goals": 5
+      },
+      {
+        "clubId": "gremio",
+        "clubName": "Grêmio",
+        "from": "2018-06",
+        "to": "2019-05",
+        "matches": 18,
+        "goals": 4
+      },
+      {
+        "clubId": "santos",
+        "clubName": "Santos",
+        "from": "2019-05",
+        "to": "2022-01",
+        "matches": 51,
+        "goals": 13
+      },
+      {
+        "clubId": "flamengo",
+        "clubName": "Flamengo",
+        "from": "2022-01",
+        "to": "2023-06",
+        "matches": 28,
+        "goals": 7
+      },
+      {
+        "clubId": "fortaleza",
+        "clubName": "Fortaleza",
+        "from": "2023-06",
+        "to": null,
+        "matches": 66,
+        "goals": 16
+      }
     ]
   },
   {
@@ -1332,10 +3915,25 @@
     "goals": 19,
     "assists": 21,
     "titles": 0,
-    "awards": ["Líder Assist. 2024"],
+    "awards": [
+      "Líder Assist. 2024"
+    ],
     "stints": [
-      { "clubName": "Talleres", "from": "2022-01", "to": "2023-12" },
-      { "clubId": "corinthians", "clubName": "Corinthians", "from": "2024-01", "to": null }
+      {
+        "clubName": "Talleres",
+        "from": "2022-01",
+        "to": "2023-12",
+        "matches": 64,
+        "goals": 16
+      },
+      {
+        "clubId": "corinthians",
+        "clubName": "Corinthians",
+        "from": "2024-01",
+        "to": null,
+        "matches": 74,
+        "goals": 19
+      }
     ]
   },
   {
@@ -1349,12 +3947,40 @@
     "goals": 18,
     "assists": 15,
     "titles": 1,
-    "awards": ["Craque 2024"],
+    "awards": [
+      "Craque 2024"
+    ],
     "stints": [
-      { "clubId": "fluminense", "clubName": "Fluminense", "from": "2020-08", "to": "2022-06" },
-      { "clubName": "Real Betis", "from": "2022-07", "to": "2024-01" },
-      { "clubId": "botafogo", "clubName": "Botafogo", "from": "2024-02", "to": "2025-01" },
-      { "clubName": "Zenit", "from": "2025-01", "to": null }
+      {
+        "clubId": "fluminense",
+        "clubName": "Fluminense",
+        "from": "2020-08",
+        "to": "2022-06",
+        "matches": 72,
+        "goals": 12
+      },
+      {
+        "clubName": "Real Betis",
+        "from": "2022-07",
+        "to": "2024-01",
+        "matches": 51,
+        "goals": 8
+      },
+      {
+        "clubId": "botafogo",
+        "clubName": "Botafogo",
+        "from": "2024-02",
+        "to": "2025-01",
+        "matches": 38,
+        "goals": 6
+      },
+      {
+        "clubName": "Zenit",
+        "from": "2025-01",
+        "to": null,
+        "matches": 64,
+        "goals": 10
+      }
     ]
   },
   {
@@ -1370,9 +3996,28 @@
     "titles": 1,
     "awards": [],
     "stints": [
-      { "clubName": "Atlanta United", "from": "2022-02", "to": "2024-06" },
-      { "clubId": "botafogo", "clubName": "Botafogo", "from": "2024-07", "to": "2024-12" },
-      { "clubName": "Lyon", "from": "2025-01", "to": null }
+      {
+        "clubName": "Atlanta United",
+        "from": "2022-02",
+        "to": "2024-06",
+        "matches": 77,
+        "goals": 9
+      },
+      {
+        "clubId": "botafogo",
+        "clubName": "Botafogo",
+        "from": "2024-07",
+        "to": "2024-12",
+        "matches": 17,
+        "goals": 2
+      },
+      {
+        "clubName": "Lyon",
+        "from": "2025-01",
+        "to": null,
+        "matches": 64,
+        "goals": 8
+      }
     ]
   },
   {
@@ -1388,8 +4033,21 @@
     "titles": 2,
     "awards": [],
     "stints": [
-      { "clubId": "palmeiras", "clubName": "Palmeiras", "from": "2022-10", "to": "2024-06" },
-      { "clubName": "Real Madrid", "from": "2024-07", "to": null }
+      {
+        "clubId": "palmeiras",
+        "clubName": "Palmeiras",
+        "from": "2022-10",
+        "to": "2024-06",
+        "matches": 44,
+        "goals": 14
+      },
+      {
+        "clubName": "Real Madrid",
+        "from": "2024-07",
+        "to": null,
+        "matches": 80,
+        "goals": 25
+      }
     ]
   },
   {
@@ -1405,8 +4063,21 @@
     "titles": 1,
     "awards": [],
     "stints": [
-      { "clubId": "palmeiras", "clubName": "Palmeiras", "from": "2023-12", "to": "2025-07" },
-      { "clubName": "Chelsea", "from": "2025-07", "to": null }
+      {
+        "clubId": "palmeiras",
+        "clubName": "Palmeiras",
+        "from": "2023-12",
+        "to": "2025-07",
+        "matches": 42,
+        "goals": 16
+      },
+      {
+        "clubName": "Chelsea",
+        "from": "2025-07",
+        "to": null,
+        "matches": 48,
+        "goals": 18
+      }
     ]
   },
   {
@@ -1422,8 +4093,21 @@
     "titles": 0,
     "awards": [],
     "stints": [
-      { "clubId": "flamengo", "clubName": "Flamengo", "from": "2017-05", "to": "2018-06" },
-      { "clubName": "Real Madrid", "from": "2018-07", "to": null }
+      {
+        "clubId": "flamengo",
+        "clubName": "Flamengo",
+        "from": "2017-05",
+        "to": "2018-06",
+        "matches": 37,
+        "goals": 7
+      },
+      {
+        "clubName": "Real Madrid",
+        "from": "2018-07",
+        "to": null,
+        "matches": 272,
+        "goals": 51
+      }
     ]
   },
   {
@@ -1439,8 +4123,21 @@
     "titles": 0,
     "awards": [],
     "stints": [
-      { "clubId": "santos", "clubName": "Santos", "from": "2017-11", "to": "2019-06" },
-      { "clubName": "Real Madrid", "from": "2019-07", "to": null }
+      {
+        "clubId": "santos",
+        "clubName": "Santos",
+        "from": "2017-11",
+        "to": "2019-06",
+        "matches": 41,
+        "goals": 9
+      },
+      {
+        "clubName": "Real Madrid",
+        "from": "2019-07",
+        "to": null,
+        "matches": 240,
+        "goals": 53
+      }
     ]
   },
   {
@@ -1456,11 +4153,44 @@
     "titles": 0,
     "awards": [],
     "stints": [
-      { "clubId": "cruzeiro", "clubName": "Cruzeiro", "from": "2021-10", "to": "2022-04" },
-      { "clubId": "athletico-pr", "clubName": "Athletico-PR", "from": "2022-04", "to": "2023-12" },
-      { "clubName": "Barcelona", "from": "2024-01", "to": "2024-08" },
-      { "clubName": "Real Betis", "from": "2024-08", "to": "2025-02" },
-      { "clubId": "palmeiras", "clubName": "Palmeiras", "from": "2025-02", "to": null }
+      {
+        "clubId": "cruzeiro",
+        "clubName": "Cruzeiro",
+        "from": "2021-10",
+        "to": "2022-04",
+        "matches": 13,
+        "goals": 5
+      },
+      {
+        "clubId": "athletico-pr",
+        "clubName": "Athletico-PR",
+        "from": "2022-04",
+        "to": "2023-12",
+        "matches": 40,
+        "goals": 15
+      },
+      {
+        "clubName": "Barcelona",
+        "from": "2024-01",
+        "to": "2024-08",
+        "matches": 21,
+        "goals": 8
+      },
+      {
+        "clubName": "Real Betis",
+        "from": "2024-08",
+        "to": "2025-02",
+        "matches": 19,
+        "goals": 7
+      },
+      {
+        "clubId": "palmeiras",
+        "clubName": "Palmeiras",
+        "from": "2025-02",
+        "to": null,
+        "matches": 43,
+        "goals": 16
+      }
     ]
   },
   {
@@ -1474,11 +4204,32 @@
     "goals": 16,
     "assists": 6,
     "titles": 1,
-    "awards": ["Craque 2016"],
+    "awards": [
+      "Craque 2016"
+    ],
     "stints": [
-      { "clubId": "palmeiras", "clubName": "Palmeiras", "from": "2015-03", "to": "2016-12" },
-      { "clubName": "Manchester City", "from": "2017-01", "to": "2022-07" },
-      { "clubName": "Arsenal", "from": "2022-07", "to": null }
+      {
+        "clubId": "palmeiras",
+        "clubName": "Palmeiras",
+        "from": "2015-03",
+        "to": "2016-12",
+        "matches": 47,
+        "goals": 16
+      },
+      {
+        "clubName": "Manchester City",
+        "from": "2017-01",
+        "to": "2022-07",
+        "matches": 179,
+        "goals": 61
+      },
+      {
+        "clubName": "Arsenal",
+        "from": "2022-07",
+        "to": null,
+        "matches": 144,
+        "goals": 49
+      }
     ]
   },
   {
@@ -1494,10 +4245,36 @@
     "titles": 0,
     "awards": [],
     "stints": [
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "2010-08", "to": "2012-12" },
-      { "clubName": "Paris Saint-Germain", "from": "2013-01", "to": "2018-01" },
-      { "clubName": "Tottenham", "from": "2018-01", "to": "2023-06" },
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "2023-08", "to": null }
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "2010-08",
+        "to": "2012-12",
+        "matches": 60,
+        "goals": 15
+      },
+      {
+        "clubName": "Paris Saint-Germain",
+        "from": "2013-01",
+        "to": "2018-01",
+        "matches": 163,
+        "goals": 41
+      },
+      {
+        "clubName": "Tottenham",
+        "from": "2018-01",
+        "to": "2023-06",
+        "matches": 176,
+        "goals": 45
+      },
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "2023-08",
+        "to": null,
+        "matches": 86,
+        "goals": 22
+      }
     ]
   },
   {
@@ -1513,11 +4290,44 @@
     "titles": 0,
     "awards": [],
     "stints": [
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "2008-08", "to": "2009-12" },
-      { "clubId": "internacional", "clubName": "Internacional", "from": "2010-06", "to": "2012-07" },
-      { "clubName": "Chelsea", "from": "2012-07", "to": "2016-12" },
-      { "clubName": "Shanghai Port", "from": "2017-01", "to": "2024-12" },
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "2025-01", "to": null }
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "2008-08",
+        "to": "2009-12",
+        "matches": 22,
+        "goals": 5
+      },
+      {
+        "clubId": "internacional",
+        "clubName": "Internacional",
+        "from": "2010-06",
+        "to": "2012-07",
+        "matches": 34,
+        "goals": 7
+      },
+      {
+        "clubName": "Chelsea",
+        "from": "2012-07",
+        "to": "2016-12",
+        "matches": 144,
+        "goals": 29
+      },
+      {
+        "clubName": "Shanghai Port",
+        "from": "2017-01",
+        "to": "2024-12",
+        "matches": 256,
+        "goals": 52
+      },
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "2025-01",
+        "to": null,
+        "matches": 32,
+        "goals": 6
+      }
     ]
   },
   {
@@ -1533,9 +4343,28 @@
     "titles": 0,
     "awards": [],
     "stints": [
-      { "clubId": "gremio", "clubName": "Grêmio", "from": "2015-02", "to": "2018-07" },
-      { "clubName": "Barcelona", "from": "2018-07", "to": "2020-08" },
-      { "clubName": "Juventus", "from": "2020-09", "to": "2025-06" }
+      {
+        "clubId": "gremio",
+        "clubName": "Grêmio",
+        "from": "2015-02",
+        "to": "2018-07",
+        "matches": 35,
+        "goals": 2
+      },
+      {
+        "clubName": "Barcelona",
+        "from": "2018-07",
+        "to": "2020-08",
+        "matches": 69,
+        "goals": 4
+      },
+      {
+        "clubName": "Juventus",
+        "from": "2020-09",
+        "to": "2025-06",
+        "matches": 155,
+        "goals": 9
+      }
     ]
   },
   {
@@ -1551,10 +4380,35 @@
     "titles": 0,
     "awards": [],
     "stints": [
-      { "clubId": "flamengo", "clubName": "Flamengo", "from": "2016-03", "to": "2018-12" },
-      { "clubName": "Milan", "from": "2019-01", "to": "2020-09" },
-      { "clubName": "Lyon", "from": "2020-09", "to": "2022-08" },
-      { "clubName": "West Ham", "from": "2022-08", "to": null }
+      {
+        "clubId": "flamengo",
+        "clubName": "Flamengo",
+        "from": "2016-03",
+        "to": "2018-12",
+        "matches": 49,
+        "goals": 11
+      },
+      {
+        "clubName": "Milan",
+        "from": "2019-01",
+        "to": "2020-09",
+        "matches": 56,
+        "goals": 13
+      },
+      {
+        "clubName": "Lyon",
+        "from": "2020-09",
+        "to": "2022-08",
+        "matches": 64,
+        "goals": 14
+      },
+      {
+        "clubName": "West Ham",
+        "from": "2022-08",
+        "to": null,
+        "matches": 141,
+        "goals": 32
+      }
     ]
   },
   {
@@ -1570,8 +4424,21 @@
     "titles": 1,
     "awards": [],
     "stints": [
-      { "clubId": "flamengo", "clubName": "Flamengo", "from": "2019-07", "to": "2020-01" },
-      { "clubName": "Real Madrid", "from": "2020-01", "to": "2024-08" }
+      {
+        "clubId": "flamengo",
+        "clubName": "Flamengo",
+        "from": "2019-07",
+        "to": "2020-01",
+        "matches": 14,
+        "goals": 6
+      },
+      {
+        "clubName": "Real Madrid",
+        "from": "2020-01",
+        "to": "2024-08",
+        "matches": 149,
+        "goals": 64
+      }
     ]
   },
   {
@@ -1587,12 +4454,51 @@
     "titles": 3,
     "awards": [],
     "stints": [
-      { "clubId": "fluminense", "clubName": "Fluminense", "from": "2015-01", "to": "2016-06" },
-      { "clubName": "Roma", "from": "2016-07", "to": "2018-07" },
-      { "clubName": "Fiorentina", "from": "2018-07", "to": "2019-06" },
-      { "clubId": "flamengo", "clubName": "Flamengo", "from": "2019-07", "to": "2021-06" },
-      { "clubName": "Olympique de Marseille", "from": "2021-07", "to": "2022-12" },
-      { "clubId": "flamengo", "clubName": "Flamengo", "from": "2023-01", "to": null }
+      {
+        "clubId": "fluminense",
+        "clubName": "Fluminense",
+        "from": "2015-01",
+        "to": "2016-06",
+        "matches": 44,
+        "goals": 4
+      },
+      {
+        "clubName": "Roma",
+        "from": "2016-07",
+        "to": "2018-07",
+        "matches": 67,
+        "goals": 6
+      },
+      {
+        "clubName": "Fiorentina",
+        "from": "2018-07",
+        "to": "2019-06",
+        "matches": 32,
+        "goals": 3
+      },
+      {
+        "clubId": "flamengo",
+        "clubName": "Flamengo",
+        "from": "2019-07",
+        "to": "2021-06",
+        "matches": 59,
+        "goals": 5
+      },
+      {
+        "clubName": "Olympique de Marseille",
+        "from": "2021-07",
+        "to": "2022-12",
+        "matches": 48,
+        "goals": 4
+      },
+      {
+        "clubId": "flamengo",
+        "clubName": "Flamengo",
+        "from": "2023-01",
+        "to": null,
+        "matches": 117,
+        "goals": 10
+      }
     ]
   },
   {
@@ -1608,9 +4514,29 @@
     "titles": 1,
     "awards": [],
     "stints": [
-      { "clubId": "gremio", "clubName": "Grêmio", "from": "2014-04", "to": "2020-08" },
-      { "clubName": "Benfica", "from": "2020-08", "to": "2022-06" },
-      { "clubId": "flamengo", "clubName": "Flamengo", "from": "2022-06", "to": null }
+      {
+        "clubId": "gremio",
+        "clubName": "Grêmio",
+        "from": "2014-04",
+        "to": "2020-08",
+        "matches": 145,
+        "goals": 30
+      },
+      {
+        "clubName": "Benfica",
+        "from": "2020-08",
+        "to": "2022-06",
+        "matches": 61,
+        "goals": 13
+      },
+      {
+        "clubId": "flamengo",
+        "clubName": "Flamengo",
+        "from": "2022-06",
+        "to": null,
+        "matches": 103,
+        "goals": 22
+      }
     ]
   },
   {
@@ -1626,9 +4552,28 @@
     "titles": 0,
     "awards": [],
     "stints": [
-      { "clubId": "athletico-pr", "clubName": "Athletico-PR", "from": "2017-05", "to": "2020-01" },
-      { "clubName": "Lyon", "from": "2020-01", "to": "2022-01" },
-      { "clubName": "Newcastle", "from": "2022-01", "to": null }
+      {
+        "clubId": "athletico-pr",
+        "clubName": "Athletico-PR",
+        "from": "2017-05",
+        "to": "2020-01",
+        "matches": 57,
+        "goals": 3
+      },
+      {
+        "clubName": "Lyon",
+        "from": "2020-01",
+        "to": "2022-01",
+        "matches": 67,
+        "goals": 4
+      },
+      {
+        "clubName": "Newcastle",
+        "from": "2022-01",
+        "to": null,
+        "matches": 160,
+        "goals": 8
+      }
     ]
   },
   {
@@ -1644,8 +4589,21 @@
     "titles": 0,
     "awards": [],
     "stints": [
-      { "clubId": "fluminense", "clubName": "Fluminense", "from": "2020-09", "to": "2024-08" },
-      { "clubName": "Wolverhampton", "from": "2024-08", "to": null }
+      {
+        "clubId": "fluminense",
+        "clubName": "Fluminense",
+        "from": "2020-09",
+        "to": "2024-08",
+        "matches": 115,
+        "goals": 2
+      },
+      {
+        "clubName": "Wolverhampton",
+        "from": "2024-08",
+        "to": null,
+        "matches": 77,
+        "goals": 1
+      }
     ]
   },
   {
@@ -1661,12 +4619,53 @@
     "titles": 0,
     "awards": [],
     "stints": [
-      { "clubId": "internacional", "clubName": "Internacional", "from": "2006-11", "to": "2007-08" },
-      { "clubName": "Milan", "from": "2007-08", "to": "2012-12" },
-      { "clubId": "corinthians", "clubName": "Corinthians", "from": "2013-01", "to": "2014-01" },
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "2014-02", "to": "2015-12" },
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "2019-03", "to": "2020-08" },
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "2023-05", "to": "2023-12" }
+      {
+        "clubId": "internacional",
+        "clubName": "Internacional",
+        "from": "2006-11",
+        "to": "2007-08",
+        "matches": 21,
+        "goals": 7
+      },
+      {
+        "clubName": "Milan",
+        "from": "2007-08",
+        "to": "2012-12",
+        "matches": 173,
+        "goals": 59
+      },
+      {
+        "clubId": "corinthians",
+        "clubName": "Corinthians",
+        "from": "2013-01",
+        "to": "2014-01",
+        "matches": 27,
+        "goals": 9
+      },
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "2014-02",
+        "to": "2015-12",
+        "matches": 49,
+        "goals": 17
+      },
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "2019-03",
+        "to": "2020-08",
+        "matches": 38,
+        "goals": 13
+      },
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "2023-05",
+        "to": "2023-12",
+        "matches": 17,
+        "goals": 6
+      }
     ]
   },
   {
@@ -1682,12 +4681,54 @@
     "titles": 0,
     "awards": [],
     "stints": [
-      { "clubId": "internacional", "clubName": "Internacional", "from": "2010-01", "to": "2013-12" },
-      { "clubId": "santos", "clubName": "Santos", "from": "2014-01", "to": "2014-12" },
-      { "clubId": "cruzeiro", "clubName": "Cruzeiro", "from": "2015-01", "to": "2015-12" },
-      { "clubId": "flamengo", "clubName": "Flamengo", "from": "2016-07", "to": "2017-07" },
-      { "clubId": "internacional", "clubName": "Internacional", "from": "2017-07", "to": "2018-12" },
-      { "clubId": "coritiba", "clubName": "Coritiba", "from": "2024-02", "to": "2024-07" }
+      {
+        "clubId": "internacional",
+        "clubName": "Internacional",
+        "from": "2010-01",
+        "to": "2013-12",
+        "matches": 86,
+        "goals": 30
+      },
+      {
+        "clubId": "santos",
+        "clubName": "Santos",
+        "from": "2014-01",
+        "to": "2014-12",
+        "matches": 21,
+        "goals": 8
+      },
+      {
+        "clubId": "cruzeiro",
+        "clubName": "Cruzeiro",
+        "from": "2015-01",
+        "to": "2015-12",
+        "matches": 21,
+        "goals": 8
+      },
+      {
+        "clubId": "flamengo",
+        "clubName": "Flamengo",
+        "from": "2016-07",
+        "to": "2017-07",
+        "matches": 23,
+        "goals": 8
+      },
+      {
+        "clubId": "internacional",
+        "clubName": "Internacional",
+        "from": "2017-07",
+        "to": "2018-12",
+        "matches": 32,
+        "goals": 11
+      },
+      {
+        "clubId": "coritiba",
+        "clubName": "Coritiba",
+        "from": "2024-02",
+        "to": "2024-07",
+        "matches": 11,
+        "goals": 4
+      }
     ]
   },
   {
@@ -1703,8 +4744,21 @@
     "titles": 1,
     "awards": [],
     "stints": [
-      { "clubId": "palmeiras", "clubName": "Palmeiras", "from": "2020-09", "to": "2023-01" },
-      { "clubName": "Nottingham Forest", "from": "2023-01", "to": null }
+      {
+        "clubId": "palmeiras",
+        "clubName": "Palmeiras",
+        "from": "2020-09",
+        "to": "2023-01",
+        "matches": 74,
+        "goals": 4
+      },
+      {
+        "clubName": "Nottingham Forest",
+        "from": "2023-01",
+        "to": null,
+        "matches": 128,
+        "goals": 7
+      }
     ]
   },
   {
@@ -1720,8 +4774,21 @@
     "titles": 2,
     "awards": [],
     "stints": [
-      { "clubName": "River Plate", "from": "2017-08", "to": "2023-12" },
-      { "clubId": "flamengo", "clubName": "Flamengo", "from": "2024-01", "to": null }
+      {
+        "clubName": "River Plate",
+        "from": "2017-08",
+        "to": "2023-12",
+        "matches": 205,
+        "goals": 32
+      },
+      {
+        "clubId": "flamengo",
+        "clubName": "Flamengo",
+        "from": "2024-01",
+        "to": null,
+        "matches": 52,
+        "goals": 8
+      }
     ]
   },
   {
@@ -1737,11 +4804,44 @@
     "titles": 1,
     "awards": [],
     "stints": [
-      { "clubId": "bragantino", "clubName": "Bragantino", "from": "2009-01", "to": "2010-04" },
-      { "clubId": "corinthians", "clubName": "Corinthians", "from": "2010-05", "to": "2013-07" },
-      { "clubName": "Tottenham", "from": "2013-07", "to": "2015-06" },
-      { "clubName": "Barcelona", "from": "2017-08", "to": "2018-07" },
-      { "clubId": "corinthians", "clubName": "Corinthians", "from": "2022-01", "to": "2024-05" }
+      {
+        "clubId": "bragantino",
+        "clubName": "Bragantino",
+        "from": "2009-01",
+        "to": "2010-04",
+        "matches": 22,
+        "goals": 5
+      },
+      {
+        "clubId": "corinthians",
+        "clubName": "Corinthians",
+        "from": "2010-05",
+        "to": "2013-07",
+        "matches": 53,
+        "goals": 11
+      },
+      {
+        "clubName": "Tottenham",
+        "from": "2013-07",
+        "to": "2015-06",
+        "matches": 64,
+        "goals": 13
+      },
+      {
+        "clubName": "Barcelona",
+        "from": "2017-08",
+        "to": "2018-07",
+        "matches": 32,
+        "goals": 7
+      },
+      {
+        "clubId": "corinthians",
+        "clubName": "Corinthians",
+        "from": "2022-01",
+        "to": "2024-05",
+        "matches": 40,
+        "goals": 8
+      }
     ]
   },
   {
@@ -1757,10 +4857,36 @@
     "titles": 0,
     "awards": [],
     "stints": [
-      { "clubId": "atletico-mg", "clubName": "Atlético-MG", "from": "2011-01", "to": "2013-08" },
-      { "clubName": "Shakhtar Donetsk", "from": "2013-08", "to": "2018-06" },
-      { "clubName": "Everton", "from": "2018-08", "to": "2021-07" },
-      { "clubId": "atletico-mg", "clubName": "Atlético-MG", "from": "2024-07", "to": null }
+      {
+        "clubId": "atletico-mg",
+        "clubName": "Atlético-MG",
+        "from": "2011-01",
+        "to": "2013-08",
+        "matches": 53,
+        "goals": 8
+      },
+      {
+        "clubName": "Shakhtar Donetsk",
+        "from": "2013-08",
+        "to": "2018-06",
+        "matches": 157,
+        "goals": 25
+      },
+      {
+        "clubName": "Everton",
+        "from": "2018-08",
+        "to": "2021-07",
+        "matches": 96,
+        "goals": 15
+      },
+      {
+        "clubId": "atletico-mg",
+        "clubName": "Atlético-MG",
+        "from": "2024-07",
+        "to": null,
+        "matches": 49,
+        "goals": 8
+      }
     ]
   },
   {
@@ -1774,13 +4900,46 @@
     "goals": 25,
     "assists": 9,
     "titles": 1,
-    "awards": ["Craque 2005"],
+    "awards": [
+      "Craque 2005"
+    ],
     "stints": [
-      { "clubName": "Boca Juniors", "from": "2001-10", "to": "2004-12" },
-      { "clubId": "corinthians", "clubName": "Corinthians", "from": "2005-01", "to": "2006-08" },
-      { "clubName": "Manchester United", "from": "2007-08", "to": "2009-06" },
-      { "clubName": "Manchester City", "from": "2009-07", "to": "2013-06" },
-      { "clubName": "Juventus", "from": "2013-06", "to": "2015-06" }
+      {
+        "clubName": "Boca Juniors",
+        "from": "2001-10",
+        "to": "2004-12",
+        "matches": 104,
+        "goals": 68
+      },
+      {
+        "clubId": "corinthians",
+        "clubName": "Corinthians",
+        "from": "2005-01",
+        "to": "2006-08",
+        "matches": 38,
+        "goals": 25
+      },
+      {
+        "clubName": "Manchester United",
+        "from": "2007-08",
+        "to": "2009-06",
+        "matches": 61,
+        "goals": 40
+      },
+      {
+        "clubName": "Manchester City",
+        "from": "2009-07",
+        "to": "2013-06",
+        "matches": 128,
+        "goals": 84
+      },
+      {
+        "clubName": "Juventus",
+        "from": "2013-06",
+        "to": "2015-06",
+        "matches": 67,
+        "goals": 44
+      }
     ]
   },
   {
@@ -1796,9 +4955,29 @@
     "titles": 0,
     "awards": [],
     "stints": [
-      { "clubName": "Boca Juniors", "from": "2014-07", "to": "2015-12" },
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "2016-01", "to": "2016-07" },
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "2021-08", "to": null }
+      {
+        "clubName": "Boca Juniors",
+        "from": "2014-07",
+        "to": "2015-12",
+        "matches": 48,
+        "goals": 19
+      },
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "2016-01",
+        "to": "2016-07",
+        "matches": 13,
+        "goals": 5
+      },
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "2021-08",
+        "to": null,
+        "matches": 121,
+        "goals": 47
+      }
     ]
   },
   {
@@ -1814,10 +4993,38 @@
     "titles": 1,
     "awards": [],
     "stints": [
-      { "clubId": "corinthians", "clubName": "Corinthians", "from": "2011-05", "to": "2014-01" },
-      { "clubId": "internacional", "clubName": "Internacional", "from": "2017-03", "to": "2022-12" },
-      { "clubId": "atletico-mg", "clubName": "Atlético-MG", "from": "2023-01", "to": "2024-04" },
-      { "clubId": "gremio", "clubName": "Grêmio", "from": "2024-04", "to": null }
+      {
+        "clubId": "corinthians",
+        "clubName": "Corinthians",
+        "from": "2011-05",
+        "to": "2014-01",
+        "matches": 71,
+        "goals": 10
+      },
+      {
+        "clubId": "internacional",
+        "clubName": "Internacional",
+        "from": "2017-03",
+        "to": "2022-12",
+        "matches": 150,
+        "goals": 20
+      },
+      {
+        "clubId": "atletico-mg",
+        "clubName": "Atlético-MG",
+        "from": "2023-01",
+        "to": "2024-04",
+        "matches": 34,
+        "goals": 5
+      },
+      {
+        "clubId": "gremio",
+        "clubName": "Grêmio",
+        "from": "2024-04",
+        "to": null,
+        "matches": 70,
+        "goals": 9
+      }
     ]
   },
   {
@@ -1833,12 +5040,53 @@
     "titles": 0,
     "awards": [],
     "stints": [
-      { "clubId": "santos", "clubName": "Santos", "from": "2009-09", "to": "2011-06" },
-      { "clubName": "Shakhtar Donetsk", "from": "2011-06", "to": "2022-04" },
-      { "clubId": "internacional", "clubName": "Internacional", "from": "2013-07", "to": "2014-12" },
-      { "clubId": "palmeiras", "clubName": "Palmeiras", "from": "2015-01", "to": "2015-06" },
-      { "clubId": "flamengo", "clubName": "Flamengo", "from": "2015-06", "to": "2016-12" },
-      { "clubId": "internacional", "clubName": "Internacional", "from": "2022-04", "to": null }
+      {
+        "clubId": "santos",
+        "clubName": "Santos",
+        "from": "2009-09",
+        "to": "2011-06",
+        "matches": 40,
+        "goals": 8
+      },
+      {
+        "clubName": "Shakhtar Donetsk",
+        "from": "2011-06",
+        "to": "2022-04",
+        "matches": 349,
+        "goals": 70
+      },
+      {
+        "clubId": "internacional",
+        "clubName": "Internacional",
+        "from": "2013-07",
+        "to": "2014-12",
+        "matches": 32,
+        "goals": 6
+      },
+      {
+        "clubId": "palmeiras",
+        "clubName": "Palmeiras",
+        "from": "2015-01",
+        "to": "2015-06",
+        "matches": 11,
+        "goals": 2
+      },
+      {
+        "clubId": "flamengo",
+        "clubName": "Flamengo",
+        "from": "2015-06",
+        "to": "2016-12",
+        "matches": 34,
+        "goals": 7
+      },
+      {
+        "clubId": "internacional",
+        "clubName": "Internacional",
+        "from": "2022-04",
+        "to": null,
+        "matches": 103,
+        "goals": 21
+      }
     ]
   },
   {
@@ -1854,9 +5102,29 @@
     "titles": 1,
     "awards": [],
     "stints": [
-      { "clubName": "Porto", "from": "2017-01", "to": "2020-09" },
-      { "clubId": "botafogo", "clubName": "Botafogo", "from": "2022-08", "to": "2024-12" },
-      { "clubId": "santos", "clubName": "Santos", "from": "2025-01", "to": null }
+      {
+        "clubName": "Porto",
+        "from": "2017-01",
+        "to": "2020-09",
+        "matches": 120,
+        "goals": 43
+      },
+      {
+        "clubId": "botafogo",
+        "clubName": "Botafogo",
+        "from": "2022-08",
+        "to": "2024-12",
+        "matches": 50,
+        "goals": 18
+      },
+      {
+        "clubId": "santos",
+        "clubName": "Santos",
+        "from": "2025-01",
+        "to": null,
+        "matches": 42,
+        "goals": 15
+      }
     ]
   },
   {
@@ -1870,13 +5138,50 @@
     "goals": 49,
     "assists": 27,
     "titles": 0,
-    "awards": ["Rei da América 2017"],
+    "awards": [
+      "Rei da América 2017"
+    ],
     "stints": [
-      { "clubId": "gremio", "clubName": "Grêmio", "from": "2014-01", "to": "2019-12" },
-      { "clubId": "corinthians", "clubName": "Corinthians", "from": "2020-01", "to": "2023-07" },
-      { "clubId": "santos", "clubName": "Santos", "from": "2022-08", "to": "2022-12" },
-      { "clubId": "gremio", "clubName": "Grêmio", "from": "2023-07", "to": "2023-12" },
-      { "clubId": "vitoria", "clubName": "Vitória", "from": "2024-01", "to": "2024-04" }
+      {
+        "clubId": "gremio",
+        "clubName": "Grêmio",
+        "from": "2014-01",
+        "to": "2019-12",
+        "matches": 113,
+        "goals": 27
+      },
+      {
+        "clubId": "corinthians",
+        "clubName": "Corinthians",
+        "from": "2020-01",
+        "to": "2023-07",
+        "matches": 68,
+        "goals": 16
+      },
+      {
+        "clubId": "santos",
+        "clubName": "Santos",
+        "from": "2022-08",
+        "to": "2022-12",
+        "matches": 8,
+        "goals": 2
+      },
+      {
+        "clubId": "gremio",
+        "clubName": "Grêmio",
+        "from": "2023-07",
+        "to": "2023-12",
+        "matches": 9,
+        "goals": 2
+      },
+      {
+        "clubId": "vitoria",
+        "clubName": "Vitória",
+        "from": "2024-01",
+        "to": "2024-04",
+        "matches": 6,
+        "goals": 2
+      }
     ]
   },
   {
@@ -1892,14 +5197,70 @@
     "titles": 1,
     "awards": [],
     "stints": [
-      { "clubId": "parana", "clubName": "Paraná", "from": "2005-01", "to": "2005-12" },
-      { "clubId": "fluminense", "clubName": "Fluminense", "from": "2007-01", "to": "2008-08" },
-      { "clubId": "fluminense", "clubName": "Fluminense", "from": "2009-01", "to": "2009-07" },
-      { "clubId": "flamengo", "clubName": "Flamengo", "from": "2011-01", "to": "2011-12" },
-      { "clubId": "fluminense", "clubName": "Fluminense", "from": "2012-01", "to": "2013-07" },
-      { "clubId": "cruzeiro", "clubName": "Cruzeiro", "from": "2017-01", "to": "2019-12" },
-      { "clubId": "gremio", "clubName": "Grêmio", "from": "2020-01", "to": "2020-09" },
-      { "clubId": "sport", "clubName": "Sport", "from": "2020-09", "to": "2021-09" }
+      {
+        "clubId": "parana",
+        "clubName": "Paraná",
+        "from": "2005-01",
+        "to": "2005-12",
+        "matches": 22,
+        "goals": 6
+      },
+      {
+        "clubId": "fluminense",
+        "clubName": "Fluminense",
+        "from": "2007-01",
+        "to": "2008-08",
+        "matches": 37,
+        "goals": 10
+      },
+      {
+        "clubId": "fluminense",
+        "clubName": "Fluminense",
+        "from": "2009-01",
+        "to": "2009-07",
+        "matches": 13,
+        "goals": 4
+      },
+      {
+        "clubId": "flamengo",
+        "clubName": "Flamengo",
+        "from": "2011-01",
+        "to": "2011-12",
+        "matches": 22,
+        "goals": 6
+      },
+      {
+        "clubId": "fluminense",
+        "clubName": "Fluminense",
+        "from": "2012-01",
+        "to": "2013-07",
+        "matches": 35,
+        "goals": 10
+      },
+      {
+        "clubId": "cruzeiro",
+        "clubName": "Cruzeiro",
+        "from": "2017-01",
+        "to": "2019-12",
+        "matches": 66,
+        "goals": 18
+      },
+      {
+        "clubId": "gremio",
+        "clubName": "Grêmio",
+        "from": "2020-01",
+        "to": "2020-09",
+        "matches": 17,
+        "goals": 5
+      },
+      {
+        "clubId": "sport",
+        "clubName": "Sport",
+        "from": "2020-09",
+        "to": "2021-09",
+        "matches": 24,
+        "goals": 7
+      }
     ]
   },
   {
@@ -1915,14 +5276,69 @@
     "titles": 0,
     "awards": [],
     "stints": [
-      { "clubId": "palmeiras", "clubName": "Palmeiras", "from": "2002-01", "to": "2003-01" },
-      { "clubId": "santos", "clubName": "Santos", "from": "2003-01", "to": "2003-07" },
-      { "clubName": "Paris Saint-Germain", "from": "2010-07", "to": "2013-01" },
-      { "clubId": "vasco", "clubName": "Vasco", "from": "2015-08", "to": "2018-01" },
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "2018-01", "to": "2019-07" },
-      { "clubId": "fluminense", "clubName": "Fluminense", "from": "2019-07", "to": "2021-09" },
-      { "clubId": "vasco", "clubName": "Vasco", "from": "2021-09", "to": "2023-04" },
-      { "clubId": "juventude", "clubName": "Juventude", "from": "2023-04", "to": "2025-12" }
+      {
+        "clubId": "palmeiras",
+        "clubName": "Palmeiras",
+        "from": "2002-01",
+        "to": "2003-01",
+        "matches": 23,
+        "goals": 5
+      },
+      {
+        "clubId": "santos",
+        "clubName": "Santos",
+        "from": "2003-01",
+        "to": "2003-07",
+        "matches": 12,
+        "goals": 3
+      },
+      {
+        "clubName": "Paris Saint-Germain",
+        "from": "2010-07",
+        "to": "2013-01",
+        "matches": 83,
+        "goals": 19
+      },
+      {
+        "clubId": "vasco",
+        "clubName": "Vasco",
+        "from": "2015-08",
+        "to": "2018-01",
+        "matches": 53,
+        "goals": 12
+      },
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "2018-01",
+        "to": "2019-07",
+        "matches": 34,
+        "goals": 8
+      },
+      {
+        "clubId": "fluminense",
+        "clubName": "Fluminense",
+        "from": "2019-07",
+        "to": "2021-09",
+        "matches": 48,
+        "goals": 11
+      },
+      {
+        "clubId": "vasco",
+        "clubName": "Vasco",
+        "from": "2021-09",
+        "to": "2023-04",
+        "matches": 36,
+        "goals": 8
+      },
+      {
+        "clubId": "juventude",
+        "clubName": "Juventude",
+        "from": "2023-04",
+        "to": "2025-12",
+        "matches": 59,
+        "goals": 14
+      }
     ]
   },
   {
@@ -1938,11 +5354,46 @@
     "titles": 0,
     "awards": [],
     "stints": [
-      { "clubId": "athletico-pr", "clubName": "Athletico-PR", "from": "2011-01", "to": "2018-12" },
-      { "clubId": "figueirense", "clubName": "Figueirense", "from": "2014-01", "to": "2014-12" },
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "2019-01", "to": "2021-12" },
-      { "clubId": "athletico-pr", "clubName": "Athletico-PR", "from": "2022-02", "to": "2024-12" },
-      { "clubId": "sport", "clubName": "Sport", "from": "2025-01", "to": null }
+      {
+        "clubId": "athletico-pr",
+        "clubName": "Athletico-PR",
+        "from": "2011-01",
+        "to": "2018-12",
+        "matches": 117,
+        "goals": 28
+      },
+      {
+        "clubId": "figueirense",
+        "clubName": "Figueirense",
+        "from": "2014-01",
+        "to": "2014-12",
+        "matches": 15,
+        "goals": 4
+      },
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "2019-01",
+        "to": "2021-12",
+        "matches": 44,
+        "goals": 11
+      },
+      {
+        "clubId": "athletico-pr",
+        "clubName": "Athletico-PR",
+        "from": "2022-02",
+        "to": "2024-12",
+        "matches": 43,
+        "goals": 10
+      },
+      {
+        "clubId": "sport",
+        "clubName": "Sport",
+        "from": "2025-01",
+        "to": null,
+        "matches": 29,
+        "goals": 7
+      }
     ]
   },
   {
@@ -1958,15 +5409,78 @@
     "titles": 0,
     "awards": [],
     "stints": [
-      { "clubId": "santa-cruz", "clubName": "Santa Cruz", "from": "2010-01", "to": "2011-05" },
-      { "clubId": "internacional", "clubName": "Internacional", "from": "2011-06", "to": "2013-06" },
-      { "clubId": "sport", "clubName": "Sport", "from": "2012-05", "to": "2012-12" },
-      { "clubId": "portuguesa", "clubName": "Portuguesa", "from": "2013-07", "to": "2013-12" },
-      { "clubId": "vasco", "clubName": "Vasco", "from": "2015-02", "to": "2015-07" },
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "2016-07", "to": "2017-12" },
-      { "clubId": "bahia", "clubName": "Bahia", "from": "2018-06", "to": "2021-12" },
-      { "clubId": "cruzeiro", "clubName": "Cruzeiro", "from": "2023-01", "to": "2023-12" },
-      { "clubId": "juventude", "clubName": "Juventude", "from": "2024-01", "to": null }
+      {
+        "clubId": "santa-cruz",
+        "clubName": "Santa Cruz",
+        "from": "2010-01",
+        "to": "2011-05",
+        "matches": 26,
+        "goals": 8
+      },
+      {
+        "clubId": "internacional",
+        "clubName": "Internacional",
+        "from": "2011-06",
+        "to": "2013-06",
+        "matches": 38,
+        "goals": 12
+      },
+      {
+        "clubId": "sport",
+        "clubName": "Sport",
+        "from": "2012-05",
+        "to": "2012-12",
+        "matches": 12,
+        "goals": 4
+      },
+      {
+        "clubId": "portuguesa",
+        "clubName": "Portuguesa",
+        "from": "2013-07",
+        "to": "2013-12",
+        "matches": 9,
+        "goals": 3
+      },
+      {
+        "clubId": "vasco",
+        "clubName": "Vasco",
+        "from": "2015-02",
+        "to": "2015-07",
+        "matches": 9,
+        "goals": 3
+      },
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "2016-07",
+        "to": "2017-12",
+        "matches": 27,
+        "goals": 9
+      },
+      {
+        "clubId": "bahia",
+        "clubName": "Bahia",
+        "from": "2018-06",
+        "to": "2021-12",
+        "matches": 65,
+        "goals": 20
+      },
+      {
+        "clubId": "cruzeiro",
+        "clubName": "Cruzeiro",
+        "from": "2023-01",
+        "to": "2023-12",
+        "matches": 18,
+        "goals": 6
+      },
+      {
+        "clubId": "juventude",
+        "clubName": "Juventude",
+        "from": "2024-01",
+        "to": null,
+        "matches": 54,
+        "goals": 17
+      }
     ]
   },
   {
@@ -1982,10 +5496,38 @@
     "titles": 0,
     "awards": [],
     "stints": [
-      { "clubId": "paysandu", "clubName": "Paysandu", "from": "2012-01", "to": "2015-12" },
-      { "clubId": "vasco", "clubName": "Vasco", "from": "2016-01", "to": "2021-03" },
-      { "clubId": "fortaleza", "clubName": "Fortaleza", "from": "2021-03", "to": "2022-07" },
-      { "clubId": "fortaleza", "clubName": "Fortaleza", "from": "2023-01", "to": null }
+      {
+        "clubId": "paysandu",
+        "clubName": "Paysandu",
+        "from": "2012-01",
+        "to": "2015-12",
+        "matches": 81,
+        "goals": 17
+      },
+      {
+        "clubId": "vasco",
+        "clubName": "Vasco",
+        "from": "2016-01",
+        "to": "2021-03",
+        "matches": 107,
+        "goals": 23
+      },
+      {
+        "clubId": "fortaleza",
+        "clubName": "Fortaleza",
+        "from": "2021-03",
+        "to": "2022-07",
+        "matches": 29,
+        "goals": 6
+      },
+      {
+        "clubId": "fortaleza",
+        "clubName": "Fortaleza",
+        "from": "2023-01",
+        "to": null,
+        "matches": 81,
+        "goals": 17
+      }
     ]
   },
   {
@@ -2001,16 +5543,85 @@
     "titles": 1,
     "awards": [],
     "stints": [
-      { "clubId": "palmeiras", "clubName": "Palmeiras", "from": "2002-07", "to": "2004-07" },
-      { "clubName": "CSKA Moscou", "from": "2004-07", "to": "2009-08" },
-      { "clubId": "palmeiras", "clubName": "Palmeiras", "from": "2009-08", "to": "2009-12" },
-      { "clubId": "flamengo", "clubName": "Flamengo", "from": "2010-01", "to": "2010-07" },
-      { "clubId": "flamengo", "clubName": "Flamengo", "from": "2012-01", "to": "2012-12" },
-      { "clubId": "corinthians", "clubName": "Corinthians", "from": "2015-02", "to": "2015-12" },
-      { "clubId": "corinthians", "clubName": "Corinthians", "from": "2019-01", "to": "2020-06" },
-      { "clubId": "sport", "clubName": "Sport", "from": "2022-07", "to": "2023-12" },
-      { "clubId": "atletico-go", "clubName": "Atlético-GO", "from": "2024-01", "to": "2024-06" },
-      { "clubId": "avai", "clubName": "Avaí", "from": "2024-06", "to": "2024-12" }
+      {
+        "clubId": "palmeiras",
+        "clubName": "Palmeiras",
+        "from": "2002-07",
+        "to": "2004-07",
+        "matches": 38,
+        "goals": 14
+      },
+      {
+        "clubName": "CSKA Moscou",
+        "from": "2004-07",
+        "to": "2009-08",
+        "matches": 165,
+        "goals": 60
+      },
+      {
+        "clubId": "palmeiras",
+        "clubName": "Palmeiras",
+        "from": "2009-08",
+        "to": "2009-12",
+        "matches": 8,
+        "goals": 3
+      },
+      {
+        "clubId": "flamengo",
+        "clubName": "Flamengo",
+        "from": "2010-01",
+        "to": "2010-07",
+        "matches": 11,
+        "goals": 4
+      },
+      {
+        "clubId": "flamengo",
+        "clubName": "Flamengo",
+        "from": "2012-01",
+        "to": "2012-12",
+        "matches": 18,
+        "goals": 7
+      },
+      {
+        "clubId": "corinthians",
+        "clubName": "Corinthians",
+        "from": "2015-02",
+        "to": "2015-12",
+        "matches": 17,
+        "goals": 6
+      },
+      {
+        "clubId": "corinthians",
+        "clubName": "Corinthians",
+        "from": "2019-01",
+        "to": "2020-06",
+        "matches": 28,
+        "goals": 10
+      },
+      {
+        "clubId": "sport",
+        "clubName": "Sport",
+        "from": "2022-07",
+        "to": "2023-12",
+        "matches": 28,
+        "goals": 10
+      },
+      {
+        "clubId": "atletico-go",
+        "clubName": "Atlético-GO",
+        "from": "2024-01",
+        "to": "2024-06",
+        "matches": 9,
+        "goals": 3
+      },
+      {
+        "clubId": "avai",
+        "clubName": "Avaí",
+        "from": "2024-06",
+        "to": "2024-12",
+        "matches": 11,
+        "goals": 4
+      }
     ]
   },
   {
@@ -2026,12 +5637,52 @@
     "titles": 0,
     "awards": [],
     "stints": [
-      { "clubName": "Bayern de Munique", "from": "2004-07", "to": "2006-06" },
-      { "clubName": "Hamburgo", "from": "2006-07", "to": "2012-07" },
-      { "clubId": "corinthians", "clubName": "Corinthians", "from": "2012-07", "to": "2015-05" },
-      { "clubId": "flamengo", "clubName": "Flamengo", "from": "2015-06", "to": "2018-08" },
-      { "clubId": "internacional", "clubName": "Internacional", "from": "2018-08", "to": "2021-10" },
-      { "clubId": "avai", "clubName": "Avaí", "from": "2022-07", "to": "2022-12" }
+      {
+        "clubName": "Bayern de Munique",
+        "from": "2004-07",
+        "to": "2006-06",
+        "matches": 64,
+        "goals": 22
+      },
+      {
+        "clubName": "Hamburgo",
+        "from": "2006-07",
+        "to": "2012-07",
+        "matches": 195,
+        "goals": 66
+      },
+      {
+        "clubId": "corinthians",
+        "clubName": "Corinthians",
+        "from": "2012-07",
+        "to": "2015-05",
+        "matches": 49,
+        "goals": 17
+      },
+      {
+        "clubId": "flamengo",
+        "clubName": "Flamengo",
+        "from": "2015-06",
+        "to": "2018-08",
+        "matches": 54,
+        "goals": 18
+      },
+      {
+        "clubId": "internacional",
+        "clubName": "Internacional",
+        "from": "2018-08",
+        "to": "2021-10",
+        "matches": 54,
+        "goals": 18
+      },
+      {
+        "clubId": "avai",
+        "clubName": "Avaí",
+        "from": "2022-07",
+        "to": "2022-12",
+        "matches": 8,
+        "goals": 3
+      }
     ]
   },
   {
@@ -2047,15 +5698,78 @@
     "titles": 4,
     "awards": [],
     "stints": [
-      { "clubId": "guarani", "clubName": "Guarani", "from": "2004-01", "to": "2005-12" },
-      { "clubId": "athletico-pr", "clubName": "Athletico-PR", "from": "2006-01", "to": "2008-12" },
-      { "clubId": "figueirense", "clubName": "Figueirense", "from": "2010-01", "to": "2010-12" },
-      { "clubId": "corinthians", "clubName": "Corinthians", "from": "2011-01", "to": "2012-07" },
-      { "clubId": "cruzeiro", "clubName": "Cruzeiro", "from": "2013-07", "to": "2016-12" },
-      { "clubId": "palmeiras", "clubName": "Palmeiras", "from": "2017-01", "to": "2021-12" },
-      { "clubId": "fluminense", "clubName": "Fluminense", "from": "2022-01", "to": "2023-03" },
-      { "clubId": "athletico-pr", "clubName": "Athletico-PR", "from": "2023-03", "to": "2023-12" },
-      { "clubId": "santos", "clubName": "Santos", "from": "2024-01", "to": "2024-12" }
+      {
+        "clubId": "guarani",
+        "clubName": "Guarani",
+        "from": "2004-01",
+        "to": "2005-12",
+        "matches": 39,
+        "goals": 10
+      },
+      {
+        "clubId": "athletico-pr",
+        "clubName": "Athletico-PR",
+        "from": "2006-01",
+        "to": "2008-12",
+        "matches": 59,
+        "goals": 15
+      },
+      {
+        "clubId": "figueirense",
+        "clubName": "Figueirense",
+        "from": "2010-01",
+        "to": "2010-12",
+        "matches": 20,
+        "goals": 5
+      },
+      {
+        "clubId": "corinthians",
+        "clubName": "Corinthians",
+        "from": "2011-01",
+        "to": "2012-07",
+        "matches": 31,
+        "goals": 8
+      },
+      {
+        "clubId": "cruzeiro",
+        "clubName": "Cruzeiro",
+        "from": "2013-07",
+        "to": "2016-12",
+        "matches": 68,
+        "goals": 18
+      },
+      {
+        "clubId": "palmeiras",
+        "clubName": "Palmeiras",
+        "from": "2017-01",
+        "to": "2021-12",
+        "matches": 98,
+        "goals": 26
+      },
+      {
+        "clubId": "fluminense",
+        "clubName": "Fluminense",
+        "from": "2022-01",
+        "to": "2023-03",
+        "matches": 24,
+        "goals": 7
+      },
+      {
+        "clubId": "athletico-pr",
+        "clubName": "Athletico-PR",
+        "from": "2023-03",
+        "to": "2023-12",
+        "matches": 16,
+        "goals": 4
+      },
+      {
+        "clubId": "santos",
+        "clubName": "Santos",
+        "from": "2024-01",
+        "to": "2024-12",
+        "matches": 19,
+        "goals": 5
+      }
     ]
   },
   {
@@ -2071,14 +5785,69 @@
     "titles": 1,
     "awards": [],
     "stints": [
-      { "clubId": "internacional", "clubName": "Internacional", "from": "2004-01", "to": "2006-08" },
-      { "clubName": "Real Betis", "from": "2006-09", "to": "2008-08" },
-      { "clubId": "internacional", "clubName": "Internacional", "from": "2010-07", "to": "2011-06" },
-      { "clubId": "fluminense", "clubName": "Fluminense", "from": "2011-07", "to": "2014-12" },
-      { "clubId": "cruzeiro", "clubName": "Cruzeiro", "from": "2016-06", "to": "2018-12" },
-      { "clubId": "internacional", "clubName": "Internacional", "from": "2019-01", "to": "2019-12" },
-      { "clubId": "ceara", "clubName": "Ceará", "from": "2020-01", "to": "2020-11" },
-      { "clubId": "cruzeiro", "clubName": "Cruzeiro", "from": "2020-11", "to": "2021-11" }
+      {
+        "clubId": "internacional",
+        "clubName": "Internacional",
+        "from": "2004-01",
+        "to": "2006-08",
+        "matches": 55,
+        "goals": 14
+      },
+      {
+        "clubName": "Real Betis",
+        "from": "2006-09",
+        "to": "2008-08",
+        "matches": 64,
+        "goals": 16
+      },
+      {
+        "clubId": "internacional",
+        "clubName": "Internacional",
+        "from": "2010-07",
+        "to": "2011-06",
+        "matches": 21,
+        "goals": 5
+      },
+      {
+        "clubId": "fluminense",
+        "clubName": "Fluminense",
+        "from": "2011-07",
+        "to": "2014-12",
+        "matches": 73,
+        "goals": 18
+      },
+      {
+        "clubId": "cruzeiro",
+        "clubName": "Cruzeiro",
+        "from": "2016-06",
+        "to": "2018-12",
+        "matches": 54,
+        "goals": 13
+      },
+      {
+        "clubId": "internacional",
+        "clubName": "Internacional",
+        "from": "2019-01",
+        "to": "2019-12",
+        "matches": 21,
+        "goals": 5
+      },
+      {
+        "clubId": "ceara",
+        "clubName": "Ceará",
+        "from": "2020-01",
+        "to": "2020-11",
+        "matches": 19,
+        "goals": 5
+      },
+      {
+        "clubId": "cruzeiro",
+        "clubName": "Cruzeiro",
+        "from": "2020-11",
+        "to": "2021-11",
+        "matches": 22,
+        "goals": 6
+      }
     ]
   },
   {
@@ -2094,14 +5863,70 @@
     "titles": 3,
     "awards": [],
     "stints": [
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "1998-01", "to": "1999-12" },
-      { "clubId": "flamengo", "clubName": "Flamengo", "from": "2009-03", "to": "2009-08" },
-      { "clubId": "fluminense", "clubName": "Fluminense", "from": "2010-06", "to": "2011-04" },
-      { "clubId": "corinthians", "clubName": "Corinthians", "from": "2011-05", "to": "2014-04" },
-      { "clubId": "botafogo", "clubName": "Botafogo", "from": "2014-04", "to": "2014-12" },
-      { "clubId": "flamengo", "clubName": "Flamengo", "from": "2015-06", "to": "2016-12" },
-      { "clubId": "ponte-preta", "clubName": "Ponte Preta", "from": "2017-05", "to": "2017-12" },
-      { "clubId": "corinthians", "clubName": "Corinthians", "from": "2018-01", "to": "2018-12" }
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "1998-01",
+        "to": "1999-12",
+        "matches": 38,
+        "goals": 9
+      },
+      {
+        "clubId": "flamengo",
+        "clubName": "Flamengo",
+        "from": "2009-03",
+        "to": "2009-08",
+        "matches": 10,
+        "goals": 2
+      },
+      {
+        "clubId": "fluminense",
+        "clubName": "Fluminense",
+        "from": "2010-06",
+        "to": "2011-04",
+        "matches": 17,
+        "goals": 4
+      },
+      {
+        "clubId": "corinthians",
+        "clubName": "Corinthians",
+        "from": "2011-05",
+        "to": "2014-04",
+        "matches": 57,
+        "goals": 14
+      },
+      {
+        "clubId": "botafogo",
+        "clubName": "Botafogo",
+        "from": "2014-04",
+        "to": "2014-12",
+        "matches": 14,
+        "goals": 4
+      },
+      {
+        "clubId": "flamengo",
+        "clubName": "Flamengo",
+        "from": "2015-06",
+        "to": "2016-12",
+        "matches": 30,
+        "goals": 8
+      },
+      {
+        "clubId": "ponte-preta",
+        "clubName": "Ponte Preta",
+        "from": "2017-05",
+        "to": "2017-12",
+        "matches": 13,
+        "goals": 3
+      },
+      {
+        "clubId": "corinthians",
+        "clubName": "Corinthians",
+        "from": "2018-01",
+        "to": "2018-12",
+        "matches": 19,
+        "goals": 5
+      }
     ]
   },
   {
@@ -2117,9 +5942,29 @@
     "titles": 0,
     "awards": [],
     "stints": [
-      { "clubId": "atletico-mg", "clubName": "Atlético-MG", "from": "2015-01", "to": "2017-02" },
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "2017-02", "to": "2018-01" },
-      { "clubName": "River Plate", "from": "2018-01", "to": "2020-12" }
+      {
+        "clubId": "atletico-mg",
+        "clubName": "Atlético-MG",
+        "from": "2015-01",
+        "to": "2017-02",
+        "matches": 62,
+        "goals": 17
+      },
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "2017-02",
+        "to": "2018-01",
+        "matches": 28,
+        "goals": 8
+      },
+      {
+        "clubName": "River Plate",
+        "from": "2018-01",
+        "to": "2020-12",
+        "matches": 96,
+        "goals": 27
+      }
     ]
   },
   {
@@ -2135,12 +5980,50 @@
     "titles": 4,
     "awards": [],
     "stints": [
-      { "clubId": "santos", "clubName": "Santos", "from": "2002-01", "to": "2004-07" },
-      { "clubName": "Porto", "from": "2004-07", "to": "2006-05" },
-      { "clubName": "Werder Bremen", "from": "2006-05", "to": "2009-05" },
-      { "clubName": "Juventus", "from": "2009-05", "to": "2010-08" },
-      { "clubName": "Atlético de Madrid", "from": "2011-08", "to": "2012-06" },
-      { "clubId": "flamengo", "clubName": "Flamengo", "from": "2016-07", "to": "2022-11" }
+      {
+        "clubId": "santos",
+        "clubName": "Santos",
+        "from": "2002-01",
+        "to": "2004-07",
+        "matches": 68,
+        "goals": 15
+      },
+      {
+        "clubName": "Porto",
+        "from": "2004-07",
+        "to": "2006-05",
+        "matches": 61,
+        "goals": 13
+      },
+      {
+        "clubName": "Werder Bremen",
+        "from": "2006-05",
+        "to": "2009-05",
+        "matches": 99,
+        "goals": 22
+      },
+      {
+        "clubName": "Juventus",
+        "from": "2009-05",
+        "to": "2010-08",
+        "matches": 43,
+        "goals": 9
+      },
+      {
+        "clubName": "Atlético de Madrid",
+        "from": "2011-08",
+        "to": "2012-06",
+        "matches": 29,
+        "goals": 6
+      },
+      {
+        "clubId": "flamengo",
+        "clubName": "Flamengo",
+        "from": "2016-07",
+        "to": "2022-11",
+        "matches": 168,
+        "goals": 37
+      }
     ]
   },
   {
@@ -2154,13 +6037,49 @@
     "goals": 116,
     "assists": 18,
     "titles": 0,
-    "awards": ["Artilheiro 2002"],
+    "awards": [
+      "Artilheiro 2002"
+    ],
     "stints": [
-      { "clubId": "ponte-preta", "clubName": "Ponte Preta", "from": "1998-01", "to": "2000-07" },
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "2001-01", "to": "2004-08" },
-      { "clubName": "Sevilla", "from": "2005-07", "to": "2011-03" },
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "2011-03", "to": "2015-12" },
-      { "clubId": "vasco", "clubName": "Vasco", "from": "2017-02", "to": "2018-02" }
+      {
+        "clubId": "ponte-preta",
+        "clubName": "Ponte Preta",
+        "from": "1998-01",
+        "to": "2000-07",
+        "matches": 44,
+        "goals": 25
+      },
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "2001-01",
+        "to": "2004-08",
+        "matches": 63,
+        "goals": 35
+      },
+      {
+        "clubName": "Sevilla",
+        "from": "2005-07",
+        "to": "2011-03",
+        "matches": 184,
+        "goals": 103
+      },
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "2011-03",
+        "to": "2015-12",
+        "matches": 83,
+        "goals": 46
+      },
+      {
+        "clubId": "vasco",
+        "clubName": "Vasco",
+        "from": "2017-02",
+        "to": "2018-02",
+        "matches": 18,
+        "goals": 10
+      }
     ]
   },
   {
@@ -2174,13 +6093,47 @@
     "goals": 25,
     "assists": 16,
     "titles": 0,
-    "awards": ["Bola de Ouro FIFA 2007"],
+    "awards": [
+      "Bola de Ouro FIFA 2007"
+    ],
     "stints": [
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "2001-02", "to": "2003-08" },
-      { "clubName": "Milan", "from": "2003-08", "to": "2009-06" },
-      { "clubName": "Real Madrid", "from": "2009-06", "to": "2013-09" },
-      { "clubName": "Milan", "from": "2013-09", "to": "2014-06" },
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "2014-07", "to": "2014-12" }
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "2001-02",
+        "to": "2003-08",
+        "matches": 65,
+        "goals": 21
+      },
+      {
+        "clubName": "Milan",
+        "from": "2003-08",
+        "to": "2009-06",
+        "matches": 189,
+        "goals": 61
+      },
+      {
+        "clubName": "Real Madrid",
+        "from": "2009-06",
+        "to": "2013-09",
+        "matches": 139,
+        "goals": 45
+      },
+      {
+        "clubName": "Milan",
+        "from": "2013-09",
+        "to": "2014-06",
+        "matches": 27,
+        "goals": 9
+      },
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "2014-07",
+        "to": "2014-12",
+        "matches": 13,
+        "goals": 4
+      }
     ]
   },
   {
@@ -2196,12 +6149,52 @@
     "titles": 1,
     "awards": [],
     "stints": [
-      { "clubId": "criciuma", "clubName": "Criciúma", "from": "2014-11", "to": "2016-04" },
-      { "clubId": "palmeiras", "clubName": "Palmeiras", "from": "2016-04", "to": "2017-12" },
-      { "clubId": "atletico-mg", "clubName": "Atlético-MG", "from": "2018-01", "to": "2018-07" },
-      { "clubName": "Shandong Luneng", "from": "2018-07", "to": "2021-08" },
-      { "clubId": "corinthians", "clubName": "Corinthians", "from": "2021-08", "to": "2023-08" },
-      { "clubName": "Al-Rayyan", "from": "2023-08", "to": null }
+      {
+        "clubId": "criciuma",
+        "clubName": "Criciúma",
+        "from": "2014-11",
+        "to": "2016-04",
+        "matches": 45,
+        "goals": 13
+      },
+      {
+        "clubId": "palmeiras",
+        "clubName": "Palmeiras",
+        "from": "2016-04",
+        "to": "2017-12",
+        "matches": 52,
+        "goals": 16
+      },
+      {
+        "clubId": "atletico-mg",
+        "clubName": "Atlético-MG",
+        "from": "2018-01",
+        "to": "2018-07",
+        "matches": 17,
+        "goals": 5
+      },
+      {
+        "clubName": "Shandong Luneng",
+        "from": "2018-07",
+        "to": "2021-08",
+        "matches": 101,
+        "goals": 30
+      },
+      {
+        "clubId": "corinthians",
+        "clubName": "Corinthians",
+        "from": "2021-08",
+        "to": "2023-08",
+        "matches": 62,
+        "goals": 18
+      },
+      {
+        "clubName": "Al-Rayyan",
+        "from": "2023-08",
+        "to": null,
+        "matches": 109,
+        "goals": 32
+      }
     ]
   },
   {
@@ -2217,12 +6210,54 @@
     "titles": 2,
     "awards": [],
     "stints": [
-      { "clubId": "remo", "clubName": "Remo", "from": "2014-03", "to": "2015-04" },
-      { "clubId": "cruzeiro", "clubName": "Cruzeiro", "from": "2015-04", "to": "2015-12" },
-      { "clubId": "nautico", "clubName": "Náutico", "from": "2016-01", "to": "2016-12" },
-      { "clubId": "athletico-pr", "clubName": "Athletico-PR", "from": "2018-08", "to": "2020-02" },
-      { "clubId": "palmeiras", "clubName": "Palmeiras", "from": "2020-02", "to": "2025-02" },
-      { "clubId": "atletico-mg", "clubName": "Atlético-MG", "from": "2025-02", "to": null }
+      {
+        "clubId": "remo",
+        "clubName": "Remo",
+        "from": "2014-03",
+        "to": "2015-04",
+        "matches": 22,
+        "goals": 5
+      },
+      {
+        "clubId": "cruzeiro",
+        "clubName": "Cruzeiro",
+        "from": "2015-04",
+        "to": "2015-12",
+        "matches": 14,
+        "goals": 3
+      },
+      {
+        "clubId": "nautico",
+        "clubName": "Náutico",
+        "from": "2016-01",
+        "to": "2016-12",
+        "matches": 18,
+        "goals": 4
+      },
+      {
+        "clubId": "athletico-pr",
+        "clubName": "Athletico-PR",
+        "from": "2018-08",
+        "to": "2020-02",
+        "matches": 29,
+        "goals": 7
+      },
+      {
+        "clubId": "palmeiras",
+        "clubName": "Palmeiras",
+        "from": "2020-02",
+        "to": "2025-02",
+        "matches": 94,
+        "goals": 22
+      },
+      {
+        "clubId": "atletico-mg",
+        "clubName": "Atlético-MG",
+        "from": "2025-02",
+        "to": null,
+        "matches": 35,
+        "goals": 8
+      }
     ]
   },
   {
@@ -2238,7 +6273,14 @@
     "titles": 0,
     "awards": [],
     "stints": [
-      { "clubId": "fluminense", "clubName": "Fluminense", "from": "2021-08", "to": null }
+      {
+        "clubId": "fluminense",
+        "clubName": "Fluminense",
+        "from": "2021-08",
+        "to": null,
+        "matches": 124,
+        "goals": 24
+      }
     ]
   },
   {
@@ -2254,7 +6296,14 @@
     "titles": 0,
     "awards": [],
     "stints": [
-      { "clubId": "bahia", "clubName": "Bahia", "from": "2023-02", "to": null }
+      {
+        "clubId": "bahia",
+        "clubName": "Bahia",
+        "from": "2023-02",
+        "to": null,
+        "matches": 74,
+        "goals": 14
+      }
     ]
   },
   {
@@ -2270,7 +6319,14 @@
     "titles": 0,
     "awards": [],
     "stints": [
-      { "clubId": "fortaleza", "clubName": "Fortaleza", "from": "2023-01", "to": null }
+      {
+        "clubId": "fortaleza",
+        "clubName": "Fortaleza",
+        "from": "2023-01",
+        "to": null,
+        "matches": 78,
+        "goals": 26
+      }
     ]
   },
   {
@@ -2286,12 +6342,54 @@
     "titles": 1,
     "awards": [],
     "stints": [
-      { "clubId": "internacional", "clubName": "Internacional", "from": "2010-09", "to": "2012-05" },
-      { "clubId": "goias", "clubName": "Goiás", "from": "2012-05", "to": "2013-12" },
-      { "clubId": "internacional", "clubName": "Internacional", "from": "2014-01", "to": "2017-12" },
-      { "clubId": "santos", "clubName": "Santos", "from": "2018-01", "to": "2020-08" },
-      { "clubId": "atletico-mg", "clubName": "Atlético-MG", "from": "2020-08", "to": "2023-03" },
-      { "clubId": "bragantino", "clubName": "RB Bragantino", "from": "2023-03", "to": null }
+      {
+        "clubId": "internacional",
+        "clubName": "Internacional",
+        "from": "2010-09",
+        "to": "2012-05",
+        "matches": 29,
+        "goals": 8
+      },
+      {
+        "clubId": "goias",
+        "clubName": "Goiás",
+        "from": "2012-05",
+        "to": "2013-12",
+        "matches": 28,
+        "goals": 7
+      },
+      {
+        "clubId": "internacional",
+        "clubName": "Internacional",
+        "from": "2014-01",
+        "to": "2017-12",
+        "matches": 66,
+        "goals": 17
+      },
+      {
+        "clubId": "santos",
+        "clubName": "Santos",
+        "from": "2018-01",
+        "to": "2020-08",
+        "matches": 44,
+        "goals": 12
+      },
+      {
+        "clubId": "atletico-mg",
+        "clubName": "Atlético-MG",
+        "from": "2020-08",
+        "to": "2023-03",
+        "matches": 44,
+        "goals": 11
+      },
+      {
+        "clubId": "bragantino",
+        "clubName": "RB Bragantino",
+        "from": "2023-03",
+        "to": null,
+        "matches": 63,
+        "goals": 16
+      }
     ]
   },
   {
@@ -2307,12 +6405,54 @@
     "titles": 2,
     "awards": [],
     "stints": [
-      { "clubId": "corinthians", "clubName": "Corinthians", "from": "2006-11", "to": "2007-02" },
-      { "clubId": "vitoria", "clubName": "Vitória", "from": "2007-02", "to": "2007-05" },
-      { "clubId": "vasco", "clubName": "Vasco", "from": "2009-01", "to": "2012-07" },
-      { "clubId": "vasco", "clubName": "Vasco", "from": "2013-07", "to": "2013-12" },
-      { "clubId": "corinthians", "clubName": "Corinthians", "from": "2014-01", "to": "2024-12" },
-      { "clubId": "cruzeiro", "clubName": "Cruzeiro", "from": "2025-01", "to": null }
+      {
+        "clubId": "corinthians",
+        "clubName": "Corinthians",
+        "from": "2006-11",
+        "to": "2007-02",
+        "matches": 7,
+        "goals": 0
+      },
+      {
+        "clubId": "vitoria",
+        "clubName": "Vitória",
+        "from": "2007-02",
+        "to": "2007-05",
+        "matches": 7,
+        "goals": 0
+      },
+      {
+        "clubId": "vasco",
+        "clubName": "Vasco",
+        "from": "2009-01",
+        "to": "2012-07",
+        "matches": 75,
+        "goals": 2
+      },
+      {
+        "clubId": "vasco",
+        "clubName": "Vasco",
+        "from": "2013-07",
+        "to": "2013-12",
+        "matches": 11,
+        "goals": 1
+      },
+      {
+        "clubId": "corinthians",
+        "clubName": "Corinthians",
+        "from": "2014-01",
+        "to": "2024-12",
+        "matches": 232,
+        "goals": 7
+      },
+      {
+        "clubId": "cruzeiro",
+        "clubName": "Cruzeiro",
+        "from": "2025-01",
+        "to": null,
+        "matches": 42,
+        "goals": 1
+      }
     ]
   },
   {
@@ -2328,10 +6468,38 @@
     "titles": 0,
     "awards": [],
     "stints": [
-      { "clubId": "fluminense", "clubName": "Fluminense", "from": "2004-01", "to": "2005-12" },
-      { "clubId": "figueirense", "clubName": "Figueirense", "from": "2010-01", "to": "2011-12" },
-      { "clubId": "sao-paulo", "clubName": "São Paulo", "from": "2012-01", "to": "2015-03" },
-      { "clubId": "gremio", "clubName": "Grêmio", "from": "2015-03", "to": "2021-08" }
+      {
+        "clubId": "fluminense",
+        "clubName": "Fluminense",
+        "from": "2004-01",
+        "to": "2005-12",
+        "matches": 40,
+        "goals": 3
+      },
+      {
+        "clubId": "figueirense",
+        "clubName": "Figueirense",
+        "from": "2010-01",
+        "to": "2011-12",
+        "matches": 40,
+        "goals": 3
+      },
+      {
+        "clubId": "sao-paulo",
+        "clubName": "São Paulo",
+        "from": "2012-01",
+        "to": "2015-03",
+        "matches": 65,
+        "goals": 4
+      },
+      {
+        "clubId": "gremio",
+        "clubName": "Grêmio",
+        "from": "2015-03",
+        "to": "2021-08",
+        "matches": 129,
+        "goals": 8
+      }
     ]
   }
 ]

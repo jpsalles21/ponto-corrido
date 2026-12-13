@@ -138,58 +138,102 @@ export function PlayerProfile({ player }: { player: PlayerRecord }) {
         </div>
       </section>
 
-      {/* Club Stints Timeline (Mês/Ano -> Mês/Ano) */}
+      {/* Club Stints Timeline (Mês/Ano -> Mês/Ano + Jogos & Gols) */}
       <section className="overflow-hidden rounded-2xl border border-[#E6E3DB] bg-white">
         <div className="border-b border-[#EFECE5] bg-[#F7F6F2] px-5 py-3.5 sm:px-6">
           <h2 className="font-serif text-[21px] font-medium text-[#141413]">
             Trajetória de clubes (mês e ano)
           </h2>
           <p className="font-mono text-[10.5px] text-[#8A877F]">
-            Período completo de cada passagem em ordem cronológica
+            Período, jogos e gols em cada passagem · ordem cronológica
           </p>
+        </div>
+
+        {/* Column Header (Desktop) */}
+        <div className="font-mono hidden grid-cols-[1fr_190px_76px_76px_74px] items-center gap-3 border-b border-[#EFECE5] bg-[#FAF9F6] px-6 py-2 text-[10px] uppercase tracking-[0.07em] text-[#8A877F] md:grid">
+          <span>Clube</span>
+          <span>Período</span>
+          <span className="text-right">Jogos</span>
+          <span className="text-right">Gols</span>
+          <span className="text-right">G/J</span>
         </div>
 
         <div className="divide-y divide-[#EFECE5]">
           {player.stints.map((st, idx) => {
             const team = st.clubId ? TEAMS_BY_ID[st.clubId] : undefined;
+            const stMatches = st.matches ?? 0;
+            const stGoals = st.goals ?? 0;
+            const stRatio = stMatches > 0 ? stGoals / stMatches : 0;
+
             return (
               <div
                 key={`${st.clubName}-${st.from}-${idx}`}
-                className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 sm:px-6"
+                className="flex flex-col gap-2.5 px-5 py-3.5 transition-colors hover:bg-[#FAF9F6] md:grid md:grid-cols-[1fr_190px_76px_76px_74px] md:items-center md:gap-3 md:px-6"
               >
-                <div className="flex items-center gap-3">
-                  <span className="font-mono w-6 text-[11px] text-[#8A877F]">
+                {/* Club */}
+                <div className="flex min-w-0 items-center gap-3">
+                  <span className="font-mono w-5 shrink-0 text-[11px] text-[#8A877F]">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                   {team ? (
                     <Link
                       href={`/times/${team.id}`}
-                      className="group inline-flex items-center gap-2.5"
+                      className="group inline-flex min-w-0 items-center gap-2.5"
                     >
                       <ClubBadge team={team} size="sm" />
-                      <span className="text-[14px] font-semibold text-[#141413] group-hover:text-[#146C43]">
+                      <span className="truncate text-[14px] font-semibold text-[#141413] group-hover:text-[#146C43]">
                         {team.name}
                       </span>
-                      <ArrowUpRight className="h-3.5 w-3.5 text-[#C7C3B8] group-hover:text-[#146C43]" />
+                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#C7C3B8] group-hover:text-[#146C43]" />
                     </Link>
                   ) : (
-                    <div className="inline-flex items-center gap-2.5">
-                      <span className="font-mono flex h-7 w-7 items-center justify-center rounded-md border border-[#E6E3DB] bg-[#FAF9F6] text-[10px] font-semibold text-[#66645E]">
+                    <div className="inline-flex min-w-0 items-center gap-2.5">
+                      <span className="font-mono flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[#E6E3DB] bg-[#FAF9F6] text-[10px] font-semibold text-[#66645E]">
                         EXT
                       </span>
-                      <span className="text-[14px] font-medium text-[#66645E]">
+                      <span className="truncate text-[14px] font-medium text-[#66645E]">
                         {st.clubName}
                       </span>
                     </div>
                   )}
                 </div>
 
-                <div className="font-mono tabular-nums flex items-center gap-3 text-[12px]">
+                {/* Period + Duration */}
+                <div className="font-mono tabular-nums flex items-center gap-2 pl-8 text-[12px] md:pl-0">
                   <span className="text-[#141413]">
                     {formatMonthYear(st.from)} → {formatMonthYear(st.to)}
                   </span>
-                  <span className="rounded bg-[#F2F0EA] px-2 py-0.5 text-[10.5px] text-[#66645E]">
+                  <span className="rounded bg-[#F2F0EA] px-1.5 py-0.5 text-[10px] text-[#66645E]">
                     {formatDuration(st.from, st.to)}
+                  </span>
+                </div>
+
+                {/* Mobile inline stats / Desktop aligned columns */}
+                <div className="font-mono tabular-nums flex items-center gap-4 pl-8 text-[12.5px] md:contents">
+                  <span className="text-[#66645E] md:text-right">
+                    <span className="mr-1 text-[10px] uppercase text-[#8A877F] md:hidden">
+                      Jogos:
+                    </span>
+                    <strong className="font-semibold text-[#141413]">{stMatches}</strong>
+                  </span>
+
+                  <span className="md:text-right">
+                    <span className="mr-1 text-[10px] uppercase text-[#8A877F] md:hidden">
+                      Gols:
+                    </span>
+                    <strong
+                      className={
+                        stGoals > 0
+                          ? "font-semibold text-[#146C43]"
+                          : "font-medium text-[#8A877F]"
+                      }
+                    >
+                      {stGoals}
+                    </strong>
+                  </span>
+
+                  <span className="text-[11.5px] text-[#8A877F] md:text-right">
+                    {formatDecimal(stRatio, 2)}
                   </span>
                 </div>
               </div>
