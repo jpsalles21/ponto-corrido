@@ -28,7 +28,7 @@ export function SegmentedControl<T extends string>({
   return (
     <div
       className={cn(
-        "inline-flex flex-wrap items-center gap-0.5 rounded-md border border-[#E6E3DB] bg-[#F2F0EA] p-0.5",
+        "no-scrollbar inline-flex max-w-full flex-nowrap items-center gap-0.5 overflow-x-auto rounded-md border border-[#E6E3DB] bg-[#F2F0EA] p-0.5",
         className
       )}
     >
@@ -40,7 +40,7 @@ export function SegmentedControl<T extends string>({
             type="button"
             onClick={() => onChange(opt.value)}
             className={cn(
-              "relative cursor-pointer rounded-[4px] font-medium transition-colors duration-150",
+              "relative shrink-0 cursor-pointer whitespace-nowrap rounded-[4px] font-medium transition-colors duration-150",
               size === "sm" ? "px-2.5 py-1 text-[12px]" : "px-3 py-1.5 text-[13px]",
               active ? "text-[#141413]" : "text-[#66645E] hover:text-[#141413]"
             )}

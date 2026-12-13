@@ -91,7 +91,7 @@ export function StandingsModal({
     <AnimatePresence>
       {open && season && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-8"
+          className="fixed inset-0 z-50 flex items-end justify-center p-2 sm:items-center sm:p-6 md:p-8"
           role="dialog"
           aria-modal="true"
           aria-label={`Classificação ${year} - Rodada ${round}`}
@@ -112,27 +112,27 @@ export function StandingsModal({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.985 }}
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 flex max-h-[90vh] w-full max-w-[920px] flex-col overflow-hidden rounded-xl border border-[#DDD9CE] bg-[#FAF9F6] shadow-[0_24px_64px_rgba(20,20,19,0.24)]"
+            className="relative z-10 flex max-h-[92vh] w-full max-w-[920px] flex-col overflow-hidden rounded-xl border border-[#DDD9CE] bg-[#FAF9F6] shadow-[0_24px_64px_rgba(20,20,19,0.24)] sm:max-h-[90vh]"
           >
             {/* Header */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E6E3DB] bg-white px-6 py-4">
-              <div className="flex items-center gap-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#E6E3DB] bg-white px-4 py-3 sm:gap-3 sm:px-6 sm:py-4">
+              <div className="flex min-w-0 items-center gap-2.5 sm:gap-3.5">
                 {competition?.logo && (
                   /* eslint-disable-next-line @next/next/no-img-element */
                   <img
                     src={competition.logo}
                     alt={competition.shortName}
-                    className="h-8 w-8 object-contain"
+                    className="h-7 w-7 shrink-0 object-contain sm:h-8 sm:w-8"
                   />
                 )}
-                <div>
-                  <p className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#8A877F]">
-                    {competition?.name ?? "Brasileirão"} · {year}
+                <div className="min-w-0">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.07em] text-[#8A877F] sm:text-[10.5px]">
+                    {competition?.shortName ?? "Brasileirão"} · {year}
                   </p>
-                  <h3 className="font-serif text-[22px] font-medium leading-tight text-[#141413]">
+                  <h3 className="font-serif truncate text-[18px] font-medium leading-tight text-[#141413] sm:text-[22px]">
                     {currentRoundLabel
                       ? `${currentRoundLabel} (R${round})`
-                      : `Classificação na ${round}ª rodada`}
+                      : `Classificação · ${round}ª rodada`}
                   </h3>
                 </div>
               </div>
@@ -186,26 +186,26 @@ export function StandingsModal({
             </div>
 
             {/* Scrollable Body with Breathing Padding around the Table */}
-            <div className="overflow-y-auto p-4 sm:p-6">
+            <div className="overflow-y-auto p-2.5 sm:p-6">
               <div className="overflow-x-auto rounded-lg border border-[#E6E3DB] bg-white">
                 <table className="w-full border-collapse text-left">
                   <thead>
-                    <tr className="border-b border-[#E6E3DB] bg-[#F7F6F2] font-mono text-[10.5px] font-medium uppercase tracking-[0.06em] text-[#66645E]">
-                      <th className="w-11 py-3 pl-4 pr-1">#</th>
-                      <th className="px-2.5 py-3">Clube</th>
-                      <th className="px-2.5 py-3 text-right font-semibold text-[#141413]">Pts</th>
-                      <th className="px-2.5 py-3 text-right">J</th>
-                      <th className="px-2.5 py-3 text-right">V</th>
-                      <th className="px-2.5 py-3 text-right">E</th>
-                      <th className="px-2.5 py-3 text-right">D</th>
-                      <th className="hidden px-2.5 py-3 text-right sm:table-cell">GP</th>
-                      <th className="hidden px-2.5 py-3 text-right sm:table-cell">GC</th>
-                      <th className="px-2.5 py-3 text-right">SG</th>
-                      <th className="py-3 pl-2.5 pr-4 text-right">%</th>
+                    <tr className="border-b border-[#E6E3DB] bg-[#F7F6F2] font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-[#66645E] sm:text-[10.5px] sm:tracking-[0.06em]">
+                      <th className="w-8 py-2.5 pl-3 pr-1 sm:w-11 sm:py-3 sm:pl-4">#</th>
+                      <th className="px-1.5 py-2.5 sm:px-2.5 sm:py-3">Clube</th>
+                      <th className="px-1.5 py-2.5 text-right font-semibold text-[#141413] sm:px-2.5 sm:py-3">Pts</th>
+                      <th className="px-1.5 py-2.5 text-right sm:px-2.5 sm:py-3">J</th>
+                      <th className="px-1.5 py-2.5 text-right sm:px-2.5 sm:py-3">V</th>
+                      <th className="hidden px-2.5 py-3 text-right sm:table-cell">E</th>
+                      <th className="hidden px-2.5 py-3 text-right sm:table-cell">D</th>
+                      <th className="hidden px-2.5 py-3 text-right md:table-cell">GP</th>
+                      <th className="hidden px-2.5 py-3 text-right md:table-cell">GC</th>
+                      <th className="py-2.5 pl-1.5 pr-3 text-right sm:px-2.5 sm:py-3">SG</th>
+                      <th className="hidden py-3 pl-2.5 pr-4 text-right sm:table-cell">%</th>
                     </tr>
                   </thead>
                   <LayoutGroup id={`modal-standings-${competitionId}-${year}`}>
-                    <tbody className="divide-y divide-[#EFECE5] text-[13.5px]">
+                    <tbody className="divide-y divide-[#EFECE5] text-[12.5px] sm:text-[13.5px]">
                       {standings.map((row) => {
                         const team = TEAMS_BY_ID[row.teamId];
                         if (!team) return null;
@@ -223,54 +223,59 @@ export function StandingsModal({
                               isFocus && "bg-[#146C43]/[0.08] font-medium hover:bg-[#146C43]/[0.11]"
                             )}
                           >
-                            <td className="relative py-2.5 pl-4 pr-1">
+                            <td className="relative py-2 pl-3 pr-1 sm:py-2.5 sm:pl-4">
                               <span
                                 className={cn(
                                   "absolute bottom-0 left-0 top-0 w-[3px]",
                                   ZONE_BAR[row.zone]
                                 )}
                               />
-                              <span className="font-mono tabular-nums text-[12.5px] text-[#66645E]">
+                              <span className="font-mono tabular-nums text-[12px] text-[#66645E] sm:text-[12.5px]">
                                 {row.position}
                               </span>
                             </td>
-                            <td className="px-2.5 py-2.5">
+                            <td className="px-1.5 py-2 sm:px-2.5 sm:py-2.5">
                               <Link
                                 href={`/times/${row.teamId}?divisao=${competitionId}`}
                                 onClick={onClose}
-                                className="inline-flex items-center gap-2.5 text-[#141413] hover:text-[#146C43]"
+                                className="inline-flex max-w-[140px] items-center gap-2 text-[#141413] hover:text-[#146C43] sm:max-w-none sm:gap-2.5"
                               >
-                                <ClubBadge team={team} size="sm" />
-                                <span className={cn(isFocus && "font-semibold")}>
+                                <ClubBadge team={team} size="xs" className="sm:hidden" />
+                                <ClubBadge team={team} size="sm" className="hidden sm:inline-flex" />
+                                <span className={cn("truncate", isFocus && "font-semibold")}>
                                   {team.shortName}
                                 </span>
-                                {row.clinch && <ClinchBadge clinch={row.clinch} />}
+                                {row.clinch && (
+                                  <span className="hidden sm:inline-flex">
+                                    <ClinchBadge clinch={row.clinch} />
+                                  </span>
+                                )}
                               </Link>
                             </td>
-                            <td className="font-mono tabular-nums px-2.5 py-2.5 text-right font-semibold text-[#141413]">
+                            <td className="font-mono tabular-nums px-1.5 py-2 text-right font-semibold text-[#141413] sm:px-2.5 sm:py-2.5">
                               {row.points}
                             </td>
-                            <td className="font-mono tabular-nums px-2.5 py-2.5 text-right text-[12.5px] text-[#66645E]">
+                            <td className="font-mono tabular-nums px-1.5 py-2 text-right text-[12px] text-[#66645E] sm:px-2.5 sm:py-2.5 sm:text-[12.5px]">
                               {row.played}
                             </td>
-                            <td className="font-mono tabular-nums px-2.5 py-2.5 text-right text-[12.5px] text-[#66645E]">
+                            <td className="font-mono tabular-nums px-1.5 py-2 text-right text-[12px] text-[#66645E] sm:px-2.5 sm:py-2.5 sm:text-[12.5px]">
                               {row.wins}
                             </td>
-                            <td className="font-mono tabular-nums px-2.5 py-2.5 text-right text-[12.5px] text-[#66645E]">
+                            <td className="font-mono tabular-nums hidden px-2.5 py-2.5 text-right text-[12.5px] text-[#66645E] sm:table-cell">
                               {row.draws}
                             </td>
-                            <td className="font-mono tabular-nums px-2.5 py-2.5 text-right text-[12.5px] text-[#66645E]">
+                            <td className="font-mono tabular-nums hidden px-2.5 py-2.5 text-right text-[12.5px] text-[#66645E] sm:table-cell">
                               {row.losses}
                             </td>
-                            <td className="font-mono tabular-nums hidden px-2.5 py-2.5 text-right text-[12.5px] text-[#66645E] sm:table-cell">
+                            <td className="font-mono tabular-nums hidden px-2.5 py-2.5 text-right text-[12.5px] text-[#66645E] md:table-cell">
                               {row.goalsFor}
                             </td>
-                            <td className="font-mono tabular-nums hidden px-2.5 py-2.5 text-right text-[12.5px] text-[#66645E] sm:table-cell">
+                            <td className="font-mono tabular-nums hidden px-2.5 py-2.5 text-right text-[12.5px] text-[#66645E] md:table-cell">
                               {row.goalsAgainst}
                             </td>
                             <td
                               className={cn(
-                                "font-mono tabular-nums px-2.5 py-2.5 text-right text-[12.5px] font-medium",
+                                "font-mono tabular-nums py-2 pl-1.5 pr-3 text-right text-[12px] font-medium sm:px-2.5 sm:py-2.5 sm:text-[12.5px]",
                                 row.goalDiff > 0
                                   ? "text-[#146C43]"
                                   : row.goalDiff < 0
@@ -280,7 +285,7 @@ export function StandingsModal({
                             >
                               {row.goalDiff > 0 ? `+${row.goalDiff}` : row.goalDiff}
                             </td>
-                            <td className="font-mono tabular-nums py-2.5 pl-2.5 pr-4 text-right text-[12px] text-[#66645E]">
+                            <td className="font-mono tabular-nums hidden py-2.5 pl-2.5 pr-4 text-right text-[12px] text-[#66645E] sm:table-cell">
                               {formatDecimal(row.efficiency, 0)}%
                             </td>
                           </motion.tr>

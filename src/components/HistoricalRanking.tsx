@@ -214,9 +214,9 @@ export function HistoricalRanking() {
       </section>
 
       {/* Unified Contextual Filter Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#E6E3DB] bg-white px-4 py-2.5">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <div className="relative w-56">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-lg border border-[#E6E3DB] bg-white px-3 py-2.5 sm:gap-3 sm:px-4">
+        <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:gap-2.5">
+          <div className="relative w-full sm:w-56">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8A877F]" />
             <input
               type="text"
@@ -296,58 +296,60 @@ export function HistoricalRanking() {
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left">
             <thead>
-              <tr className="border-b border-[#E6E3DB] bg-[#F7F6F2] font-mono text-[10.5px] font-medium tracking-[0.06em] text-[#66645E]">
-                <th className="w-11 py-3 pl-5 pr-2 uppercase">#</th>
-                <th className="px-2.5 py-3 uppercase">Clube</th>
-                <SortHeader field="seasonsPlayed" label="Temp." />
+              <tr className="border-b border-[#E6E3DB] bg-[#F7F6F2] font-mono text-[10px] font-medium tracking-[0.05em] text-[#66645E] sm:text-[10.5px] sm:tracking-[0.06em]">
+                <th className="w-8 py-2.5 pl-3 pr-1 uppercase sm:w-11 sm:py-3 sm:pl-5 sm:pr-2">#</th>
+                <th className="px-1.5 py-2.5 uppercase sm:px-2.5 sm:py-3">Clube</th>
+                <SortHeader field="seasonsPlayed" label="T" className="sm:hidden" />
+                <SortHeader field="seasonsPlayed" label="Temp." className="hidden sm:table-cell" />
                 <SortHeader field="points" label="Pts" />
-                <SortHeader field="avgPointsPerSeason" label="Pts/T" />
-                <SortHeader field="efficiency" label="%" />
-                <SortHeader field="goalsFor" label="GP" className="hidden sm:table-cell" />
+                <SortHeader field="avgPointsPerSeason" label="Pts/T" className="hidden sm:table-cell" />
+                <SortHeader field="efficiency" label="%" className="pr-3 sm:pr-2" />
+                <SortHeader field="goalsFor" label="GP" className="hidden md:table-cell" />
                 <SortHeader
                   field="avgGoalsForPerMatch"
                   label="GP/J"
                   className="hidden md:table-cell"
                 />
-                <SortHeader field="goalDiff" label="SG" className="hidden sm:table-cell" />
-                <SortHeader field="avgPosition" label="Pos. Méd." />
+                <SortHeader field="goalDiff" label="SG" className="hidden md:table-cell" />
+                <SortHeader field="avgPosition" label="Pos. Méd." className="hidden sm:table-cell" />
                 <SortHeader field="titles" label="Tít." className="hidden lg:table-cell" />
                 <SortHeader field="g4Count" label="G4" className="hidden lg:table-cell" />
                 <SortHeader field="z4Count" label="Z4" className="hidden pr-4 lg:table-cell" />
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#EFECE5] text-[13.5px]">
+            <tbody className="divide-y divide-[#EFECE5] text-[12.5px] sm:text-[13.5px]">
               {ranking.map((row: AllTimeRankingRow, idx: number) => {
                 const team = TEAMS_BY_ID[row.teamId];
                 if (!team) return null;
 
                 return (
                   <tr key={row.teamId} className="group transition-colors hover:bg-[#F7F6F2]">
-                    <td className="font-mono tabular-nums py-3 pl-5 pr-2 text-[12px] text-[#8A877F]">
+                    <td className="font-mono tabular-nums py-2.5 pl-3 pr-1 text-[11.5px] text-[#8A877F] sm:py-3 sm:pl-5 sm:pr-2 sm:text-[12px]">
                       {idx + 1}
                     </td>
-                    <td className="px-2.5 py-3">
+                    <td className="px-1.5 py-2.5 sm:px-2.5 sm:py-3">
                       <Link
                         href={`/times/${row.teamId}?divisao=${competitionId}`}
-                        className="inline-flex items-center gap-2.5 font-medium text-[#141413] transition-colors group-hover:text-[#146C43]"
+                        className="inline-flex max-w-[145px] items-center gap-2 font-medium text-[#141413] transition-colors group-hover:text-[#146C43] sm:max-w-none sm:gap-2.5"
                       >
-                        <ClubBadge team={team} size="sm" />
-                        <span>{team.shortName}</span>
+                        <ClubBadge team={team} size="xs" className="sm:hidden" />
+                        <ClubBadge team={team} size="sm" className="hidden sm:inline-flex" />
+                        <span className="truncate">{team.shortName}</span>
                       </Link>
                     </td>
-                    <td className="font-mono tabular-nums px-2 py-2.5 text-right text-[12.5px] text-[#66645E]">
+                    <td className="font-mono tabular-nums px-1.5 py-2.5 text-right text-[12px] text-[#66645E] sm:px-2 sm:text-[12.5px]">
                       {row.seasonsPlayed}
                     </td>
-                    <td className="font-mono tabular-nums px-2 py-2.5 text-right font-semibold text-[#141413]">
+                    <td className="font-mono tabular-nums px-1.5 py-2.5 text-right font-semibold text-[#141413] sm:px-2">
                       {row.points}
                     </td>
-                    <td className="font-mono tabular-nums px-2 py-2.5 text-right text-[12.5px] text-[#141413]">
+                    <td className="font-mono tabular-nums hidden px-2 py-2.5 text-right text-[12.5px] text-[#141413] sm:table-cell">
                       {formatDecimal(row.avgPointsPerSeason, 1)}
                     </td>
-                    <td className="font-mono tabular-nums px-2 py-2.5 text-right text-[12.5px] text-[#66645E]">
+                    <td className="font-mono tabular-nums py-2.5 pl-1.5 pr-3 text-right text-[12px] text-[#66645E] sm:px-2 sm:text-[12.5px]">
                       {formatDecimal(row.efficiency, 1)}%
                     </td>
-                    <td className="font-mono tabular-nums hidden px-2 py-2.5 text-right text-[12.5px] text-[#66645E] sm:table-cell">
+                    <td className="font-mono tabular-nums hidden px-2 py-2.5 text-right text-[12.5px] text-[#66645E] md:table-cell">
                       {row.goalsFor}
                     </td>
                     <td className="font-mono tabular-nums hidden px-2 py-2.5 text-right text-[12.5px] text-[#66645E] md:table-cell">
@@ -355,7 +357,7 @@ export function HistoricalRanking() {
                     </td>
                     <td
                       className={cn(
-                        "font-mono tabular-nums hidden px-2 py-2.5 text-right text-[12.5px] font-medium sm:table-cell",
+                        "font-mono tabular-nums hidden px-2 py-2.5 text-right text-[12.5px] font-medium md:table-cell",
                         row.goalDiff > 0
                           ? "text-[#146C43]"
                           : row.goalDiff < 0
@@ -365,7 +367,7 @@ export function HistoricalRanking() {
                     >
                       {row.goalDiff > 0 ? `+${row.goalDiff}` : row.goalDiff}
                     </td>
-                    <td className="font-mono tabular-nums px-2 py-2.5 text-right text-[12.5px] text-[#141413]">
+                    <td className="font-mono tabular-nums hidden px-2 py-2.5 text-right text-[12.5px] text-[#141413] sm:table-cell">
                       {formatDecimal(row.avgPosition, 1)}º
                     </td>
                     <td className="font-mono tabular-nums hidden px-2 py-2.5 text-right text-[12.5px] lg:table-cell">

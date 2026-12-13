@@ -1043,14 +1043,15 @@ export function ClubWordleGame({ onScore }: { onScore: (s: number) => void }) {
       )}
 
       {/* Guesses feedback table with staggered row reveal */}
-      <div className="overflow-hidden rounded-xl border border-[#E6E3DB] bg-white">
-        <div className="grid grid-cols-5 border-b border-[#EFECE5] bg-[#F7F6F2] px-3 py-2.5 font-mono text-[10px] uppercase tracking-[0.06em] text-[#8A877F]">
-          <span>Clube</span>
-          <span className="text-center">Estado</span>
-          <span className="text-center">Região</span>
-          <span className="text-center">Temp. A</span>
-          <span className="text-center">Títulos A</span>
-        </div>
+      <div className="overflow-x-auto rounded-xl border border-[#E6E3DB] bg-white">
+        <div className="min-w-[330px]">
+          <div className="grid grid-cols-5 border-b border-[#EFECE5] bg-[#F7F6F2] px-2.5 py-2.5 font-mono text-[9.5px] uppercase tracking-[0.05em] text-[#8A877F] sm:px-3 sm:text-[10px]">
+            <span>Clube</span>
+            <span className="text-center">UF</span>
+            <span className="text-center">Região</span>
+            <span className="text-center">Temp. A</span>
+            <span className="text-center">Tít. A</span>
+          </div>
         <div className="divide-y divide-[#EFECE5]">
           {guesses.length === 0 ? (
             <div className="py-8 text-center text-[12.5px] text-[#8A877F]">
@@ -1132,6 +1133,7 @@ export function ClubWordleGame({ onScore }: { onScore: (s: number) => void }) {
               );
             })
           )}
+        </div>
         </div>
       </div>
 

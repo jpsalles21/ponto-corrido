@@ -326,19 +326,19 @@ export function WhatIfSimulator() {
           <div className="overflow-x-auto rounded-lg border border-[#E6E3DB] bg-white">
             <table className="w-full border-collapse text-left">
               <thead>
-                <tr className="border-b border-[#E6E3DB] bg-[#F7F6F2] font-mono text-[10.5px] font-medium uppercase tracking-[0.06em] text-[#66645E]">
-                  <th className="w-10 py-2.5 pl-4 pr-1">#</th>
-                  <th className="w-10 px-1 py-2.5 text-center">Δ</th>
-                  <th className="px-2 py-2.5">Clube</th>
-                  <th className="px-2 py-2.5 text-right font-semibold text-[#141413]">Pts</th>
-                  <th className="px-2 py-2.5 text-right">V</th>
-                  <th className="px-2 py-2.5 text-right">E</th>
-                  <th className="px-2 py-2.5 text-right">D</th>
-                  <th className="py-2.5 pl-2 pr-4 text-right">SG</th>
+                <tr className="border-b border-[#E6E3DB] bg-[#F7F6F2] font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-[#66645E] sm:text-[10.5px] sm:tracking-[0.06em]">
+                  <th className="w-8 py-2.5 pl-3 pr-1 sm:w-10 sm:pl-4">#</th>
+                  <th className="w-8 px-1 py-2.5 text-center sm:w-10">Δ</th>
+                  <th className="px-1.5 py-2.5 sm:px-2">Clube</th>
+                  <th className="px-1.5 py-2.5 text-right font-semibold text-[#141413] sm:px-2">Pts</th>
+                  <th className="px-1.5 py-2.5 text-right sm:px-2">V</th>
+                  <th className="hidden px-2 py-2.5 text-right sm:table-cell">E</th>
+                  <th className="hidden px-2 py-2.5 text-right sm:table-cell">D</th>
+                  <th className="py-2.5 pl-1.5 pr-3 text-right sm:pl-2 sm:pr-4">SG</th>
                 </tr>
               </thead>
               <LayoutGroup id={`whatif-table-${competitionId}-${year}`}>
-                <tbody className="divide-y divide-[#EFECE5] text-[13.5px]">
+                <tbody className="divide-y divide-[#EFECE5] text-[12.5px] sm:text-[13.5px]">
                   {simStandings.map((row) => {
                     const team = TEAMS_BY_ID[row.teamId];
                     if (!team) return null;
@@ -358,14 +358,14 @@ export function WhatIfSimulator() {
                           posDiff !== 0 && "bg-[#146C43]/[0.04]"
                         )}
                       >
-                        <td className="relative py-2.5 pl-4 pr-1">
+                        <td className="relative py-2.5 pl-3 pr-1 sm:pl-4">
                           <span
                             className={cn(
                               "absolute bottom-0 left-0 top-0 w-[3px]",
                               ZONE_BAR[row.zone]
                             )}
                           />
-                          <span className="font-mono tabular-nums text-[12.5px] text-[#66645E]">
+                          <span className="font-mono tabular-nums text-[12px] text-[#66645E] sm:text-[12.5px]">
                             {row.position}
                           </span>
                         </td>
@@ -380,22 +380,23 @@ export function WhatIfSimulator() {
                           )}
                         </td>
 
-                        <td className="px-2 py-2.5">
+                        <td className="px-1.5 py-2.5 sm:px-2">
                           <Link
                             href={`/times/${row.teamId}?divisao=${competitionId}`}
-                            className="inline-flex items-center gap-2.5 font-medium text-[#141413] hover:text-[#146C43]"
+                            className="inline-flex max-w-[120px] items-center gap-2 font-medium text-[#141413] hover:text-[#146C43] sm:max-w-none sm:gap-2.5"
                           >
-                            <ClubBadge team={team} size="sm" />
+                            <ClubBadge team={team} size="xs" className="sm:hidden" />
+                            <ClubBadge team={team} size="sm" className="hidden sm:inline-flex" />
                             <span className="truncate">{team.shortName}</span>
                           </Link>
                         </td>
 
-                        <td className="font-mono tabular-nums px-2 py-2.5 text-right">
+                        <td className="font-mono tabular-nums px-1.5 py-2.5 text-right sm:px-2">
                           <span className="font-semibold text-[#141413]">{row.points}</span>
                           {ptsDiff !== 0 && (
                             <span
                               className={cn(
-                                "ml-1 text-[10.5px] font-semibold",
+                                "ml-1 text-[10px] font-semibold sm:text-[10.5px]",
                                 ptsDiff > 0 ? "text-[#146C43]" : "text-[#B91C1C]"
                               )}
                             >
@@ -404,18 +405,18 @@ export function WhatIfSimulator() {
                           )}
                         </td>
 
-                        <td className="font-mono tabular-nums px-2 py-2.5 text-right text-[12.5px] text-[#66645E]">
+                        <td className="font-mono tabular-nums px-1.5 py-2.5 text-right text-[12px] text-[#66645E] sm:px-2 sm:text-[12.5px]">
                           {row.wins}
                         </td>
-                        <td className="font-mono tabular-nums px-2 py-2.5 text-right text-[12.5px] text-[#66645E]">
+                        <td className="font-mono tabular-nums hidden px-2 py-2.5 text-right text-[12.5px] text-[#66645E] sm:table-cell">
                           {row.draws}
                         </td>
-                        <td className="font-mono tabular-nums px-2 py-2.5 text-right text-[12.5px] text-[#66645E]">
+                        <td className="font-mono tabular-nums hidden px-2 py-2.5 text-right text-[12.5px] text-[#66645E] sm:table-cell">
                           {row.losses}
                         </td>
                         <td
                           className={cn(
-                            "font-mono tabular-nums py-2.5 pl-2 pr-4 text-right text-[12.5px] font-medium",
+                            "font-mono tabular-nums py-2.5 pl-1.5 pr-3 text-right text-[12px] font-medium sm:pl-2 sm:pr-4 sm:text-[12.5px]",
                             row.goalDiff > 0
                               ? "text-[#146C43]"
                               : row.goalDiff < 0

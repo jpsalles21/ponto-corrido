@@ -1542,12 +1542,12 @@ export function ClubDashboard({ team }: ClubDashboardProps) {
                 <div className="overflow-x-auto">
                   <table className="w-full border-collapse text-left">
                     <thead>
-                      <tr className="border-b border-[#E6E3DB] bg-[#F7F6F2] font-mono text-[10.5px] font-medium uppercase tracking-[0.06em] text-[#66645E]">
+                      <tr className="border-b border-[#E6E3DB] bg-[#F7F6F2] font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-[#66645E] sm:text-[10.5px] sm:tracking-[0.06em]">
                         {(
                           [
-                            { f: "year", label: "Ano", cls: "py-3 pl-5 pr-2" },
-                            { f: "position", label: "Pos.", cls: "px-2.5 py-3 text-right" },
-                            { f: "points", label: "Pts", cls: "px-2.5 py-3 text-right" },
+                            { f: "year", label: "Ano", cls: "py-2.5 pl-3.5 pr-1.5 sm:py-3 sm:pl-5 sm:pr-2" },
+                            { f: "position", label: "Pos.", cls: "px-1.5 py-2.5 text-right sm:px-2.5 sm:py-3" },
+                            { f: "points", label: "Pts", cls: "px-1.5 py-2.5 text-right sm:px-2.5 sm:py-3" },
                           ] as const
                         ).map((col) => (
                           <th key={col.f} className={col.cls}>
@@ -1569,19 +1569,19 @@ export function ClubDashboard({ team }: ClubDashboardProps) {
                             </button>
                           </th>
                         ))}
-                        <th className="px-2.5 py-3 text-right">J</th>
-                        <th className="px-2.5 py-3 text-right">V</th>
-                        <th className="px-2.5 py-3 text-right">E</th>
-                        <th className="px-2.5 py-3 text-right">D</th>
+                        <th className="hidden px-2.5 py-3 text-right sm:table-cell">J</th>
+                        <th className="px-1.5 py-2.5 text-right sm:px-2.5 sm:py-3">V</th>
+                        <th className="hidden px-2.5 py-3 text-right sm:table-cell">E</th>
+                        <th className="hidden px-2.5 py-3 text-right sm:table-cell">D</th>
                         {(
                           [
-                            { f: "goalsFor", label: "GP" },
-                            { f: "goalsAgainst", label: "GC" },
-                            { f: "goalDiff", label: "SG" },
-                            { f: "efficiency", label: "%" },
+                            { f: "goalsFor", label: "GP", cls: "hidden px-2.5 py-3 text-right md:table-cell" },
+                            { f: "goalsAgainst", label: "GC", cls: "hidden px-2.5 py-3 text-right md:table-cell" },
+                            { f: "goalDiff", label: "SG", cls: "px-1.5 py-2.5 text-right sm:px-2.5 sm:py-3" },
+                            { f: "efficiency", label: "%", cls: "px-1.5 py-2.5 text-right sm:px-2.5 sm:py-3" },
                           ] as const
                         ).map((col) => (
-                          <th key={col.f} className="px-2.5 py-3 text-right">
+                          <th key={col.f} className={col.cls}>
                             <button
                               type="button"
                               onClick={() => handleSeasonSort(col.f)}
@@ -1600,10 +1600,12 @@ export function ClubDashboard({ team }: ClubDashboardProps) {
                             </button>
                           </th>
                         ))}
-                        <th className="py-3 pl-2.5 pr-5 text-right">Tabela</th>
+                        <th className="py-2.5 pl-1.5 pr-3.5 text-right sm:py-3 sm:pl-2.5 sm:pr-5">
+                          <span className="hidden sm:inline">Tabela</span>
+                        </th>
                       </tr>
                     </thead>
-                    <tbody className="font-mono tabular-nums divide-y divide-[#EFECE5] text-[13px]">
+                    <tbody className="font-mono tabular-nums divide-y divide-[#EFECE5] text-[12px] sm:text-[13px]">
                       {sortedSeasonSummaries.map((s) => {
                         const sData = allSeasons.find((x) => x.year === s.year);
                         const finalR = sData?.totalRounds ?? 38;
@@ -1618,7 +1620,7 @@ export function ClubDashboard({ team }: ClubDashboardProps) {
                             onClick={(e) => handleEditionClick(e, s.year, finalR)}
                             className="group cursor-pointer transition-colors hover:bg-[#FAF9F6]"
                           >
-                            <td className="relative py-3 pl-5 pr-2 font-semibold text-[#141413] group-hover:text-[#146C43]">
+                            <td className="relative py-2.5 pl-3.5 pr-1.5 font-semibold text-[#141413] group-hover:text-[#146C43] sm:py-3 sm:pl-5 sm:pr-2">
                               <span
                                 className={cn(
                                   "absolute bottom-1.5 left-0 top-1.5 w-[2.5px] rounded-r-full",
@@ -1633,10 +1635,10 @@ export function ClubDashboard({ team }: ClubDashboardProps) {
                               />
                               {s.year}
                             </td>
-                            <td className="px-2.5 py-3 text-right">
+                            <td className="px-1.5 py-2.5 text-right sm:px-2.5 sm:py-3">
                               <span
                                 className={cn(
-                                  "inline-flex min-w-[34px] items-center justify-center rounded-md px-1.5 py-0.5 text-[11.5px] font-semibold",
+                                  "inline-flex min-w-[30px] items-center justify-center rounded-md px-1.5 py-0.5 text-[11px] font-semibold sm:min-w-[34px] sm:text-[11.5px]",
                                   isChamp
                                     ? "bg-[#FEF3C7] text-[#92400E]"
                                     : isTop4
@@ -1649,20 +1651,20 @@ export function ClubDashboard({ team }: ClubDashboardProps) {
                                 {s.position}º
                               </span>
                             </td>
-                            <td className="px-2.5 py-3 text-right font-semibold text-[#141413]">
+                            <td className="px-1.5 py-2.5 text-right font-semibold text-[#141413] sm:px-2.5 sm:py-3">
                               {s.points}
                             </td>
-                            <td className="px-2.5 py-3 text-right text-[#66645E]">{s.played}</td>
-                            <td className="px-2.5 py-3 text-right text-[#66645E]">{s.wins}</td>
-                            <td className="px-2.5 py-3 text-right text-[#66645E]">{s.draws}</td>
-                            <td className="px-2.5 py-3 text-right text-[#66645E]">{s.losses}</td>
-                            <td className="px-2.5 py-3 text-right text-[#66645E]">{s.goalsFor}</td>
-                            <td className="px-2.5 py-3 text-right text-[#66645E]">
+                            <td className="hidden px-2.5 py-3 text-right text-[#66645E] sm:table-cell">{s.played}</td>
+                            <td className="px-1.5 py-2.5 text-right text-[#66645E] sm:px-2.5 sm:py-3">{s.wins}</td>
+                            <td className="hidden px-2.5 py-3 text-right text-[#66645E] sm:table-cell">{s.draws}</td>
+                            <td className="hidden px-2.5 py-3 text-right text-[#66645E] sm:table-cell">{s.losses}</td>
+                            <td className="hidden px-2.5 py-3 text-right text-[#66645E] md:table-cell">{s.goalsFor}</td>
+                            <td className="hidden px-2.5 py-3 text-right text-[#66645E] md:table-cell">
                               {s.goalsAgainst}
                             </td>
                             <td
                               className={cn(
-                                "px-2.5 py-3 text-right font-medium",
+                                "px-1.5 py-2.5 text-right font-medium sm:px-2.5 sm:py-3",
                                 s.goalDiff > 0
                                   ? "text-[#146C43]"
                                   : s.goalDiff < 0
@@ -1672,7 +1674,7 @@ export function ClubDashboard({ team }: ClubDashboardProps) {
                             >
                               {s.goalDiff > 0 ? `+${s.goalDiff}` : s.goalDiff}
                             </td>
-                            <td className="px-2.5 py-3 text-right">
+                            <td className="px-1.5 py-2.5 text-right sm:px-2.5 sm:py-3">
                               <div className="inline-flex items-center gap-2">
                                 <span className="hidden h-1.5 w-10 overflow-hidden rounded-full bg-[#EFECE5] md:inline-block">
                                   <span
@@ -1692,7 +1694,7 @@ export function ClubDashboard({ team }: ClubDashboardProps) {
                                 </span>
                               </div>
                             </td>
-                            <td className="py-3 pl-2.5 pr-5 text-right">
+                            <td className="py-2.5 pl-1.5 pr-3.5 text-right sm:py-3 sm:pl-2.5 sm:pr-5">
                               <a
                                 href={href}
                                 onClick={(e) => {
@@ -1707,7 +1709,7 @@ export function ClubDashboard({ team }: ClubDashboardProps) {
                                 }}
                                 className="font-sans inline-flex items-center gap-0.5 text-[12px] font-medium text-[#146C43] opacity-80 transition-opacity group-hover:opacity-100 hover:underline"
                               >
-                                Ver
+                                <span className="hidden sm:inline">Ver</span>
                                 <ArrowUpRight className="h-3.5 w-3.5" />
                               </a>
                             </td>

@@ -1212,23 +1212,23 @@ export function CompetitionDashboard({ competition }: CompetitionDashboardProps)
             <div className="overflow-x-auto rounded-lg border border-[#E6E3DB] bg-white">
               <table className="w-full border-collapse text-left">
                 <thead>
-                  <tr className="border-b border-[#E6E3DB] bg-[#F7F6F2] font-mono text-[10.5px] font-medium uppercase tracking-[0.06em] text-[#66645E]">
-                    <th className="py-3 pl-4 pr-2">Ano</th>
-                    <th className="px-2 py-3">Campeão</th>
-                    <th className="px-2 py-3">Vice</th>
+                  <tr className="border-b border-[#E6E3DB] bg-[#F7F6F2] font-mono text-[10px] font-medium uppercase tracking-[0.05em] text-[#66645E] sm:text-[10.5px] sm:tracking-[0.06em]">
+                    <th className="py-2.5 pl-3 pr-1.5 sm:py-3 sm:pl-4 sm:pr-2">Ano</th>
+                    <th className="px-1.5 py-2.5 sm:px-2 sm:py-3">Campeão</th>
+                    <th className="hidden px-2 py-3 sm:table-cell">Vice</th>
                     <th className="hidden px-2 py-3 text-right md:table-cell">Corte G4</th>
                     <th className="hidden px-2 py-3 text-right md:table-cell">Corte Z4 (16º)</th>
-                    <th className="hidden px-2 py-3 text-right sm:table-cell">Gols</th>
-                    <th className="py-3 pl-2 pr-4 text-right">Detalhes</th>
+                    <th className="hidden px-2 py-3 text-right md:table-cell">Gols</th>
+                    <th className="py-2.5 pl-1.5 pr-3 text-right sm:py-3 sm:pl-2 sm:pr-4">Detalhes</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#EFECE5] text-[13px]">
+                <tbody className="divide-y divide-[#EFECE5] text-[12.5px] sm:text-[13px]">
                   {analytics.seasons.map((row) => {
                     const champ = TEAMS_BY_ID[row.championId];
                     const runner = TEAMS_BY_ID[row.runnerUpId];
                     return (
                       <tr key={row.year} className="group transition-colors hover:bg-[#F7F6F2]">
-                        <td className="font-mono tabular-nums py-3 pl-4 pr-2 font-semibold text-[#141413]">
+                        <td className="font-mono tabular-nums py-2.5 pl-3 pr-1.5 font-semibold text-[#141413] sm:py-3 sm:pl-4 sm:pr-2">
                           <Link
                             href={`/campeonatos/${competition.id}/${row.year}`}
                             className="hover:text-[#146C43]"
@@ -1236,21 +1236,23 @@ export function CompetitionDashboard({ competition }: CompetitionDashboardProps)
                             {row.year}
                           </Link>
                         </td>
-                        <td className="px-2 py-3">
+                        <td className="px-1.5 py-2.5 sm:px-2 sm:py-3">
                           {champ && (
                             <Link
                               href={`/times/${champ.id}?divisao=${competition.id}`}
-                              className="inline-flex items-center gap-2 font-medium text-[#141413] hover:text-[#146C43]"
+                              className="inline-flex items-center gap-1.5 font-medium text-[#141413] hover:text-[#146C43] sm:gap-2"
                             >
                               <ClubBadge team={champ} size="xs" />
-                              <span>{champ.shortName}</span>
-                              <span className="font-mono tabular-nums text-[11.5px] text-[#92400E]">
+                              <span className="max-w-[105px] truncate sm:max-w-none">
+                                {champ.shortName}
+                              </span>
+                              <span className="font-mono tabular-nums text-[11px] text-[#92400E] sm:text-[11.5px]">
                                 {row.championPoints}p
                               </span>
                             </Link>
                           )}
                         </td>
-                        <td className="px-2 py-3">
+                        <td className="hidden px-2 py-3 sm:table-cell">
                           {runner && (
                             <Link
                               href={`/times/${runner.id}?divisao=${competition.id}`}
@@ -1270,18 +1272,19 @@ export function CompetitionDashboard({ competition }: CompetitionDashboardProps)
                         <td className="font-mono tabular-nums hidden px-2 py-3 text-right text-[12px] text-[#66645E] md:table-cell">
                           {row.sixteenthPoints} pts
                         </td>
-                        <td className="font-mono tabular-nums hidden px-2 py-3 text-right text-[12px] text-[#66645E] sm:table-cell">
+                        <td className="font-mono tabular-nums hidden px-2 py-3 text-right text-[12px] text-[#66645E] md:table-cell">
                           {row.totalGoals} ({formatDecimal(row.avgGoalsPerMatch, 2)})
                         </td>
-                        <td className="py-3 pl-2 pr-4 text-right">
-                          <div className="inline-flex items-center gap-3">
+                        <td className="py-2.5 pl-1.5 pr-3 text-right sm:py-3 sm:pl-2 sm:pr-4">
+                          <div className="inline-flex items-center gap-2.5 sm:gap-3">
                             <button
                               type="button"
                               onClick={() => setModalYear(row.year)}
+                              aria-label={`Ver tabela de ${row.year}`}
                               className="inline-flex cursor-pointer items-center gap-1 text-[12px] font-medium text-[#66645E] transition-colors hover:text-[#141413]"
                             >
                               <Table2 className="h-3.5 w-3.5" />
-                              Tabela
+                              <span className="hidden sm:inline">Tabela</span>
                             </button>
                             <Link
                               href={`/campeonatos/${competition.id}/${row.year}`}

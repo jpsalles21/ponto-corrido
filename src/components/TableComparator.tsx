@@ -69,13 +69,13 @@ function CompactStandingTable({
         <table className="w-full border-collapse text-left">
           <thead>
             <tr className="border-b border-[#EFECE5] font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-[#8A877F]">
-              <th className="w-10 py-2.5 pl-4 pr-1">#</th>
-              <th className="px-2 py-2.5">Clube</th>
-              <th className="px-2 py-2.5 text-right font-semibold text-[#141413]">Pts</th>
-              <th className="px-2 py-2.5 text-right">V</th>
-              <th className="px-2 py-2.5 text-right">E</th>
-              <th className="px-2 py-2.5 text-right">D</th>
-              <th className="py-2.5 pl-2 pr-4 text-right">SG</th>
+              <th className="w-8 py-2.5 pl-3 pr-1 sm:w-10 sm:pl-4">#</th>
+              <th className="px-1.5 py-2.5 sm:px-2">Clube</th>
+              <th className="px-1.5 py-2.5 text-right font-semibold text-[#141413] sm:px-2">Pts</th>
+              <th className="px-1.5 py-2.5 text-right sm:px-2">V</th>
+              <th className="hidden px-2 py-2.5 text-right sm:table-cell">E</th>
+              <th className="hidden px-2 py-2.5 text-right sm:table-cell">D</th>
+              <th className="py-2.5 pl-1.5 pr-3 text-right sm:pl-2 sm:pr-4">SG</th>
             </tr>
           </thead>
           <LayoutGroup id={`compare-${id}-${competitionId}-${year}`}>
@@ -99,7 +99,7 @@ function CompactStandingTable({
                       isDimmed && "opacity-45"
                     )}
                   >
-                    <td className="relative py-2.5 pl-4 pr-1">
+                    <td className="relative py-2 pl-3 pr-1 sm:py-2.5 sm:pl-4">
                       <span
                         className={cn(
                           "absolute bottom-0 left-0 top-0 w-[3px]",
@@ -110,10 +110,10 @@ function CompactStandingTable({
                         {row.position}
                       </span>
                     </td>
-                    <td className="px-2 py-2.5">
+                    <td className="px-1.5 py-2 sm:px-2 sm:py-2.5">
                       <Link
                         href={`/times/${row.teamId}?divisao=${competitionId}`}
-                        className="inline-flex items-center gap-2 font-medium text-[#141413] hover:text-[#146C43]"
+                        className="inline-flex max-w-[140px] items-center gap-2 font-medium text-[#141413] hover:text-[#146C43] sm:max-w-none"
                       >
                         <ClubBadge team={team} size="xs" />
                         <span className={cn("truncate", isFocus && "font-semibold")}>
@@ -121,21 +121,21 @@ function CompactStandingTable({
                         </span>
                       </Link>
                     </td>
-                    <td className="font-mono tabular-nums px-2 py-2.5 text-right font-semibold text-[#141413]">
+                    <td className="font-mono tabular-nums px-1.5 py-2 text-right font-semibold text-[#141413] sm:px-2 sm:py-2.5">
                       {row.points}
                     </td>
-                    <td className="font-mono tabular-nums px-2 py-2.5 text-right text-[11.5px] text-[#66645E]">
+                    <td className="font-mono tabular-nums px-1.5 py-2 text-right text-[11.5px] text-[#66645E] sm:px-2 sm:py-2.5">
                       {row.wins}
                     </td>
-                    <td className="font-mono tabular-nums px-2 py-2.5 text-right text-[11.5px] text-[#66645E]">
+                    <td className="font-mono tabular-nums hidden px-2 py-2.5 text-right text-[11.5px] text-[#66645E] sm:table-cell">
                       {row.draws}
                     </td>
-                    <td className="font-mono tabular-nums px-2 py-2.5 text-right text-[11.5px] text-[#66645E]">
+                    <td className="font-mono tabular-nums hidden px-2 py-2.5 text-right text-[11.5px] text-[#66645E] sm:table-cell">
                       {row.losses}
                     </td>
                     <td
                       className={cn(
-                        "font-mono tabular-nums py-2.5 pl-2 pr-4 text-right text-[11.5px] font-medium",
+                        "font-mono tabular-nums py-2 pl-1.5 pr-3 text-right text-[11.5px] font-medium sm:py-2.5 sm:pl-2 sm:pr-4",
                         row.goalDiff > 0
                           ? "text-[#146C43]"
                           : row.goalDiff < 0

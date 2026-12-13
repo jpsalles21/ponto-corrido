@@ -726,7 +726,78 @@ export function PlayersHub() {
                   Linha do tempo completa de 2006 a 2026
                 </p>
               </div>
-              <div className="overflow-x-auto">
+              {/* Mobile Stacked Cards */}
+              <div className="divide-y divide-[#EFECE5] md:hidden">
+                {[...TOP_SCORERS_SERIE_A].reverse().map((row) => {
+                  const astTeam = TEAMS_BY_ID[row.assistLeader.teamId];
+                  const mvpTeam = TEAMS_BY_ID[row.mvp.teamId];
+                  return (
+                    <div key={`m-sc-${row.year}`} className="space-y-2 px-4 py-3.5">
+                      <div className="flex items-center justify-between">
+                        <Link
+                          href={`/campeonatos/serie-a/${row.year}`}
+                          className="font-mono tabular-nums text-[14px] font-semibold text-[#141413] hover:text-[#146C43]"
+                        >
+                          Edição {row.year}
+                        </Link>
+                        <span className="font-mono tabular-nums rounded-md bg-[#146C43]/10 px-2 py-0.5 text-[11.5px] font-semibold text-[#146C43]">
+                          {row.scorers[0]?.goals} gols
+                        </span>
+                      </div>
+                      <div className="space-y-1 text-[12.5px]">
+                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                          <span className="font-mono text-[10px] uppercase text-[#8A877F]">
+                            Artilheiro:
+                          </span>
+                          {row.scorers.map((sc) => {
+                            const t = TEAMS_BY_ID[sc.teamId];
+                            return (
+                              <Link
+                                key={sc.playerId}
+                                href={`/jogadores/${sc.playerId}`}
+                                className="inline-flex items-center gap-1 font-medium text-[#141413]"
+                              >
+                                {t && <ClubBadge team={t} size="xs" />}
+                                <span>{sc.name}</span>
+                              </Link>
+                            );
+                          })}
+                        </div>
+                        <div className="flex items-center gap-2 text-[#66645E]">
+                          <span className="font-mono text-[10px] uppercase text-[#8A877F]">
+                            Garçom:
+                          </span>
+                          <Link
+                            href={`/jogadores/${row.assistLeader.playerId}`}
+                            className="inline-flex items-center gap-1 text-[#141413]"
+                          >
+                            {astTeam && <ClubBadge team={astTeam} size="xs" />}
+                            <span>{row.assistLeader.name}</span>
+                            <span className="font-mono text-[11px] text-[#8A877F]">
+                              ({row.assistLeader.assists}A)
+                            </span>
+                          </Link>
+                        </div>
+                        <div className="flex items-center gap-2 text-[#66645E]">
+                          <span className="font-mono text-[10px] uppercase text-[#8A877F]">
+                            Craque:
+                          </span>
+                          <Link
+                            href={`/jogadores/${row.mvp.playerId}`}
+                            className="inline-flex items-center gap-1"
+                          >
+                            {mvpTeam && <ClubBadge team={mvpTeam} size="xs" />}
+                            <span>{row.mvp.name}</span>
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Desktop Table */}
+              <div className="hidden overflow-x-auto md:block">
                 <table className="w-full border-collapse text-left">
                   <thead>
                     <tr className="border-b border-[#E6E3DB] bg-[#F7F6F2] font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#66645E]">
@@ -815,9 +886,9 @@ export function PlayersHub() {
             className="space-y-5"
           >
             {/* Filter Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E6E3DB] bg-white px-4 py-3">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <div className="relative w-60">
+            <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-[#E6E3DB] bg-white px-3.5 py-3 sm:gap-3 sm:px-4">
+              <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:gap-2.5">
+                <div className="relative w-full sm:w-60">
                   <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8A877F]" />
                   <input
                     type="text"
@@ -982,9 +1053,78 @@ export function PlayersHub() {
               </span>
             </div>
 
-            {/* Transfers Table */}
+            {/* Transfers: Mobile Cards + Desktop Table */}
             <section className="overflow-hidden rounded-2xl border border-[#E6E3DB] bg-white">
-              <div className="overflow-x-auto">
+              {/* Mobile Cards */}
+              <div className="divide-y divide-[#EFECE5] md:hidden">
+                {filteredTransfers.map((tr, i) => {
+                  const fromT = tr.fromClubId ? TEAMS_BY_ID[tr.fromClubId] : undefined;
+                  const toT = tr.toClubId ? TEAMS_BY_ID[tr.toClubId] : undefined;
+                  return (
+                    <div key={`m-tr-${tr.id}`} className="space-y-2 px-4 py-3.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex min-w-0 items-center gap-2">
+                          <span className="font-mono text-[11px] text-[#8A877F]">{i + 1}º</span>
+                          <Link
+                            href={`/jogadores/${tr.playerId}`}
+                            className="truncate text-[14.5px] font-semibold text-[#141413] hover:text-[#146C43]"
+                          >
+                            {tr.playerName}
+                          </Link>
+                        </div>
+                        <span
+                          className={cn(
+                            "font-mono shrink-0 rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase",
+                            tr.type === "venda"
+                              ? "bg-[#146C43]/10 text-[#146C43]"
+                              : tr.type === "compra"
+                              ? "bg-[#FEF3C7] text-[#92400E]"
+                              : "bg-[#F2F0EA] text-[#141413]"
+                          )}
+                        >
+                          {tr.type}
+                        </span>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-1.5 text-[12px]">
+                        {fromT && <ClubBadge team={fromT} size="xs" />}
+                        <span className="text-[#66645E]">{tr.fromClub}</span>
+                        <ArrowRight className="h-3 w-3 text-[#8A877F]" />
+                        {toT && <ClubBadge team={toT} size="xs" />}
+                        <span className="font-medium text-[#141413]">{tr.toClub}</span>
+                        <span className="font-mono text-[11px] text-[#8A877F]">
+                          · {MONTH_SHORT[tr.month - 1] ?? tr.month}/{tr.year}
+                        </span>
+                      </div>
+
+                      <div className="font-mono tabular-nums flex items-baseline justify-between gap-2 rounded-lg bg-[#FAF9F6] px-3 py-2 text-[12px]">
+                        <div>
+                          <span className="block text-[9.5px] uppercase text-[#8A877F]">Na época</span>
+                          <span className="font-medium text-[#141413]">
+                            R$ {formatDecimal(tr.feeBrlMillions, 1)} mi
+                          </span>
+                          <span className="ml-1 text-[10.5px] text-[#8A877F]">
+                            (€{formatDecimal(tr.feeEurMillions, 1)}m)
+                          </span>
+                        </div>
+                        <div className="text-right">
+                          <span className="block text-[9.5px] uppercase text-[#146C43]">
+                            IPCA 2026
+                          </span>
+                          <span className="font-semibold text-[#146C43]">
+                            R$ {formatDecimal(tr.adjustedBrlMillions, 1)} mi
+                          </span>
+                        </div>
+                      </div>
+
+                      <p className="text-[11px] leading-snug text-[#8A877F]">{tr.inflationNote}</p>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Desktop Table */}
+              <div className="hidden overflow-x-auto md:block">
                 <table className="w-full border-collapse text-left">
                   <thead>
                     <tr className="border-b border-[#E6E3DB] bg-[#F7F6F2] font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#66645E]">

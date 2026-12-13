@@ -453,25 +453,25 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </AnimatePresence>
 
       {/* Main Content Area */}
-      <div className="flex min-w-0 flex-1 flex-col lg:pl-[256px]">
+      <div className="flex min-w-0 flex-1 flex-col overflow-x-clip lg:pl-[256px]">
         {/* Refined Editorial Top Header */}
-        <header className="sticky top-0 z-20 flex h-15 items-center justify-between border-b border-[#E6E3DB] bg-[#FAF9F6]/90 px-4 backdrop-blur-md sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3">
+        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-2 border-b border-[#E6E3DB] bg-[#FAF9F6]/90 px-3 backdrop-blur-md sm:h-15 sm:px-6 lg:px-8">
+          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Abrir menu"
-              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-[#E6E3DB] bg-white text-[#141413] hover:border-[#141413] lg:hidden"
+              className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md border border-[#E6E3DB] bg-white text-[#141413] hover:border-[#141413] lg:hidden"
             >
               <Menu className="h-4 w-4" />
             </button>
 
-            <div className="flex items-center gap-2 text-[13px]">
-              <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#8A877F]">
+            <div className="flex min-w-0 items-center gap-1.5 text-[12.5px] sm:gap-2 sm:text-[13px]">
+              <span className="font-mono hidden shrink-0 text-[11px] uppercase tracking-[0.08em] text-[#8A877F] sm:inline">
                 {context.section}
               </span>
-              <span className="text-[#C7C3B8]">/</span>
-              <span className="font-medium text-[#141413]">{context.title}</span>
+              <span className="hidden text-[#C7C3B8] sm:inline">/</span>
+              <span className="truncate font-medium text-[#141413]">{context.title}</span>
             </div>
           </div>
 
@@ -522,7 +522,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-[1240px] flex-1 px-5 pb-24 pt-8 sm:px-7 lg:px-10">
+        <main className="mx-auto w-full max-w-[1240px] flex-1 px-3 pb-16 pt-4 sm:px-6 sm:pb-24 sm:pt-7 lg:px-10">
           {children}
         </main>
       </div>

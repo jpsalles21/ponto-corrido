@@ -231,17 +231,18 @@ export function TikiTakaToeGame({ onScore }: { onScore: (s: number) => void }) {
 
       {/* 3x3 Grid */}
       <div className="mx-auto max-w-xl">
-        <div className="grid grid-cols-4 gap-2">
+        <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
           <div />
           {board.cols.map((cid) => {
             const t = TEAMS_BY_ID[cid];
             return (
               <div
                 key={cid}
-                className="flex flex-col items-center justify-center gap-1 rounded-xl border border-[#EFECE5] bg-[#F7F6F2] p-2.5 text-center"
+                className="flex flex-col items-center justify-center gap-1 rounded-xl border border-[#EFECE5] bg-[#F7F6F2] p-1.5 text-center sm:p-2.5"
               >
-                {t && <ClubBadge team={t} size="sm" />}
-                <span className="font-mono text-[10.5px] font-semibold text-[#141413]">
+                {t && <ClubBadge team={t} size="xs" className="sm:hidden" />}
+                {t && <ClubBadge team={t} size="sm" className="hidden sm:inline-flex" />}
+                <span className="font-mono max-w-full truncate text-[9.5px] font-semibold text-[#141413] sm:text-[10.5px]">
                   {t?.shortName}
                 </span>
               </div>
@@ -252,9 +253,10 @@ export function TikiTakaToeGame({ onScore }: { onScore: (s: number) => void }) {
             const rt = TEAMS_BY_ID[rid];
             return (
               <div key={rid} className="contents">
-                <div className="flex flex-col items-center justify-center gap-1 rounded-xl border border-[#EFECE5] bg-[#F7F6F2] p-2.5 text-center">
-                  {rt && <ClubBadge team={rt} size="sm" />}
-                  <span className="font-mono text-[10.5px] font-semibold text-[#141413]">
+                <div className="flex flex-col items-center justify-center gap-1 rounded-xl border border-[#EFECE5] bg-[#F7F6F2] p-1.5 text-center sm:p-2.5">
+                  {rt && <ClubBadge team={rt} size="xs" className="sm:hidden" />}
+                  {rt && <ClubBadge team={rt} size="sm" className="hidden sm:inline-flex" />}
+                  <span className="font-mono max-w-full truncate text-[9.5px] font-semibold text-[#141413] sm:text-[10.5px]">
                     {rt?.shortName}
                   </span>
                 </div>
@@ -520,12 +522,12 @@ export function ImmaculateGridGame({ onScore }: { onScore: (s: number) => void }
       </div>
 
       <div className="mx-auto max-w-xl">
-        <div className="grid grid-cols-4 gap-2">
+        <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
           <div />
           {grid.cols.map((col) => (
             <div
               key={col.id}
-              className="flex items-center justify-center rounded-xl border border-[#EFECE5] bg-[#F7F6F2] p-2.5 text-center font-mono text-[11px] font-semibold text-[#141413]"
+              className="flex items-center justify-center rounded-xl border border-[#EFECE5] bg-[#F7F6F2] p-1.5 text-center font-mono text-[9.5px] font-semibold leading-tight text-[#141413] sm:p-2.5 sm:text-[11px]"
             >
               {col.label}
             </div>
@@ -534,9 +536,10 @@ export function ImmaculateGridGame({ onScore }: { onScore: (s: number) => void }
             const rt = TEAMS_BY_ID[rid];
             return (
               <div key={rid} className="contents">
-                <div className="flex flex-col items-center justify-center gap-1 rounded-xl border border-[#EFECE5] bg-[#F7F6F2] p-2.5 text-center">
-                  {rt && <ClubBadge team={rt} size="sm" />}
-                  <span className="font-mono text-[10.5px] font-semibold text-[#141413]">
+                <div className="flex flex-col items-center justify-center gap-1 rounded-xl border border-[#EFECE5] bg-[#F7F6F2] p-1.5 text-center sm:p-2.5">
+                  {rt && <ClubBadge team={rt} size="xs" className="sm:hidden" />}
+                  {rt && <ClubBadge team={rt} size="sm" className="hidden sm:inline-flex" />}
+                  <span className="font-mono max-w-full truncate text-[9.5px] font-semibold text-[#141413] sm:text-[10.5px]">
                     {rt?.shortName}
                   </span>
                 </div>

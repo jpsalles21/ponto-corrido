@@ -203,27 +203,27 @@ export function StateRankingTable({ rows, competitionId }: StateRankingTableProp
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left">
             <thead>
-              <tr className="border-b border-[#E6E3DB] bg-[#F7F6F2] font-mono text-[10.5px] font-medium tracking-[0.06em] text-[#66645E]">
-                <th className="w-10 py-3 pl-4 pr-1 uppercase">#</th>
-                <th className="px-2.5 py-3 uppercase">Estado</th>
-                <SortTh field="clubsCount" label="Clubes" />
-                <SortTh field="participations" label="Part." />
-                <SortTh field="avgPointsPerParticipation" label="Pts/Temp" />
-                <SortTh field="efficiency" label="%" />
-                <SortTh field="points" label="Pts Tot." className="hidden sm:table-cell" />
+              <tr className="border-b border-[#E6E3DB] bg-[#F7F6F2] font-mono text-[10px] font-medium tracking-[0.05em] text-[#66645E] sm:text-[10.5px] sm:tracking-[0.06em]">
+                <th className="w-8 py-2.5 pl-3 pr-1 uppercase sm:w-10 sm:py-3 sm:pl-4">#</th>
+                <th className="px-1.5 py-2.5 uppercase sm:px-2.5 sm:py-3">Estado</th>
+                <SortTh field="clubsCount" label="Clubes" className="hidden sm:table-cell" />
+                <SortTh field="participations" label="Part." className="hidden sm:table-cell" />
+                <SortTh field="avgPointsPerParticipation" label="Pts/T" className="px-1.5 sm:px-2.5" />
+                <SortTh field="efficiency" label="%" className="px-1.5 sm:px-2.5" />
+                <SortTh field="points" label="Pts Tot." className="hidden md:table-cell" />
                 <SortTh field="avgGoalsForPerMatch" label="GP/J" className="hidden md:table-cell" />
                 <SortTh
                   field="avgGoalsAgainstPerMatch"
                   label="GC/J"
                   className="hidden md:table-cell"
                 />
-                <SortTh field="avgPosition" label="Pos. Méd." />
+                <SortTh field="avgPosition" label="Pos." className="pr-3 sm:px-2.5" />
                 <SortTh field="titles" label="Tít." className="hidden lg:table-cell" />
                 <SortTh field="g4Count" label="G4" className="hidden lg:table-cell" />
                 <SortTh field="z4Count" label="Z4" className="hidden pr-4 lg:table-cell" />
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#EFECE5] text-[13px]">
+            <tbody className="divide-y divide-[#EFECE5] text-[12.5px] sm:text-[13px]">
               {sorted.map((st, idx) => {
                 const fullName = STATE_NAMES[st.state] ?? st.state;
                 return (
@@ -232,35 +232,35 @@ export function StateRankingTable({ rows, competitionId }: StateRankingTableProp
                     onClick={() => setSelectedStateCode(st.state)}
                     className="group cursor-pointer transition-colors hover:bg-[#FAF9F6]"
                   >
-                    <td className="font-mono tabular-nums py-3 pl-4 pr-1 text-[12px] text-[#8A877F]">
+                    <td className="font-mono tabular-nums py-2.5 pl-3 pr-1 text-[11.5px] text-[#8A877F] sm:py-3 sm:pl-4 sm:text-[12px]">
                       {idx + 1}
                     </td>
-                    <td className="px-2.5 py-3">
-                      <div className="flex items-center gap-2.5">
+                    <td className="px-1.5 py-2.5 sm:px-2.5 sm:py-3">
+                      <div className="flex items-center gap-2 sm:gap-2.5">
                         <StateFlag state={st.state} size="sm" showCode={false} />
-                        <div className="flex items-baseline gap-1.5">
-                          <span className="font-medium text-[#141413] transition-colors group-hover:text-[#146C43]">
+                        <div className="flex min-w-0 items-baseline gap-1.5">
+                          <span className="max-w-[110px] truncate font-medium text-[#141413] transition-colors group-hover:text-[#146C43] sm:max-w-none">
                             {fullName}
                           </span>
-                          <span className="font-mono text-[10.5px] text-[#8A877F]">
+                          <span className="font-mono hidden text-[10.5px] text-[#8A877F] sm:inline">
                             {st.state}
                           </span>
                         </div>
                       </div>
                     </td>
-                    <td className="font-mono tabular-nums px-2.5 py-3 text-right text-[#66645E]">
+                    <td className="font-mono tabular-nums hidden px-2.5 py-3 text-right text-[#66645E] sm:table-cell">
                       {st.clubsCount}
                     </td>
-                    <td className="font-mono tabular-nums px-2.5 py-3 text-right text-[#66645E]">
+                    <td className="font-mono tabular-nums hidden px-2.5 py-3 text-right text-[#66645E] sm:table-cell">
                       {st.participations}
                     </td>
-                    <td className="font-mono tabular-nums px-2.5 py-3 text-right font-semibold text-[#141413]">
+                    <td className="font-mono tabular-nums px-1.5 py-2.5 text-right font-semibold text-[#141413] sm:px-2.5 sm:py-3">
                       {formatDecimal(st.avgPointsPerParticipation, 1)}
                     </td>
-                    <td className="font-mono tabular-nums px-2.5 py-3 text-right font-medium text-[#146C43]">
+                    <td className="font-mono tabular-nums px-1.5 py-2.5 text-right font-medium text-[#146C43] sm:px-2.5 sm:py-3">
                       {formatDecimal(st.efficiency, 1)}%
                     </td>
-                    <td className="font-mono tabular-nums hidden px-2.5 py-3 text-right text-[#66645E] sm:table-cell">
+                    <td className="font-mono tabular-nums hidden px-2.5 py-3 text-right text-[#66645E] md:table-cell">
                       {st.points.toLocaleString("pt-BR")}
                     </td>
                     <td className="font-mono tabular-nums hidden px-2.5 py-3 text-right text-[#66645E] md:table-cell">
@@ -269,7 +269,7 @@ export function StateRankingTable({ rows, competitionId }: StateRankingTableProp
                     <td className="font-mono tabular-nums hidden px-2.5 py-3 text-right text-[#66645E] md:table-cell">
                       {formatDecimal(st.avgGoalsAgainstPerMatch, 2)}
                     </td>
-                    <td className="font-mono tabular-nums px-2.5 py-3 text-right text-[#141413]">
+                    <td className="font-mono tabular-nums py-2.5 pl-1.5 pr-3 text-right text-[#141413] sm:px-2.5 sm:py-3">
                       {formatDecimal(st.avgPosition, 1)}º
                     </td>
                     <td className="font-mono tabular-nums hidden px-2.5 py-3 text-right lg:table-cell">
@@ -303,7 +303,7 @@ export function StateRankingTable({ rows, competitionId }: StateRankingTableProp
             exit={{ opacity: 0 }}
             transition={{ duration: 0.16 }}
             onClick={() => setSelectedStateCode(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#141413]/50 p-4 backdrop-blur-[2px]"
+            className="fixed inset-0 z-50 flex items-end justify-center bg-[#141413]/50 p-2 backdrop-blur-[2px] sm:items-center sm:p-4"
           >
             <motion.div
               key="state-modal-panel"
@@ -312,7 +312,7 @@ export function StateRankingTable({ rows, competitionId }: StateRankingTableProp
               exit={{ opacity: 0, scale: 0.98, y: 8 }}
               transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="flex max-h-[86vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[#E6E3DB] bg-white shadow-2xl"
+              className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[#E6E3DB] bg-white shadow-2xl sm:max-h-[86vh]"
             >
               {/* Modal Header */}
               <div className="flex items-center justify-between gap-4 border-b border-[#E6E3DB] px-5 py-4 sm:px-6">
@@ -407,14 +407,14 @@ export function StateRankingTable({ rows, competitionId }: StateRankingTableProp
                   <table className="w-full border-collapse text-left">
                     <thead>
                       <tr className="border-b border-[#EFECE5] bg-[#FAF9F6] font-mono text-[10px] uppercase tracking-[0.06em] text-[#8A877F]">
-                        <th className="py-2.5 pl-5 pr-2">Clube</th>
+                        <th className="py-2.5 pl-4 pr-2 sm:pl-5">Clube</th>
                         <th className="px-2 py-2.5 text-right">Part.</th>
                         <th className="px-2 py-2.5 text-right">Pts</th>
                         <th className="hidden px-2 py-2.5 sm:table-cell">Fatia dos pts</th>
-                        <th className="px-2 py-2.5 text-right">Pts/T</th>
-                        <th className="px-2 py-2.5 text-right">%</th>
+                        <th className="hidden px-2 py-2.5 text-right sm:table-cell">Pts/T</th>
+                        <th className="py-2.5 pl-2 pr-4 text-right sm:px-2">%</th>
                         <th className="hidden px-2 py-2.5 text-right md:table-cell">GP–GC</th>
-                        <th className="px-2 py-2.5 text-right">Pos. Méd.</th>
+                        <th className="hidden px-2 py-2.5 text-right sm:table-cell">Pos. Méd.</th>
                         <th className="hidden px-2 py-2.5 text-right sm:table-cell">Tít.</th>
                         <th className="hidden py-2.5 pl-2 pr-5 text-right md:table-cell">G4/Z4</th>
                       </tr>
@@ -428,14 +428,14 @@ export function StateRankingTable({ rows, competitionId }: StateRankingTableProp
                             key={c.teamId}
                             className="group transition-colors hover:bg-[#FAF9F6]"
                           >
-                            <td className="py-2.5 pl-5 pr-2">
+                            <td className="py-2.5 pl-4 pr-2 sm:pl-5">
                               <Link
                                 href={`/times/${t.id}?divisao=${competitionId}`}
-                                className="inline-flex items-center gap-2 font-medium text-[#141413] hover:text-[#146C43]"
+                                className="inline-flex max-w-[135px] items-center gap-2 font-medium text-[#141413] hover:text-[#146C43] sm:max-w-none"
                               >
                                 <ClubBadge team={t} size="xs" />
-                                <span>{t.shortName}</span>
-                                <ArrowUpRight className="h-3 w-3 text-[#C7C3B8] opacity-0 transition-opacity group-hover:opacity-100" />
+                                <span className="truncate">{t.shortName}</span>
+                                <ArrowUpRight className="hidden h-3 w-3 text-[#C7C3B8] opacity-0 transition-opacity group-hover:opacity-100 sm:inline" />
                               </Link>
                             </td>
                             <td className="font-mono tabular-nums px-2 py-2.5 text-right text-[#66645E]">
@@ -457,16 +457,16 @@ export function StateRankingTable({ rows, competitionId }: StateRankingTableProp
                                 </span>
                               </div>
                             </td>
-                            <td className="font-mono tabular-nums px-2 py-2.5 text-right text-[#141413]">
+                            <td className="font-mono tabular-nums hidden px-2 py-2.5 text-right text-[#141413] sm:table-cell">
                               {formatDecimal(c.avgPointsPerSeason, 1)}
                             </td>
-                            <td className="font-mono tabular-nums px-2 py-2.5 text-right text-[#146C43]">
+                            <td className="font-mono tabular-nums py-2.5 pl-2 pr-4 text-right text-[#146C43] sm:px-2">
                               {formatDecimal(c.efficiency, 1)}%
                             </td>
                             <td className="font-mono tabular-nums hidden px-2 py-2.5 text-right text-[#66645E] md:table-cell">
                               {c.goalsFor}–{c.goalsAgainst}
                             </td>
-                            <td className="font-mono tabular-nums px-2 py-2.5 text-right text-[#141413]">
+                            <td className="font-mono tabular-nums hidden px-2 py-2.5 text-right text-[#141413] sm:table-cell">
                               {formatDecimal(c.avgPosition, 1)}º
                             </td>
                             <td className="font-mono tabular-nums hidden px-2 py-2.5 text-right sm:table-cell">
