@@ -392,14 +392,23 @@ export function MiniGamesHub() {
 
             {/* 18 Games Clean Independent Cards Grid */}
             <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-              {visibleGames.map((g) => {
+              {visibleGames.map((g, idx) => {
                 const best = bestScores[g.id];
                 return (
-                  <button
+                  <motion.button
                     key={g.id}
                     type="button"
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.2,
+                      delay: Math.min(idx * 0.02, 0.24),
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.985 }}
                     onClick={() => setActiveGameId(g.id)}
-                    className="group flex cursor-pointer flex-col justify-between rounded-xl border border-[#E6E3DB] bg-white p-5 text-left transition-all hover:border-[#141413]/40 hover:bg-[#FAF9F6]"
+                    className="group flex cursor-pointer flex-col justify-between rounded-xl border border-[#E6E3DB] bg-white p-5 text-left transition-colors hover:border-[#141413]/40 hover:bg-[#FAF9F6]"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
@@ -437,7 +446,7 @@ export function MiniGamesHub() {
                       </span>
                       <span className="text-[12px] font-semibold text-[#146C43]">Jogar</span>
                     </div>
-                  </button>
+                  </motion.button>
                 );
               })}
             </div>

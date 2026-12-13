@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowDown, ArrowUp, Check, RefreshCw, Search, Timer } from "lucide-react";
 import { getSeasons, TEAMS_BY_ID } from "@/lib/data-loader";
 import { PLAYERS, TOP_SCORERS_SERIE_A, TRANSFERS } from "@/lib/players-data";
@@ -8,6 +9,14 @@ import { computeAllTimeRanking, computeStandings } from "@/lib/standings";
 import { cn, formatDateBR, formatDecimal } from "@/lib/utils";
 import { ClubBadge } from "../ClubBadge";
 import { StateFlag } from "../StateFlag";
+import {
+  EASE_EDITORIAL,
+  FeedbackBanner,
+  RIGHT_POP,
+  RoundStage,
+  StreakBadge,
+  WRONG_SHAKE,
+} from "./GameFeedback";
 
 function shuffle<T>(arr: T[]): T[] {
   const copy = [...arr];
@@ -62,6 +71,7 @@ export function GuessYearTableGame({ onScore }: { onScore: (s: number) => void }
     };
   };
 
+  const [roundIdx, setRoundIdx] = useState(0);
   const [round, setRound] = useState(makeRound);
   const [picked, setPicked] = useState<number | null>(null);
   const [streak, setStreak] = useState(0);
@@ -80,104 +90,130 @@ export function GuessYearTableGame({ onScore }: { onScore: (s: number) => void }
 
   return (
     <div className="mx-auto max-w-2xl space-y-5">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-[14px] font-medium text-[#141413]">
           De qual ano da Série A são este G4 e este Z4?
         </p>
-        <span className="font-mono text-[12px] text-[#66645E]">
-          Sequência: <strong className="text-[#146C43]">{streak}</strong>
-        </span>
+        <StreakBadge streak={streak} />
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div className="overflow-hidden rounded-xl border border-[#E6E3DB] bg-white">
-          <div className="border-b border-[#EFECE5] bg-[#F7F6F2] px-4 py-2 font-mono text-[10.5px] font-semibold uppercase text-[#146C43]">
-            G4 · Topo da Tabela
+      <RoundStage roundKey={roundIdx}>
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="overflow-hidden rounded-xl border border-[#E6E3DB] bg-white">
+              <div className="border-b border-[#EFECE5] bg-[#F7F6F2] px-4 py-2 font-mono text-[10.5px] font-semibold uppercase text-[#146C43]">
+                G4 · Topo da Tabela
+              </div>
+              <div className="divide-y divide-[#EFECE5]">
+                {round.g4.map((r) => {
+                  const t = TEAMS_BY_ID[r.teamId];
+                  return (
+                    <div
+                      key={r.teamId}
+                      className="flex items-center justify-between px-4 py-2.5 text-[13px]"
+                    >
+                      <span className="flex items-center gap-2">
+                        <span className="font-mono w-5 text-[11.5px] text-[#8A877F]">
+                          {r.position}º
+                        </span>
+                        {t && <ClubBadge team={t} size="xs" />}
+                        <span className="font-medium text-[#141413]">{t?.shortName}</span>
+                      </span>
+                      <span className="font-mono tabular-nums text-[12px] font-semibold text-[#141413]">
+                        {r.points} pts
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="overflow-hidden rounded-xl border border-[#E6E3DB] bg-white">
+              <div className="border-b border-[#EFECE5] bg-[#F7F6F2] px-4 py-2 font-mono text-[10.5px] font-semibold uppercase text-[#B91C1C]">
+                Z4 · Rebaixados
+              </div>
+              <div className="divide-y divide-[#EFECE5]">
+                {round.z4.map((r) => {
+                  const t = TEAMS_BY_ID[r.teamId];
+                  return (
+                    <div
+                      key={r.teamId}
+                      className="flex items-center justify-between px-4 py-2.5 text-[13px]"
+                    >
+                      <span className="flex items-center gap-2">
+                        <span className="font-mono w-5 text-[11.5px] text-[#8A877F]">
+                          {r.position}º
+                        </span>
+                        {t && <ClubBadge team={t} size="xs" />}
+                        <span className="font-medium text-[#141413]">{t?.shortName}</span>
+                      </span>
+                      <span className="font-mono tabular-nums text-[12px] font-semibold text-[#66645E]">
+                        {r.points} pts
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           </div>
-          <div className="divide-y divide-[#EFECE5]">
-            {round.g4.map((r) => {
-              const t = TEAMS_BY_ID[r.teamId];
+
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+            {round.options.map((y) => {
+              const isRight = y === round.year;
+              const isChosen = picked === y;
               return (
-                <div key={r.teamId} className="flex items-center justify-between px-4 py-2.5 text-[13px]">
-                  <span className="flex items-center gap-2">
-                    <span className="font-mono w-5 text-[11.5px] text-[#8A877F]">{r.position}º</span>
-                    {t && <ClubBadge team={t} size="xs" />}
-                    <span className="font-medium text-[#141413]">{t?.shortName}</span>
-                  </span>
-                  <span className="font-mono tabular-nums text-[12px] font-semibold text-[#141413]">
-                    {r.points} pts
-                  </span>
-                </div>
+                <motion.button
+                  key={y}
+                  type="button"
+                  disabled={picked !== null}
+                  whileHover={picked === null ? { y: -1 } : undefined}
+                  whileTap={picked === null ? { scale: 0.98 } : undefined}
+                  animate={
+                    picked !== null && isChosen && isRight
+                      ? RIGHT_POP
+                      : picked !== null && isChosen && !isRight
+                      ? WRONG_SHAKE
+                      : undefined
+                  }
+                  onClick={() => handlePick(y)}
+                  className={cn(
+                    "font-mono tabular-nums cursor-pointer rounded-xl border py-3 text-[16px] font-semibold transition-colors",
+                    picked === null
+                      ? "border-[#E6E3DB] bg-white text-[#141413] hover:border-[#141413]"
+                      : isRight
+                      ? "border-[#146C43] bg-[#146C43]/10 text-[#146C43]"
+                      : isChosen
+                      ? "border-[#B91C1C] bg-[#FEE2E2] text-[#B91C1C]"
+                      : "border-[#EFECE5] bg-white text-[#8A877F] opacity-50"
+                  )}
+                >
+                  {y}
+                </motion.button>
               );
             })}
           </div>
-        </div>
 
-        <div className="overflow-hidden rounded-xl border border-[#E6E3DB] bg-white">
-          <div className="border-b border-[#EFECE5] bg-[#F7F6F2] px-4 py-2 font-mono text-[10.5px] font-semibold uppercase text-[#B91C1C]">
-            Z4 · Rebaixados
-          </div>
-          <div className="divide-y divide-[#EFECE5]">
-            {round.z4.map((r) => {
-              const t = TEAMS_BY_ID[r.teamId];
-              return (
-                <div key={r.teamId} className="flex items-center justify-between px-4 py-2.5 text-[13px]">
-                  <span className="flex items-center gap-2">
-                    <span className="font-mono w-5 text-[11.5px] text-[#8A877F]">{r.position}º</span>
-                    {t && <ClubBadge team={t} size="xs" />}
-                    <span className="font-medium text-[#141413]">{t?.shortName}</span>
-                  </span>
-                  <span className="font-mono tabular-nums text-[12px] font-semibold text-[#66645E]">
-                    {r.points} pts
-                  </span>
-                </div>
-              );
-            })}
-          </div>
+          <AnimatePresence>
+            {picked !== null && (
+              <FeedbackBanner
+                status={picked === round.year ? "correct" : "wrong"}
+                title={
+                  picked === round.year
+                    ? `Na mosca! Temporada ${round.year}.`
+                    : `Errou! Essa tabela é de ${round.year}.`
+                }
+                detail={`Campeão: ${TEAMS_BY_ID[round.g4[0].teamId]?.shortName} (${round.g4[0].points} pts).`}
+                actionLabel="Próxima temporada"
+                onAction={() => {
+                  setRoundIdx((i) => i + 1);
+                  setRound(makeRound());
+                  setPicked(null);
+                }}
+              />
+            )}
+          </AnimatePresence>
         </div>
-      </div>
-
-      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-        {round.options.map((y) => {
-          const isRight = y === round.year;
-          const isChosen = picked === y;
-          return (
-            <button
-              key={y}
-              type="button"
-              disabled={picked !== null}
-              onClick={() => handlePick(y)}
-              className={cn(
-                "font-mono tabular-nums cursor-pointer rounded-xl border py-3 text-[16px] font-semibold transition-all",
-                picked === null
-                  ? "border-[#E6E3DB] bg-white text-[#141413] hover:border-[#141413]"
-                  : isRight
-                  ? "border-[#146C43] bg-[#146C43]/10 text-[#146C43]"
-                  : isChosen
-                  ? "border-[#B91C1C] bg-[#FEE2E2] text-[#B91C1C]"
-                  : "border-[#EFECE5] bg-white text-[#8A877F] opacity-50"
-              )}
-            >
-              {y}
-            </button>
-          );
-        })}
-      </div>
-
-      {picked !== null && (
-        <div className="flex justify-center">
-          <button
-            type="button"
-            onClick={() => {
-              setRound(makeRound());
-              setPicked(null);
-            }}
-            className="cursor-pointer rounded-lg bg-[#141413] px-4 py-2 text-[12.5px] font-medium text-[#FAF9F6]"
-          >
-            Próxima temporada
-          </button>
-        </div>
-      )}
+      </RoundStage>
     </div>
   );
 }
@@ -202,6 +238,7 @@ export function WhoWasTopScorerGame({ onScore }: { onScore: (s: number) => void 
     };
   };
 
+  const [roundIdx, setRoundIdx] = useState(0);
   const [round, setRound] = useState(makeRound);
   const [picked, setPicked] = useState<string | null>(null);
   const [streak, setStreak] = useState(0);
@@ -223,67 +260,86 @@ export function WhoWasTopScorerGame({ onScore }: { onScore: (s: number) => void 
   return (
     <div className="mx-auto max-w-xl space-y-5">
       <div className="flex items-center justify-between">
-        <span className="font-mono text-[12px] text-[#66645E]">
-          Sequência: <strong className="text-[#146C43]">{streak}</strong>
-        </span>
+        <p className="text-[13.5px] font-medium text-[#66645E]">
+          Quem levou a chuteira de ouro nesta edição?
+        </p>
+        <StreakBadge streak={streak} />
       </div>
 
-      <div className="rounded-2xl border border-[#E6E3DB] bg-white p-6 text-center">
-        <span className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#8A877F]">
-          Artilharia · Série A
-        </span>
-        <div className="font-serif tabular-nums mt-2 text-[42px] font-medium leading-none text-[#141413]">
-          {round.year}
-        </div>
-        <div className="mt-3 flex items-center justify-center gap-2 font-mono text-[13px] text-[#146C43]">
-          {team && <ClubBadge team={team} size="xs" />}
-          <span>
-            {round.goals} gols · {team?.shortName}
-          </span>
-        </div>
-      </div>
+      <RoundStage roundKey={roundIdx}>
+        <div className="space-y-4">
+          <div className="rounded-2xl border border-[#E6E3DB] bg-white p-6 text-center">
+            <span className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#8A877F]">
+              Artilharia · Série A
+            </span>
+            <div className="font-serif tabular-nums mt-2 text-[42px] font-medium leading-none text-[#141413]">
+              {round.year}
+            </div>
+            <div className="mt-3 flex items-center justify-center gap-2 font-mono text-[13px] text-[#146C43]">
+              {team && <ClubBadge team={team} size="xs" />}
+              <span>
+                {round.goals} gols · {team?.shortName}
+              </span>
+            </div>
+          </div>
 
-      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-        {round.options.map((name) => {
-          const isRight = round.correctNames.includes(name);
-          const isChosen = picked === name;
-          return (
-            <button
-              key={name}
-              type="button"
-              disabled={!!picked}
-              onClick={() => handlePick(name)}
-              className={cn(
-                "cursor-pointer rounded-xl border px-4 py-3.5 text-[14px] font-semibold transition-all",
-                !picked
-                  ? "border-[#E6E3DB] bg-white text-[#141413] hover:border-[#141413]"
-                  : isRight
-                  ? "border-[#146C43] bg-[#146C43]/10 text-[#146C43]"
-                  : isChosen
-                  ? "border-[#B91C1C] bg-[#FEE2E2] text-[#B91C1C]"
-                  : "border-[#EFECE5] bg-white text-[#8A877F] opacity-50"
-              )}
-            >
-              {name}
-            </button>
-          );
-        })}
-      </div>
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {round.options.map((name) => {
+              const isRight = round.correctNames.includes(name);
+              const isChosen = picked === name;
+              return (
+                <motion.button
+                  key={name}
+                  type="button"
+                  disabled={!!picked}
+                  whileHover={!picked ? { y: -1 } : undefined}
+                  whileTap={!picked ? { scale: 0.98 } : undefined}
+                  animate={
+                    picked && isChosen && isRight
+                      ? RIGHT_POP
+                      : picked && isChosen && !isRight
+                      ? WRONG_SHAKE
+                      : undefined
+                  }
+                  onClick={() => handlePick(name)}
+                  className={cn(
+                    "cursor-pointer rounded-xl border px-4 py-3.5 text-[14px] font-semibold transition-colors",
+                    !picked
+                      ? "border-[#E6E3DB] bg-white text-[#141413] hover:border-[#141413]"
+                      : isRight
+                      ? "border-[#146C43] bg-[#146C43]/10 text-[#146C43]"
+                      : isChosen
+                      ? "border-[#B91C1C] bg-[#FEE2E2] text-[#B91C1C]"
+                      : "border-[#EFECE5] bg-white text-[#8A877F] opacity-50"
+                  )}
+                >
+                  {name}
+                </motion.button>
+              );
+            })}
+          </div>
 
-      {picked && (
-        <div className="flex justify-center">
-          <button
-            type="button"
-            onClick={() => {
-              setRound(makeRound());
-              setPicked(null);
-            }}
-            className="cursor-pointer rounded-lg bg-[#141413] px-4 py-2 text-[12.5px] font-medium text-[#FAF9F6]"
-          >
-            Próxima edição
-          </button>
+          <AnimatePresence>
+            {picked && (
+              <FeedbackBanner
+                status={round.correctNames.includes(picked) ? "correct" : "wrong"}
+                title={
+                  round.correctNames.includes(picked)
+                    ? `Acertou! ${round.correctNames.join(" / ")} em ${round.year}.`
+                    : `Errou! O artilheiro de ${round.year} foi ${round.correctNames.join(" / ")}.`
+                }
+                detail={`Marcou ${round.goals} gols na competição.`}
+                actionLabel="Próxima edição"
+                onAction={() => {
+                  setRoundIdx((i) => i + 1);
+                  setRound(makeRound());
+                  setPicked(null);
+                }}
+              />
+            )}
+          </AnimatePresence>
         </div>
-      )}
+      </RoundStage>
     </div>
   );
 }
@@ -302,6 +358,7 @@ export function MatchResultQuizGame({ onScore }: { onScore: (s: number) => void 
     return { year: s.year, round: r.round, match: m, outcome };
   };
 
+  const [roundIdx, setRoundIdx] = useState(0);
   const [q, setQ] = useState(makeRound);
   const [picked, setPicked] = useState<string | null>(null);
   const [streak, setStreak] = useState(0);
@@ -324,78 +381,102 @@ export function MatchResultQuizGame({ onScore }: { onScore: (s: number) => void 
   return (
     <div className="mx-auto max-w-xl space-y-5">
       <div className="flex items-center justify-between">
-        <span className="font-mono text-[12px] text-[#66645E]">
-          Sequência: <strong className="text-[#146C43]">{streak}</strong>
-        </span>
+        <p className="text-[13.5px] font-medium text-[#66645E]">
+          Quem levou a melhor neste confronto?
+        </p>
+        <StreakBadge streak={streak} />
       </div>
 
-      <div className="rounded-2xl border border-[#E6E3DB] bg-white p-6 text-center">
-        <span className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#8A877F]">
-          Série A {q.year} · Rodada {q.round} · {formatDateBR(q.match.date)}
-        </span>
+      <RoundStage roundKey={roundIdx}>
+        <div className="space-y-4">
+          <div className="rounded-2xl border border-[#E6E3DB] bg-white p-6 text-center">
+            <span className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#8A877F]">
+              Série A {q.year} · Rodada {q.round} · {formatDateBR(q.match.date)}
+            </span>
 
-        <div className="mt-5 flex items-center justify-center gap-6">
-          <div className="flex flex-col items-center gap-2">
-            {home && <ClubBadge team={home} size="md" />}
-            <span className="text-[14px] font-semibold text-[#141413]">{home?.shortName}</span>
+            <div className="mt-5 flex items-center justify-center gap-6">
+              <div className="flex flex-col items-center gap-2">
+                {home && <ClubBadge team={home} size="md" />}
+                <span className="text-[14px] font-semibold text-[#141413]">{home?.shortName}</span>
+              </div>
+
+              <motion.div
+                key={picked ? "revealed" : "hidden"}
+                initial={picked ? { scale: 0.82, opacity: 0 } : false}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ type: "spring", stiffness: 420, damping: 22 }}
+                className="font-serif tabular-nums text-[32px] font-medium text-[#141413]"
+              >
+                {picked ? `${q.match.homeGoals} × ${q.match.awayGoals}` : "? × ?"}
+              </motion.div>
+
+              <div className="flex flex-col items-center gap-2">
+                {away && <ClubBadge team={away} size="md" />}
+                <span className="text-[14px] font-semibold text-[#141413]">{away?.shortName}</span>
+              </div>
+            </div>
           </div>
 
-          <div className="font-serif tabular-nums text-[32px] font-medium text-[#141413]">
-            {picked ? `${q.match.homeGoals} × ${q.match.awayGoals}` : "? × ?"}
+          <div className="grid grid-cols-3 gap-2.5">
+            {[
+              { id: "H" as const, label: `${home?.code ?? "Casa"} venceu` },
+              { id: "D" as const, label: "Empate" },
+              { id: "A" as const, label: `${away?.code ?? "Fora"} venceu` },
+            ].map((opt) => {
+              const isRight = opt.id === q.outcome;
+              const isChosen = picked === opt.id;
+              return (
+                <motion.button
+                  key={opt.id}
+                  type="button"
+                  disabled={!!picked}
+                  whileHover={!picked ? { y: -1 } : undefined}
+                  whileTap={!picked ? { scale: 0.98 } : undefined}
+                  animate={
+                    picked && isChosen && isRight
+                      ? RIGHT_POP
+                      : picked && isChosen && !isRight
+                      ? WRONG_SHAKE
+                      : undefined
+                  }
+                  onClick={() => handlePick(opt.id)}
+                  className={cn(
+                    "cursor-pointer rounded-xl border py-3 text-[13px] font-semibold transition-colors",
+                    !picked
+                      ? "border-[#E6E3DB] bg-white text-[#141413] hover:border-[#141413]"
+                      : isRight
+                      ? "border-[#146C43] bg-[#146C43]/10 text-[#146C43]"
+                      : isChosen
+                      ? "border-[#B91C1C] bg-[#FEE2E2] text-[#B91C1C]"
+                      : "border-[#EFECE5] bg-white text-[#8A877F] opacity-50"
+                  )}
+                >
+                  {opt.label}
+                </motion.button>
+              );
+            })}
           </div>
 
-          <div className="flex flex-col items-center gap-2">
-            {away && <ClubBadge team={away} size="md" />}
-            <span className="text-[14px] font-semibold text-[#141413]">{away?.shortName}</span>
-          </div>
+          <AnimatePresence>
+            {picked && (
+              <FeedbackBanner
+                status={picked === q.outcome ? "correct" : "wrong"}
+                title={
+                  picked === q.outcome
+                    ? `Acertou! Placar final: ${home?.shortName} ${q.match.homeGoals} × ${q.match.awayGoals} ${away?.shortName}.`
+                    : `Errou! Terminou ${home?.shortName} ${q.match.homeGoals} × ${q.match.awayGoals} ${away?.shortName}.`
+                }
+                actionLabel="Próximo jogo"
+                onAction={() => {
+                  setRoundIdx((i) => i + 1);
+                  setQ(makeRound());
+                  setPicked(null);
+                }}
+              />
+            )}
+          </AnimatePresence>
         </div>
-      </div>
-
-      <div className="grid grid-cols-3 gap-2.5">
-        {[
-          { id: "H" as const, label: `${home?.code ?? "Casa"} venceu` },
-          { id: "D" as const, label: "Empate" },
-          { id: "A" as const, label: `${away?.code ?? "Fora"} venceu` },
-        ].map((opt) => {
-          const isRight = opt.id === q.outcome;
-          const isChosen = picked === opt.id;
-          return (
-            <button
-              key={opt.id}
-              type="button"
-              disabled={!!picked}
-              onClick={() => handlePick(opt.id)}
-              className={cn(
-                "cursor-pointer rounded-xl border py-3 text-[13px] font-semibold transition-all",
-                !picked
-                  ? "border-[#E6E3DB] bg-white text-[#141413] hover:border-[#141413]"
-                  : isRight
-                  ? "border-[#146C43] bg-[#146C43]/10 text-[#146C43]"
-                  : isChosen
-                  ? "border-[#B91C1C] bg-[#FEE2E2] text-[#B91C1C]"
-                  : "border-[#EFECE5] bg-white text-[#8A877F] opacity-50"
-              )}
-            >
-              {opt.label}
-            </button>
-          );
-        })}
-      </div>
-
-      {picked && (
-        <div className="flex justify-center">
-          <button
-            type="button"
-            onClick={() => {
-              setQ(makeRound());
-              setPicked(null);
-            }}
-            className="cursor-pointer rounded-lg bg-[#141413] px-4 py-2 text-[12.5px] font-medium text-[#FAF9F6]"
-          >
-            Próximo jogo
-          </button>
-        </div>
-      )}
+      </RoundStage>
     </div>
   );
 }
@@ -410,7 +491,6 @@ export function ZoneClassifierGame({ onScore }: { onScore: (s: number) => void }
   const makeRound = () => {
     const s = seasons[Math.floor(Math.random() * seasons.length)];
     const table = computeStandings(s, s.totalRounds, "cumulative");
-    // Bias slightly toward interesting zones (1st, 2-4th, 5-16th, 17-20th)
     const bucketIdx = Math.floor(Math.random() * 4);
     const row =
       bucketIdx === 0
@@ -431,6 +511,7 @@ export function ZoneClassifierGame({ onScore }: { onScore: (s: number) => void }
     return { year: s.year, row, zone };
   };
 
+  const [roundIdx, setRoundIdx] = useState(0);
   const [round, setRound] = useState(makeRound);
   const [picked, setPicked] = useState<ZoneBucket | null>(null);
   const [streak, setStreak] = useState(0);
@@ -452,78 +533,89 @@ export function ZoneClassifierGame({ onScore }: { onScore: (s: number) => void }
   return (
     <div className="mx-auto max-w-xl space-y-5">
       <div className="flex items-center justify-between">
-        <span className="font-mono text-[12px] text-[#66645E]">
-          Sequência: <strong className="text-[#146C43]">{streak}</strong>
-        </span>
-      </div>
-
-      <div className="rounded-2xl border border-[#E6E3DB] bg-white p-6 text-center">
-        {team && (
-          <div className="mb-3 flex justify-center">
-            <ClubBadge team={team} size="lg" />
-          </div>
-        )}
-        <h3 className="font-serif text-[28px] font-medium text-[#141413]">
-          {team?.name} · {round.year}
-        </h3>
-        <p className="mt-1 text-[13px] text-[#66645E]">
+        <p className="text-[13.5px] font-medium text-[#66645E]">
           Em qual faixa da Série A o clube terminou?
         </p>
-        {picked && (
-          <p className="font-mono mt-3 text-[12.5px] font-semibold text-[#146C43]">
-            Terminou em {round.row.position}º lugar com {round.row.points} pontos.
-          </p>
-        )}
+        <StreakBadge streak={streak} />
       </div>
 
-      <div className="grid grid-cols-2 gap-2.5">
-        {(
-          [
-            { id: "champion", label: "Campeão (1º)" },
-            { id: "g4", label: "G4 (2º–4º)" },
-            { id: "mid", label: "Meio (5º–16º)" },
-            { id: "z4", label: "Rebaixado (Z4)" },
-          ] as const
-        ).map((opt) => {
-          const isRight = opt.id === round.zone;
-          const isChosen = picked === opt.id;
-          return (
-            <button
-              key={opt.id}
-              type="button"
-              disabled={!!picked}
-              onClick={() => handlePick(opt.id)}
-              className={cn(
-                "cursor-pointer rounded-xl border py-3.5 text-[13.5px] font-semibold transition-all",
-                !picked
-                  ? "border-[#E6E3DB] bg-white text-[#141413] hover:border-[#141413]"
-                  : isRight
-                  ? "border-[#146C43] bg-[#146C43]/10 text-[#146C43]"
-                  : isChosen
-                  ? "border-[#B91C1C] bg-[#FEE2E2] text-[#B91C1C]"
-                  : "border-[#EFECE5] bg-white text-[#8A877F] opacity-50"
-              )}
-            >
-              {opt.label}
-            </button>
-          );
-        })}
-      </div>
+      <RoundStage roundKey={roundIdx}>
+        <div className="space-y-4">
+          <div className="rounded-2xl border border-[#E6E3DB] bg-white p-6 text-center">
+            {team && (
+              <div className="mb-3 flex justify-center">
+                <ClubBadge team={team} size="lg" />
+              </div>
+            )}
+            <h3 className="font-serif text-[28px] font-medium text-[#141413]">
+              {team?.name} · {round.year}
+            </h3>
+          </div>
 
-      {picked && (
-        <div className="flex justify-center">
-          <button
-            type="button"
-            onClick={() => {
-              setRound(makeRound());
-              setPicked(null);
-            }}
-            className="cursor-pointer rounded-lg bg-[#141413] px-4 py-2 text-[12.5px] font-medium text-[#FAF9F6]"
-          >
-            Próximo clube
-          </button>
+          <div className="grid grid-cols-2 gap-2.5">
+            {(
+              [
+                { id: "champion", label: "Campeão (1º)" },
+                { id: "g4", label: "G4 (2º–4º)" },
+                { id: "mid", label: "Meio (5º–16º)" },
+                { id: "z4", label: "Rebaixado (Z4)" },
+              ] as const
+            ).map((opt) => {
+              const isRight = opt.id === round.zone;
+              const isChosen = picked === opt.id;
+              return (
+                <motion.button
+                  key={opt.id}
+                  type="button"
+                  disabled={!!picked}
+                  whileHover={!picked ? { y: -1 } : undefined}
+                  whileTap={!picked ? { scale: 0.98 } : undefined}
+                  animate={
+                    picked && isChosen && isRight
+                      ? RIGHT_POP
+                      : picked && isChosen && !isRight
+                      ? WRONG_SHAKE
+                      : undefined
+                  }
+                  onClick={() => handlePick(opt.id)}
+                  className={cn(
+                    "cursor-pointer rounded-xl border py-3.5 text-[13.5px] font-semibold transition-colors",
+                    !picked
+                      ? "border-[#E6E3DB] bg-white text-[#141413] hover:border-[#141413]"
+                      : isRight
+                      ? "border-[#146C43] bg-[#146C43]/10 text-[#146C43]"
+                      : isChosen
+                      ? "border-[#B91C1C] bg-[#FEE2E2] text-[#B91C1C]"
+                      : "border-[#EFECE5] bg-white text-[#8A877F] opacity-50"
+                  )}
+                >
+                  {opt.label}
+                </motion.button>
+              );
+            })}
+          </div>
+
+          <AnimatePresence>
+            {picked && (
+              <FeedbackBanner
+                status={picked === round.zone ? "correct" : "wrong"}
+                title={
+                  picked === round.zone
+                    ? `Acertou! ${team?.shortName} terminou em ${round.row.position}º.`
+                    : `Errou! ${team?.shortName} terminou em ${round.row.position}º lugar.`
+                }
+                detail={`Campanha de ${round.year}: ${round.row.points} pontos (${round.row.wins}V ${round.row.draws}E ${round.row.losses}D).`}
+                actionLabel="Próximo clube"
+                onAction={() => {
+                  setRoundIdx((i) => i + 1);
+                  setRound(makeRound());
+                  setPicked(null);
+                }}
+              />
+            )}
+          </AnimatePresence>
         </div>
-      )}
+      </RoundStage>
     </div>
   );
 }
@@ -536,7 +628,6 @@ export function CampaignDetectiveGame({ onScore }: { onScore: (s: number) => voi
   const makeRound = () => {
     const s = seasons[Math.floor(Math.random() * seasons.length)];
     const table = computeStandings(s, s.totalRounds, "cumulative");
-    // Pick top 6 or bottom 4 so it's memorable
     const interesting = [...table.slice(0, 5), ...table.slice(17, 20)];
     const target = interesting[Math.floor(Math.random() * interesting.length)];
     const distractors = shuffle(table.filter((r) => r.teamId !== target.teamId))
@@ -549,6 +640,7 @@ export function CampaignDetectiveGame({ onScore }: { onScore: (s: number) => voi
     };
   };
 
+  const [roundIdx, setRoundIdx] = useState(0);
   const [round, setRound] = useState(makeRound);
   const [picked, setPicked] = useState<string | null>(null);
   const [streak, setStreak] = useState(0);
@@ -565,90 +657,115 @@ export function CampaignDetectiveGame({ onScore }: { onScore: (s: number) => voi
     }
   };
 
+  const targetTeam = TEAMS_BY_ID[round.target.teamId];
+
   return (
     <div className="mx-auto max-w-xl space-y-5">
       <div className="flex items-center justify-between">
-        <span className="font-mono text-[12px] text-[#66645E]">
-          Sequência: <strong className="text-[#146C43]">{streak}</strong>
-        </span>
+        <p className="text-[13.5px] font-medium text-[#66645E]">
+          Qual clube assinou esta campanha?
+        </p>
+        <StreakBadge streak={streak} />
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-[#E6E3DB] bg-white">
-        <div className="border-b border-[#EFECE5] bg-[#F7F6F2] px-5 py-3 text-center font-mono text-[11px] uppercase tracking-[0.07em] text-[#66645E]">
-          Série A {round.year} · Quem fez esta campanha?
-        </div>
-        <div className="grid grid-cols-3 divide-x divide-[#EFECE5] py-5 text-center sm:grid-cols-6">
-          {[
-            { l: "Pos.", v: `${round.target.position}º` },
-            { l: "Pts", v: String(round.target.points) },
-            { l: "V-E-D", v: `${round.target.wins}-${round.target.draws}-${round.target.losses}` },
-            { l: "GP", v: String(round.target.goalsFor) },
-            { l: "GC", v: String(round.target.goalsAgainst) },
-            {
-              l: "SG",
-              v:
-                round.target.goalDiff > 0
-                  ? `+${round.target.goalDiff}`
-                  : String(round.target.goalDiff),
-            },
-          ].map((m) => (
-            <div key={m.l} className="px-2">
-              <span className="font-mono block text-[10px] uppercase text-[#8A877F]">{m.l}</span>
-              <span className="font-serif tabular-nums mt-1 block text-[22px] font-medium text-[#141413]">
-                {m.v}
-              </span>
+      <RoundStage roundKey={roundIdx}>
+        <div className="space-y-4">
+          <div className="overflow-hidden rounded-2xl border border-[#E6E3DB] bg-white">
+            <div className="border-b border-[#EFECE5] bg-[#F7F6F2] px-5 py-3 text-center font-mono text-[11px] uppercase tracking-[0.07em] text-[#66645E]">
+              Série A {round.year} · Raio-X da campanha
             </div>
-          ))}
-        </div>
-      </div>
+            <div className="grid grid-cols-3 divide-x divide-[#EFECE5] py-5 text-center sm:grid-cols-6">
+              {[
+                { l: "Pos.", v: `${round.target.position}º` },
+                { l: "Pts", v: String(round.target.points) },
+                {
+                  l: "V-E-D",
+                  v: `${round.target.wins}-${round.target.draws}-${round.target.losses}`,
+                },
+                { l: "GP", v: String(round.target.goalsFor) },
+                { l: "GC", v: String(round.target.goalsAgainst) },
+                {
+                  l: "SG",
+                  v:
+                    round.target.goalDiff > 0
+                      ? `+${round.target.goalDiff}`
+                      : String(round.target.goalDiff),
+                },
+              ].map((m) => (
+                <div key={m.l} className="px-2">
+                  <span className="font-mono block text-[10px] uppercase text-[#8A877F]">
+                    {m.l}
+                  </span>
+                  <span className="font-serif tabular-nums mt-1 block text-[22px] font-medium text-[#141413]">
+                    {m.v}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
 
-      <div className="grid grid-cols-2 gap-2.5">
-        {round.options.map((tid) => {
-          const t = TEAMS_BY_ID[tid];
-          if (!t) return null;
-          const isRight = tid === round.target.teamId;
-          const isChosen = picked === tid;
-          return (
-            <button
-              key={tid}
-              type="button"
-              disabled={!!picked}
-              onClick={() => handlePick(tid)}
-              className={cn(
-                "flex cursor-pointer items-center justify-between rounded-xl border p-3.5 transition-all",
-                !picked
-                  ? "border-[#E6E3DB] bg-white hover:border-[#141413]"
-                  : isRight
-                  ? "border-[#146C43] bg-[#146C43]/10"
-                  : isChosen
-                  ? "border-[#B91C1C] bg-[#FEE2E2]"
-                  : "border-[#EFECE5] bg-white opacity-50"
-              )}
-            >
-              <span className="flex items-center gap-2.5">
-                <ClubBadge team={t} size="sm" />
-                <span className="text-[14px] font-semibold text-[#141413]">{t.shortName}</span>
-              </span>
-              {picked && isRight && <Check className="h-4 w-4 text-[#146C43]" />}
-            </button>
-          );
-        })}
-      </div>
+          <div className="grid grid-cols-2 gap-2.5">
+            {round.options.map((tid) => {
+              const t = TEAMS_BY_ID[tid];
+              if (!t) return null;
+              const isRight = tid === round.target.teamId;
+              const isChosen = picked === tid;
+              return (
+                <motion.button
+                  key={tid}
+                  type="button"
+                  disabled={!!picked}
+                  whileHover={!picked ? { y: -1 } : undefined}
+                  whileTap={!picked ? { scale: 0.98 } : undefined}
+                  animate={
+                    picked && isChosen && isRight
+                      ? RIGHT_POP
+                      : picked && isChosen && !isRight
+                      ? WRONG_SHAKE
+                      : undefined
+                  }
+                  onClick={() => handlePick(tid)}
+                  className={cn(
+                    "flex cursor-pointer items-center justify-between rounded-xl border p-3.5 transition-colors",
+                    !picked
+                      ? "border-[#E6E3DB] bg-white hover:border-[#141413]"
+                      : isRight
+                      ? "border-[#146C43] bg-[#146C43]/10"
+                      : isChosen
+                      ? "border-[#B91C1C] bg-[#FEE2E2]"
+                      : "border-[#EFECE5] bg-white opacity-50"
+                  )}
+                >
+                  <span className="flex items-center gap-2.5">
+                    <ClubBadge team={t} size="sm" />
+                    <span className="text-[14px] font-semibold text-[#141413]">{t.shortName}</span>
+                  </span>
+                  {picked && isRight && <Check className="h-4 w-4 text-[#146C43]" />}
+                </motion.button>
+              );
+            })}
+          </div>
 
-      {picked && (
-        <div className="flex justify-center">
-          <button
-            type="button"
-            onClick={() => {
-              setRound(makeRound());
-              setPicked(null);
-            }}
-            className="cursor-pointer rounded-lg bg-[#141413] px-4 py-2 text-[12.5px] font-medium text-[#FAF9F6]"
-          >
-            Próxima campanha
-          </button>
+          <AnimatePresence>
+            {picked && (
+              <FeedbackBanner
+                status={picked === round.target.teamId ? "correct" : "wrong"}
+                title={
+                  picked === round.target.teamId
+                    ? `Acertou! Era o ${targetTeam?.shortName} de ${round.year}.`
+                    : `Errou! Essa campanha foi do ${targetTeam?.shortName} em ${round.year}.`
+                }
+                actionLabel="Próxima campanha"
+                onAction={() => {
+                  setRoundIdx((i) => i + 1);
+                  setRound(makeRound());
+                  setPicked(null);
+                }}
+              />
+            )}
+          </AnimatePresence>
         </div>
-      )}
+      </RoundStage>
     </div>
   );
 }
@@ -665,8 +782,16 @@ interface OddRound {
 function makeOddOneOut(): OddRound {
   const mode = Math.floor(Math.random() * 3);
   if (mode === 0) {
-    // 3 players who played for club X, 1 who didn't
-    const clubs = ["flamengo", "palmeiras", "gremio", "sao-paulo", "corinthians", "santos", "cruzeiro", "fluminense"];
+    const clubs = [
+      "flamengo",
+      "palmeiras",
+      "gremio",
+      "sao-paulo",
+      "corinthians",
+      "santos",
+      "cruzeiro",
+      "fluminense",
+    ];
     const cid = clubs[Math.floor(Math.random() * clubs.length)];
     const yes = shuffle(PLAYERS.filter((p) => p.stints.some((s) => s.clubId === cid))).slice(0, 3);
     const no = shuffle(PLAYERS.filter((p) => !p.stints.some((s) => s.clubId === cid)))[0];
@@ -680,7 +805,6 @@ function makeOddOneOut(): OddRound {
     };
   }
   if (mode === 1) {
-    // 3 Série A champions (2006–2026) + 1 non-champion
     const ranking = computeAllTimeRanking(getSeasons("serie-a"));
     const champs = shuffle(ranking.filter((r) => r.titles > 0)).slice(0, 3);
     const nonChamp = shuffle(ranking.filter((r) => r.titles === 0 && r.seasonsPlayed >= 5))[0];
@@ -705,7 +829,6 @@ function makeOddOneOut(): OddRound {
       ]),
     };
   }
-  // 3 players with same position, 1 different
   const positions: ("ATA" | "MEI" | "GOL" | "ZAG")[] = ["ATA", "MEI", "GOL", "ZAG"];
   const pos = positions[Math.floor(Math.random() * positions.length)];
   const same = shuffle(PLAYERS.filter((p) => p.position === pos)).slice(0, 3);
@@ -721,9 +844,12 @@ function makeOddOneOut(): OddRound {
 }
 
 export function OddOneOutGame({ onScore }: { onScore: (s: number) => void }) {
+  const [roundIdx, setRoundIdx] = useState(0);
   const [round, setRound] = useState(makeOddOneOut);
   const [picked, setPicked] = useState<string | null>(null);
   const [streak, setStreak] = useState(0);
+
+  const pickedItem = round.items.find((i) => i.id === picked);
 
   const handlePick = (id: string, isOdd: boolean) => {
     if (picked) return;
@@ -739,63 +865,74 @@ export function OddOneOutGame({ onScore }: { onScore: (s: number) => void }) {
 
   return (
     <div className="mx-auto max-w-xl space-y-5">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-[14px] font-medium text-[#141413]">{round.prompt}</p>
-        <span className="font-mono shrink-0 text-[12px] text-[#66645E]">
-          Seq: <strong className="text-[#146C43]">{streak}</strong>
-        </span>
+        <StreakBadge streak={streak} />
       </div>
 
-      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-        {round.items.map((item) => {
-          const team = item.clubId ? TEAMS_BY_ID[item.clubId] : undefined;
-          const isChosen = picked === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              disabled={!!picked}
-              onClick={() => handlePick(item.id, item.isOdd)}
-              className={cn(
-                "flex cursor-pointer items-center justify-between rounded-xl border p-4 text-left transition-all",
-                !picked
-                  ? "border-[#E6E3DB] bg-white hover:border-[#141413]"
-                  : item.isOdd
-                  ? "border-[#146C43] bg-[#146C43]/10"
-                  : isChosen
-                  ? "border-[#B91C1C] bg-[#FEE2E2]"
-                  : "border-[#EFECE5] bg-white opacity-60"
-              )}
-            >
-              <span className="flex items-center gap-2.5">
-                {team && <ClubBadge team={team} size="sm" />}
-                <div>
-                  <span className="block text-[14px] font-semibold text-[#141413]">
-                    {item.label}
+      <RoundStage roundKey={roundIdx}>
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {round.items.map((item) => {
+              const team = item.clubId ? TEAMS_BY_ID[item.clubId] : undefined;
+              const isChosen = picked === item.id;
+              return (
+                <motion.button
+                  key={item.id}
+                  type="button"
+                  disabled={!!picked}
+                  whileHover={!picked ? { y: -1 } : undefined}
+                  whileTap={!picked ? { scale: 0.98 } : undefined}
+                  animate={
+                    picked && isChosen && item.isOdd
+                      ? RIGHT_POP
+                      : picked && isChosen && !item.isOdd
+                      ? WRONG_SHAKE
+                      : undefined
+                  }
+                  onClick={() => handlePick(item.id, item.isOdd)}
+                  className={cn(
+                    "flex cursor-pointer items-center justify-between rounded-xl border p-4 text-left transition-colors",
+                    !picked
+                      ? "border-[#E6E3DB] bg-white hover:border-[#141413]"
+                      : item.isOdd
+                      ? "border-[#146C43] bg-[#146C43]/10"
+                      : isChosen
+                      ? "border-[#B91C1C] bg-[#FEE2E2]"
+                      : "border-[#EFECE5] bg-white opacity-60"
+                  )}
+                >
+                  <span className="flex items-center gap-2.5">
+                    {team && <ClubBadge team={team} size="sm" />}
+                    <div>
+                      <span className="block text-[14px] font-semibold text-[#141413]">
+                        {item.label}
+                      </span>
+                      <span className="font-mono text-[11px] text-[#8A877F]">{item.sub}</span>
+                    </div>
                   </span>
-                  <span className="font-mono text-[11px] text-[#8A877F]">{item.sub}</span>
-                </div>
-              </span>
-            </button>
-          );
-        })}
-      </div>
+                </motion.button>
+              );
+            })}
+          </div>
 
-      {picked && (
-        <div className="flex flex-col gap-3 rounded-xl border border-[#E6E3DB] bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[12.5px] text-[#66645E]">{round.explanation}</p>
-          <button
-            type="button"
-            onClick={() => {
-              setRound(makeOddOneOut());
-              setPicked(null);
-            }}
-            className="shrink-0 cursor-pointer rounded-lg bg-[#141413] px-4 py-2 text-[12.5px] font-medium text-[#FAF9F6]"
-          >
-            Próxima rodada
-          </button>
+          <AnimatePresence>
+            {picked && (
+              <FeedbackBanner
+                status={pickedItem?.isOdd ? "correct" : "wrong"}
+                title={pickedItem?.isOdd ? "Acertou o intruso!" : "Não era esse o intruso"}
+                detail={round.explanation}
+                actionLabel="Próxima rodada"
+                onAction={() => {
+                  setRoundIdx((i) => i + 1);
+                  setRound(makeOddOneOut());
+                  setPicked(null);
+                }}
+              />
+            )}
+          </AnimatePresence>
         </div>
-      )}
+      </RoundStage>
     </div>
   );
 }
@@ -805,7 +942,9 @@ export function OddOneOutGame({ onScore }: { onScore: (s: number) => void }) {
 // ============================================================================
 export function ClubWordleGame({ onScore }: { onScore: (s: number) => void }) {
   const pool = useMemo(() => computeAllTimeRanking(getSeasons("serie-a")), []);
-  const [target, setTarget] = useState(() => pool[Math.floor(Math.random() * Math.min(28, pool.length))]);
+  const [target, setTarget] = useState(
+    () => pool[Math.floor(Math.random() * Math.min(28, pool.length))]
+  );
   const [guesses, setGuesses] = useState<typeof pool>([]);
   const [query, setQuery] = useState("");
   const [wins, setWins] = useState(0);
@@ -853,18 +992,19 @@ export function ClubWordleGame({ onScore }: { onScore: (s: number) => void }) {
   return (
     <div className="mx-auto max-w-2xl space-y-5">
       <div className="flex items-center justify-between">
-        <span className="font-mono text-[12px] text-[#66645E]">
-          Tentativas: <strong>{guesses.length}/6</strong> · Acertos:{" "}
-          <strong className="text-[#146C43]">{wins}</strong>
-        </span>
-        <button
+        <div className="flex items-center gap-2.5">
+          <StreakBadge streak={wins} label="Acertos" />
+          <span className="font-mono text-[12px] text-[#66645E]">Chutes: {guesses.length}/6</span>
+        </div>
+        <motion.button
           type="button"
+          whileTap={{ scale: 0.96 }}
           onClick={reset}
           className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#E6E3DB] bg-white px-3 py-1.5 text-[12px] font-medium text-[#141413] hover:border-[#141413]"
         >
           <RefreshCw className="h-3.5 w-3.5" />
           Novo clube secreto
-        </button>
+        </motion.button>
       </div>
 
       {!won && !lost && (
@@ -885,15 +1025,16 @@ export function ClubWordleGame({ onScore }: { onScore: (s: number) => void }) {
                 const t = TEAMS_BY_ID[r.teamId];
                 if (!t) return null;
                 return (
-                  <button
+                  <motion.button
                     key={r.teamId}
                     type="button"
+                    whileTap={{ scale: 0.97 }}
                     onClick={() => handleGuess(r)}
                     className="flex cursor-pointer items-center gap-2 rounded-lg border border-[#E6E3DB] bg-white px-3 py-2 text-left text-[12.5px] font-medium text-[#141413] hover:border-[#141413]"
                   >
                     <ClubBadge team={t} size="xs" />
                     <span className="truncate">{t.shortName}</span>
-                  </button>
+                  </motion.button>
                 );
               })}
             </div>
@@ -901,7 +1042,7 @@ export function ClubWordleGame({ onScore }: { onScore: (s: number) => void }) {
         </div>
       )}
 
-      {/* Guesses feedback table */}
+      {/* Guesses feedback table with staggered row reveal */}
       <div className="overflow-hidden rounded-xl border border-[#E6E3DB] bg-white">
         <div className="grid grid-cols-5 border-b border-[#EFECE5] bg-[#F7F6F2] px-3 py-2.5 font-mono text-[10px] uppercase tracking-[0.06em] text-[#8A877F]">
           <span>Clube</span>
@@ -913,7 +1054,8 @@ export function ClubWordleGame({ onScore }: { onScore: (s: number) => void }) {
         <div className="divide-y divide-[#EFECE5]">
           {guesses.length === 0 ? (
             <div className="py-8 text-center text-[12.5px] text-[#8A877F]">
-              Faça seu primeiro chute para receber as pistas de Estado, Região, Temporadas e Títulos.
+              Faça seu primeiro chute para receber as pistas de Estado, Região, Temporadas e
+              Títulos.
             </div>
           ) : (
             guesses.map((g) => {
@@ -927,8 +1069,11 @@ export function ClubWordleGame({ onScore }: { onScore: (s: number) => void }) {
               const sameTitles = g.titles === target.titles;
 
               return (
-                <div
+                <motion.div
                   key={g.teamId}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.22, ease: EASE_EDITORIAL }}
                   className="grid grid-cols-5 items-center gap-2 px-3 py-2.5 text-[12px]"
                 >
                   <span className="flex items-center gap-2 font-semibold text-[#141413]">
@@ -983,40 +1128,28 @@ export function ClubWordleGame({ onScore }: { onScore: (s: number) => void }) {
                         <ArrowDown className="h-3 w-3" />
                       ))}
                   </span>
-                </div>
+                </motion.div>
               );
             })
           )}
         </div>
       </div>
 
-      {(won || lost) && targetTeam && (
-        <div
-          className={cn(
-            "flex items-center justify-between rounded-xl border p-4",
-            won ? "border-[#146C43] bg-[#146C43]/10" : "border-[#B91C1C] bg-[#FEE2E2]"
-          )}
-        >
-          <div className="flex items-center gap-3">
-            <ClubBadge team={targetTeam} size="sm" />
-            <div>
-              <p className="text-[14px] font-semibold text-[#141413]">
-                {won ? `Parabéns! Era ${targetTeam.name}!` : `Fim das tentativas! Era ${targetTeam.name}.`}
-              </p>
-              <p className="font-mono text-[11px] text-[#66645E]">
-                {targetTeam.state} · {target.seasonsPlayed} temporadas · {target.titles} títulos
-              </p>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={reset}
-            className="cursor-pointer rounded-lg bg-[#141413] px-4 py-2 text-[12.5px] font-medium text-[#FAF9F6]"
-          >
-            Jogar novamente
-          </button>
-        </div>
-      )}
+      <AnimatePresence>
+        {(won || lost) && targetTeam && (
+          <FeedbackBanner
+            status={won ? "correct" : "wrong"}
+            title={
+              won
+                ? `Acertou em ${guesses.length} ${guesses.length === 1 ? "chute" : "chutes"}! Era o ${targetTeam.name}.`
+                : `Fim das tentativas! Era o ${targetTeam.name}.`
+            }
+            detail={`${targetTeam.state} · ${target.seasonsPlayed} temporadas na Série A · ${target.titles} títulos.`}
+            actionLabel="Jogar novamente"
+            onAction={reset}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -1076,6 +1209,7 @@ export function SpeedTrueFalseGame({ onScore }: { onScore: (s: number) => void }
   const [idx, setIdx] = useState(0);
   const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
+  const [flash, setFlash] = useState<"correct" | "wrong" | null>(null);
 
   useEffect(() => {
     if (!running) return;
@@ -1097,13 +1231,17 @@ export function SpeedTrueFalseGame({ onScore }: { onScore: (s: number) => void }
     setTimeLeft(60);
     setIdx(Math.floor(Math.random() * statements.length));
     setFinished(false);
+    setFlash(null);
     setRunning(true);
   };
 
   const answer = (val: boolean) => {
     if (!running) return;
     const cur = statements[idx % statements.length];
-    if (cur.isTrue === val) {
+    const ok = cur.isTrue === val;
+    setFlash(ok ? "correct" : "wrong");
+    setTimeout(() => setFlash(null), 260);
+    if (ok) {
       const nextScore = score + 1;
       setScore(nextScore);
       onScore(nextScore);
@@ -1115,14 +1253,29 @@ export function SpeedTrueFalseGame({ onScore }: { onScore: (s: number) => void }
 
   return (
     <div className="mx-auto max-w-xl space-y-5">
-      <div className="flex items-center justify-between rounded-xl border border-[#E6E3DB] bg-white px-4 py-3">
-        <span className="font-mono inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#141413]">
-          <Timer className="h-4 w-4 text-[#146C43]" />
-          {timeLeft}s
-        </span>
-        <span className="font-mono text-[13px] text-[#66645E]">
-          Acertos: <strong className="text-[#146C43]">{score}</strong>
-        </span>
+      <div className="overflow-hidden rounded-xl border border-[#E6E3DB] bg-white">
+        <div className="flex items-center justify-between px-4 py-3">
+          <span
+            className={cn(
+              "font-mono tabular-nums inline-flex items-center gap-1.5 text-[13px] font-semibold",
+              timeLeft <= 10 && running ? "text-[#B91C1C]" : "text-[#141413]"
+            )}
+          >
+            <Timer className="h-4 w-4 text-[#146C43]" />
+            {timeLeft}s
+          </span>
+          <StreakBadge streak={score} label="Acertos" />
+        </div>
+        <div className="h-1 w-full bg-[#EFECE5]">
+          <motion.div
+            className={cn(
+              "h-full transition-colors",
+              timeLeft <= 10 && running ? "bg-[#B91C1C]" : "bg-[#146C43]"
+            )}
+            animate={{ width: `${(timeLeft / 60) * 100}%` }}
+            transition={{ duration: 0.35, ease: "linear" }}
+          />
+        </div>
       </div>
 
       {!running && !finished ? (
@@ -1134,52 +1287,62 @@ export function SpeedTrueFalseGame({ onScore }: { onScore: (s: number) => void }
             Responda o máximo de afirmações verdadeiras ou falsas geradas direto da nossa base de
             2006 a 2026.
           </p>
-          <button
+          <motion.button
             type="button"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.97 }}
             onClick={start}
             className="mt-5 cursor-pointer rounded-lg bg-[#141413] px-5 py-2.5 text-[13.5px] font-medium text-[#FAF9F6] hover:bg-[#2E2D2A]"
           >
             Começar cronômetro
-          </button>
+          </motion.button>
         </div>
       ) : finished ? (
-        <div className="rounded-2xl border border-[#146C43] bg-[#146C43]/10 p-8 text-center">
-          <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#146C43]">
-            Tempo esgotado
-          </span>
-          <div className="font-serif tabular-nums mt-2 text-[48px] font-medium leading-none text-[#141413]">
-            {score} acertos
-          </div>
-          <button
-            type="button"
-            onClick={start}
-            className="mt-5 cursor-pointer rounded-lg bg-[#141413] px-5 py-2.5 text-[13px] font-medium text-[#FAF9F6]"
-          >
-            Jogar novamente
-          </button>
-        </div>
+        <FeedbackBanner
+          status="correct"
+          title={`Tempo esgotado · ${score} ${score === 1 ? "acerto" : "acertos"}!`}
+          detail="Seu melhor desempenho fica salvo automaticamente."
+          actionLabel="Jogar novamente"
+          onAction={start}
+        />
       ) : (
         <div className="space-y-4">
-          <div className="rounded-2xl border border-[#E6E3DB] bg-white p-7 text-center">
-            <p className="font-serif text-[22px] font-medium leading-snug text-[#141413]">
-              {current?.text}
-            </p>
-          </div>
+          <RoundStage roundKey={idx}>
+            <div
+              className={cn(
+                "rounded-2xl border bg-white p-7 text-center transition-colors duration-200",
+                flash === "correct"
+                  ? "border-[#146C43] bg-[#146C43]/10"
+                  : flash === "wrong"
+                  ? "border-[#B91C1C] bg-[#FEE2E2]"
+                  : "border-[#E6E3DB]"
+              )}
+            >
+              <p className="font-serif text-[22px] font-medium leading-snug text-[#141413]">
+                {current?.text}
+              </p>
+            </div>
+          </RoundStage>
+
           <div className="grid grid-cols-2 gap-3">
-            <button
+            <motion.button
               type="button"
+              whileHover={{ y: -1 }}
+              whileTap={{ scale: 0.97 }}
               onClick={() => answer(true)}
               className="cursor-pointer rounded-xl border border-[#146C43] bg-[#146C43]/10 py-4 text-[15px] font-semibold text-[#146C43] transition-colors hover:bg-[#146C43] hover:text-white"
             >
               Verdadeiro
-            </button>
-            <button
+            </motion.button>
+            <motion.button
               type="button"
+              whileHover={{ y: -1 }}
+              whileTap={{ scale: 0.97 }}
               onClick={() => answer(false)}
               className="cursor-pointer rounded-xl border border-[#B91C1C] bg-[#FEE2E2] py-4 text-[15px] font-semibold text-[#B91C1C] transition-colors hover:bg-[#B91C1C] hover:text-white"
             >
               Falso
-            </button>
+            </motion.button>
           </div>
         </div>
       )}

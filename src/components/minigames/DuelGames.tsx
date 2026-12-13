@@ -1,11 +1,20 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { getClubTrophies, getSeasons, TEAMS, TEAMS_BY_ID } from "@/lib/data-loader";
 import { PLAYERS, TRANSFERS } from "@/lib/players-data";
 import { computeAllTimeRanking } from "@/lib/standings";
 import { cn, formatDecimal } from "@/lib/utils";
 import { ClubBadge } from "../ClubBadge";
+import {
+  EASE_EDITORIAL,
+  FeedbackBanner,
+  RIGHT_POP,
+  RoundStage,
+  StreakBadge,
+  WRONG_SHAKE,
+} from "./GameFeedback";
 
 interface DuelItem {
   id: string;
@@ -35,6 +44,7 @@ function DuelEngine({
     return [items[0], items[1]];
   };
 
+  const [roundIdx, setRoundIdx] = useState(0);
   const [pair, setPair] = useState<[DuelItem, DuelItem]>(() => pickPair());
   const [chosen, setChosen] = useState<number | null>(null);
   const [streak, setStreak] = useState(0);
@@ -54,92 +64,108 @@ function DuelEngine({
     }
   };
 
+  const nextDuel = () => {
+    setRoundIdx((i) => i + 1);
+    setPair(pickPair());
+    setChosen(null);
+  };
+
   return (
     <div className="mx-auto max-w-2xl space-y-5">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-[14px] font-medium text-[#141413]">{question}</p>
-        <span className="font-mono text-[12px] text-[#66645E]">
-          Sequência: <strong className="text-[#146C43]">{streak}</strong>
-        </span>
+        <StreakBadge streak={streak} />
       </div>
 
-      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-        {pair.map((item, idx) => {
-          const team = item.clubId ? TEAMS_BY_ID[item.clubId] : undefined;
-          const isWinner = idx === winnerIdx;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              disabled={chosen !== null}
-              onClick={() => handleChoose(idx)}
-              className={cn(
-                "flex cursor-pointer flex-col items-center justify-between rounded-2xl border p-6 text-center transition-all",
-                chosen === null
-                  ? "border-[#E6E3DB] bg-white hover:border-[#141413] hover:bg-[#FAF9F6]"
-                  : isWinner
-                  ? "border-[#146C43] bg-[#146C43]/10"
-                  : chosen === idx
-                  ? "border-[#B91C1C] bg-[#FEE2E2]"
-                  : "border-[#EFECE5] bg-white opacity-60"
-              )}
-            >
-              {team && (
-                <div className="mb-3">
-                  <ClubBadge team={team} size="md" />
-                </div>
-              )}
-              <h3 className="font-serif text-[24px] font-medium leading-tight text-[#141413]">
-                {item.title}
-              </h3>
-              <p className="font-mono mt-1 text-[11.5px] text-[#66645E]">{item.subtitle}</p>
-
-              {chosen !== null ? (
-                <div className="mt-4">
-                  <span
-                    className={cn(
-                      "font-serif tabular-nums text-[30px] font-medium",
-                      isWinner ? "text-[#146C43]" : "text-[#141413]"
-                    )}
-                  >
-                    {item.displayValue}
-                  </span>
-                  {item.note && (
-                    <p className="mt-1.5 text-[11px] leading-snug text-[#66645E]">{item.note}</p>
+      <RoundStage roundKey={roundIdx}>
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+            {pair.map((item, idx) => {
+              const team = item.clubId ? TEAMS_BY_ID[item.clubId] : undefined;
+              const isWinner = idx === winnerIdx;
+              const isSelected = chosen === idx;
+              return (
+                <motion.button
+                  key={item.id}
+                  type="button"
+                  disabled={chosen !== null}
+                  whileHover={chosen === null ? { y: -2 } : undefined}
+                  whileTap={chosen === null ? { scale: 0.985 } : undefined}
+                  animate={
+                    chosen !== null && isSelected && isWinner
+                      ? RIGHT_POP
+                      : chosen !== null && isSelected && !isWinner
+                      ? WRONG_SHAKE
+                      : undefined
+                  }
+                  onClick={() => handleChoose(idx)}
+                  className={cn(
+                    "flex cursor-pointer flex-col items-center justify-between rounded-2xl border p-6 text-center transition-colors",
+                    chosen === null
+                      ? "border-[#E6E3DB] bg-white hover:border-[#141413] hover:bg-[#FAF9F6]"
+                      : isWinner
+                      ? "border-[#146C43] bg-[#146C43]/10"
+                      : isSelected
+                      ? "border-[#B91C1C] bg-[#FEE2E2]"
+                      : "border-[#EFECE5] bg-white opacity-60"
                   )}
-                </div>
-              ) : (
-                <span className="font-mono mt-4 rounded-md bg-[#F2F0EA] px-3 py-1 text-[11px] font-semibold text-[#141413]">
-                  Escolher
-                </span>
-              )}
-            </button>
-          );
-        })}
-      </div>
+                >
+                  {team && (
+                    <div className="mb-3">
+                      <ClubBadge team={team} size="md" />
+                    </div>
+                  )}
+                  <h3 className="font-serif text-[24px] font-medium leading-tight text-[#141413]">
+                    {item.title}
+                  </h3>
+                  <p className="font-mono mt-1 text-[11.5px] text-[#66645E]">{item.subtitle}</p>
 
-      {chosen !== null && (
-        <div className="flex items-center justify-between rounded-xl border border-[#E6E3DB] bg-white px-4 py-3">
-          <span
-            className={cn(
-              "text-[13.5px] font-semibold",
-              isRight ? "text-[#146C43]" : "text-[#B91C1C]"
+                  {chosen !== null ? (
+                    <motion.div
+                      initial={{ opacity: 0, y: 6, scale: 0.94 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      transition={{ duration: 0.22, ease: EASE_EDITORIAL }}
+                      className="mt-4"
+                    >
+                      <span
+                        className={cn(
+                          "font-serif tabular-nums text-[30px] font-medium",
+                          isWinner ? "text-[#146C43]" : "text-[#141413]"
+                        )}
+                      >
+                        {item.displayValue}
+                      </span>
+                      {item.note && (
+                        <p className="mt-1.5 text-[11px] leading-snug text-[#66645E]">{item.note}</p>
+                      )}
+                    </motion.div>
+                  ) : (
+                    <span className="font-mono mt-4 rounded-md bg-[#F2F0EA] px-3 py-1 text-[11px] font-semibold text-[#141413]">
+                      Escolher
+                    </span>
+                  )}
+                </motion.button>
+              );
+            })}
+          </div>
+
+          <AnimatePresence>
+            {chosen !== null && (
+              <FeedbackBanner
+                status={isRight ? "correct" : "wrong"}
+                title={
+                  isRight
+                    ? `Acertou! ${pair[winnerIdx].title} leva a melhor.`
+                    : `Errou! ${pair[winnerIdx].title} tinha o maior valor.`
+                }
+                detail={`${pair[0].title}: ${pair[0].displayValue} · ${pair[1].title}: ${pair[1].displayValue}`}
+                actionLabel="Próximo duelo"
+                onAction={nextDuel}
+              />
             )}
-          >
-            {isRight ? "Acertou! Continue a sequência." : "Errou! Sequência zerada."}
-          </span>
-          <button
-            type="button"
-            onClick={() => {
-              setPair(pickPair());
-              setChosen(null);
-            }}
-            className="cursor-pointer rounded-lg bg-[#141413] px-4 py-2 text-[12.5px] font-medium text-[#FAF9F6]"
-          >
-            Próximo duelo
-          </button>
+          </AnimatePresence>
         </div>
-      )}
+      </RoundStage>
     </div>
   );
 }
