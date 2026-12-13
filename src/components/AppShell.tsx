@@ -6,15 +6,18 @@ import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   BarChart3,
+  Gamepad2,
   GitCompareArrows,
   Menu,
   Search,
   Shield,
   Sparkles,
   Table2,
+  Users,
   X,
 } from "lucide-react";
 import { TEAMS, TEAMS_BY_ID } from "@/lib/data-loader";
+import { PLAYERS, PLAYERS_BY_ID } from "@/lib/players-data";
 import { cn } from "@/lib/utils";
 import { ClubBadge } from "./ClubBadge";
 import { ThemeToggle } from "./ThemeToggle";
@@ -52,6 +55,13 @@ function getRouteContext(pathname: string): { section: string; title: string } {
     const team = TEAMS_BY_ID[id];
     return { section: "Clubes", title: team?.name ?? "Clube" };
   }
+  if (pathname.startsWith("/jogadores/")) {
+    const id = pathname.split("/")[2];
+    const player = PLAYERS_BY_ID[id];
+    return { section: "Jogadores", title: player?.name ?? "Jogador" };
+  }
+  if (pathname === "/jogadores") return { section: "Explorar", title: "Jogadores & Artilharia" };
+  if (pathname.startsWith("/minijogos")) return { section: "Explorar", title: "Minijogos (18)" };
   if (pathname === "/times") return { section: "Clubes", title: "Todos os Clubes" };
   return { section: "Ponto Corrido", title: "Brasileirão" };
 }
@@ -76,7 +86,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         t.shortName.toLowerCase().includes(q) ||
         t.code.toLowerCase().includes(q) ||
         t.state.toLowerCase().includes(q)
-    ).slice(0, 8);
+    ).slice(0, 5);
+  }, [searchQuery]);
+
+  const playerSearchResults = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return [];
+    return PLAYERS.filter(
+      (p) =>
+        p.name.toLowerCase().includes(q) ||
+        p.fullName.toLowerCase().includes(q)
+    ).slice(0, 5);
   }, [searchQuery]);
 
   // Close mobile drawer on route change
@@ -155,12 +175,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             onKeyDown={(e) => {
               if (e.key === "Enter" && searchResults.length > 0) {
                 router.push(`/times/${searchResults[0].id}`);
+              } else if (e.key === "Enter" && playerSearchResults.length > 0) {
+                router.push(`/jogadores/${playerSearchResults[0].id}`);
               } else if (e.key === "Escape") {
                 setSearchFocused(false);
                 searchRef.current?.blur();
               }
             }}
-            placeholder="Buscar clube..."
+            placeholder="Buscar clube ou jogador..."
             className="h-8.5 w-full rounded-md border border-[#E2DFD6] bg-white pl-8 pr-11 text-[12.5px] text-[#141413] placeholder:text-[#9A978F] outline-none transition-colors focus:border-[#141413]"
           />
           {searchQuery ? (
@@ -189,12 +211,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               transition={{ duration: 0.12 }}
               className="absolute left-3 right-3 top-[52px] z-50 overflow-hidden rounded-lg border border-[#DDD9CE] bg-white shadow-[0_12px_28px_rgba(20,20,19,0.14)]"
             >
-              {searchResults.length === 0 ? (
+              {searchResults.length === 0 && playerSearchResults.length === 0 ? (
                 <div className="px-3 py-4 text-center text-[12px] text-[#8A877F]">
-                  Nenhum clube encontrado
+                  Nenhum resultado encontrado
                 </div>
               ) : (
-                <div className="divide-y divide-[#EFECE5]">
+                <div className="max-h-72 overflow-y-auto divide-y divide-[#EFECE5]">
                   {searchResults.map((team) => (
                     <Link
                       key={team.id}
@@ -206,6 +228,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                         <span className="truncate">{team.name}</span>
                       </span>
                       <span className="font-mono text-[10.5px] text-[#8A877F]">{team.state}</span>
+                    </Link>
+                  ))}
+                  {playerSearchResults.map((p) => (
+                    <Link
+                      key={p.id}
+                      href={`/jogadores/${p.id}`}
+                      className="flex items-center justify-between px-3 py-2 text-[12.5px] transition-colors hover:bg-[#F7F6F2]"
+                    >
+                      <span className="flex min-w-0 items-center gap-2 font-medium text-[#141413]">
+                        <span className="font-mono rounded bg-[#F2F0EA] px-1 py-0.5 text-[9px] text-[#66645E]">
+                          {p.position}
+                        </span>
+                        <span className="truncate">{p.name}</span>
+                      </span>
+                      <span className="font-mono text-[10.5px] text-[#8A877F]">{p.goals}G</span>
                     </Link>
                   ))}
                 </div>
@@ -242,6 +279,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 label: "Ranking Histórico",
                 icon: BarChart3,
                 active: pathname.startsWith("/historico"),
+              },
+              {
+                href: "/jogadores",
+                label: "Jogadores & Artilharia",
+                icon: Users,
+                active: pathname.startsWith("/jogadores"),
+              },
+              {
+                href: "/minijogos",
+                label: "Minijogos (18)",
+                icon: Gamepad2,
+                active: pathname.startsWith("/minijogos"),
               },
             ].map((item) => {
               const Icon = item.icon;

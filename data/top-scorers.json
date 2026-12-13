@@ -1,0 +1,173 @@
+{
+  "serieA": [
+    {
+      "year": 2006,
+      "scorers": [{ "playerId": "souza-atacante", "name": "Souza", "teamId": "goias", "goals": 17 }],
+      "assistLeader": { "playerId": "danilo", "name": "Danilo", "teamId": "sao-paulo", "assists": 12 },
+      "mvp": { "playerId": "rogerio-ceni", "name": "Rogério Ceni", "teamId": "sao-paulo" }
+    },
+    {
+      "year": 2007,
+      "scorers": [{ "playerId": "josiel", "name": "Josiel", "teamId": "parana", "goals": 20 }],
+      "assistLeader": { "playerId": "valdivia", "name": "Valdivia", "teamId": "palmeiras", "assists": 13 },
+      "mvp": { "playerId": "rogerio-ceni", "name": "Rogério Ceni", "teamId": "sao-paulo" }
+    },
+    {
+      "year": 2008,
+      "scorers": [
+        { "playerId": "keirrison", "name": "Keirrison", "teamId": "coritiba", "goals": 21 },
+        { "playerId": "kleber-pereira", "name": "Kléber Pereira", "teamId": "santos", "goals": 21 },
+        { "playerId": "washington", "name": "Washington", "teamId": "fluminense", "goals": 21 }
+      ],
+      "assistLeader": { "playerId": "alex-meia", "name": "Alex", "teamId": "internacional", "assists": 12 },
+      "mvp": { "playerId": "hernanes", "name": "Hernanes", "teamId": "sao-paulo" }
+    },
+    {
+      "year": 2009,
+      "scorers": [
+        { "playerId": "adriano", "name": "Adriano", "teamId": "flamengo", "goals": 19 },
+        { "playerId": "diego-tardelli", "name": "Diego Tardelli", "teamId": "atletico-mg", "goals": 19 }
+      ],
+      "assistLeader": { "playerId": "petkovic", "name": "Petkovic", "teamId": "flamengo", "assists": 11 },
+      "mvp": { "playerId": "diego-souza", "name": "Diego Souza", "teamId": "palmeiras" }
+    },
+    {
+      "year": 2010,
+      "scorers": [{ "playerId": "jonas", "name": "Jonas", "teamId": "gremio", "goals": 23 }],
+      "assistLeader": { "playerId": "conca", "name": "Darío Conca", "teamId": "fluminense", "assists": 19 },
+      "mvp": { "playerId": "conca", "name": "Darío Conca", "teamId": "fluminense" }
+    },
+    {
+      "year": 2011,
+      "scorers": [{ "playerId": "borges", "name": "Borges", "teamId": "santos", "goals": 23 }],
+      "assistLeader": { "playerId": "montillo", "name": "Montillo", "teamId": "cruzeiro", "assists": 12 },
+      "mvp": { "playerId": "neymar", "name": "Neymar", "teamId": "santos" }
+    },
+    {
+      "year": 2012,
+      "scorers": [{ "playerId": "fred", "name": "Fred", "teamId": "fluminense", "goals": 20 }],
+      "assistLeader": { "playerId": "ronaldinho", "name": "Ronaldinho Gaúcho", "teamId": "atletico-mg", "assists": 12 },
+      "mvp": { "playerId": "fred", "name": "Fred", "teamId": "fluminense" }
+    },
+    {
+      "year": 2013,
+      "scorers": [{ "playerId": "ederson", "name": "Éderson", "teamId": "athletico-pr", "goals": 21 }],
+      "assistLeader": { "playerId": "everton-ribeiro", "name": "Everton Ribeiro", "teamId": "cruzeiro", "assists": 11 },
+      "mvp": { "playerId": "everton-ribeiro", "name": "Everton Ribeiro", "teamId": "cruzeiro" }
+    },
+    {
+      "year": 2014,
+      "scorers": [{ "playerId": "fred", "name": "Fred", "teamId": "fluminense", "goals": 18 }],
+      "assistLeader": { "playerId": "everton-ribeiro", "name": "Everton Ribeiro", "teamId": "cruzeiro", "assists": 11 },
+      "mvp": { "playerId": "everton-ribeiro", "name": "Everton Ribeiro", "teamId": "cruzeiro" }
+    },
+    {
+      "year": 2015,
+      "scorers": [{ "playerId": "ricardo-oliveira", "name": "Ricardo Oliveira", "teamId": "santos", "goals": 20 }],
+      "assistLeader": { "playerId": "jadson", "name": "Jadson", "teamId": "corinthians", "assists": 12 },
+      "mvp": { "playerId": "renato-augusto", "name": "Renato Augusto", "teamId": "corinthians" }
+    },
+    {
+      "year": 2016,
+      "scorers": [
+        { "playerId": "diego-souza", "name": "Diego Souza", "teamId": "sport", "goals": 14 },
+        { "playerId": "fred", "name": "Fred", "teamId": "atletico-mg", "goals": 14 },
+        { "playerId": "william-pottker", "name": "William Pottker", "teamId": "ponte-preta", "goals": 14 }
+      ],
+      "assistLeader": { "playerId": "dudu", "name": "Dudu", "teamId": "palmeiras", "assists": 10 },
+      "mvp": { "playerId": "gabriel-jesus", "name": "Gabriel Jesus", "teamId": "palmeiras" }
+    },
+    {
+      "year": 2017,
+      "scorers": [
+        { "playerId": "henrique-dourado", "name": "Henrique Dourado", "teamId": "fluminense", "goals": 18 },
+        { "playerId": "jo", "name": "Jô", "teamId": "corinthians", "goals": 18 }
+      ],
+      "assistLeader": { "playerId": "gustavo-scarpa", "name": "Gustavo Scarpa", "teamId": "fluminense", "assists": 12 },
+      "mvp": { "playerId": "jo", "name": "Jô", "teamId": "corinthians" }
+    },
+    {
+      "year": 2018,
+      "scorers": [{ "playerId": "gabigol", "name": "Gabigol", "teamId": "santos", "goals": 18 }],
+      "assistLeader": { "playerId": "dudu", "name": "Dudu", "teamId": "palmeiras", "assists": 14 },
+      "mvp": { "playerId": "dudu", "name": "Dudu", "teamId": "palmeiras" }
+    },
+    {
+      "year": 2019,
+      "scorers": [{ "playerId": "gabigol", "name": "Gabigol", "teamId": "flamengo", "goals": 25 }],
+      "assistLeader": { "playerId": "arrascaeta", "name": "Giorgian de Arrascaeta", "teamId": "flamengo", "assists": 14 },
+      "mvp": { "playerId": "bruno-henrique", "name": "Bruno Henrique", "teamId": "flamengo" }
+    },
+    {
+      "year": 2020,
+      "scorers": [
+        { "playerId": "claudinho", "name": "Claudinho", "teamId": "bragantino", "goals": 18 },
+        { "playerId": "luciano", "name": "Luciano", "teamId": "sao-paulo", "goals": 18 }
+      ],
+      "assistLeader": { "playerId": "marinho", "name": "Marinho", "teamId": "santos", "assists": 7 },
+      "mvp": { "playerId": "claudinho", "name": "Claudinho", "teamId": "bragantino" }
+    },
+    {
+      "year": 2021,
+      "scorers": [{ "playerId": "hulk", "name": "Hulk", "teamId": "atletico-mg", "goals": 19 }],
+      "assistLeader": { "playerId": "gustavo-scarpa", "name": "Gustavo Scarpa", "teamId": "palmeiras", "assists": 13 },
+      "mvp": { "playerId": "hulk", "name": "Hulk", "teamId": "atletico-mg" }
+    },
+    {
+      "year": 2022,
+      "scorers": [{ "playerId": "german-cano", "name": "Germán Cano", "teamId": "fluminense", "goals": 26 }],
+      "assistLeader": { "playerId": "gustavo-scarpa", "name": "Gustavo Scarpa", "teamId": "palmeiras", "assists": 12 },
+      "mvp": { "playerId": "gustavo-scarpa", "name": "Gustavo Scarpa", "teamId": "palmeiras" }
+    },
+    {
+      "year": 2023,
+      "scorers": [{ "playerId": "paulinho", "name": "Paulinho", "teamId": "atletico-mg", "goals": 20 }],
+      "assistLeader": { "playerId": "luis-suarez", "name": "Luis Suárez", "teamId": "gremio", "assists": 11 },
+      "mvp": { "playerId": "luis-suarez", "name": "Luis Suárez", "teamId": "gremio" }
+    },
+    {
+      "year": 2024,
+      "scorers": [
+        { "playerId": "yuri-alberto", "name": "Yuri Alberto", "teamId": "corinthians", "goals": 15 },
+        { "playerId": "alerrandro", "name": "Alerrandro", "teamId": "vitoria", "goals": 15 }
+      ],
+      "assistLeader": { "playerId": "rodrigo-garro", "name": "Rodrigo Garro", "teamId": "corinthians", "assists": 10 },
+      "mvp": { "playerId": "luiz-henrique", "name": "Luiz Henrique", "teamId": "botafogo" }
+    },
+    {
+      "year": 2025,
+      "scorers": [{ "playerId": "pedro", "name": "Pedro", "teamId": "flamengo", "goals": 21 }],
+      "assistLeader": { "playerId": "arrascaeta", "name": "Giorgian de Arrascaeta", "teamId": "flamengo", "assists": 13 },
+      "mvp": { "playerId": "arrascaeta", "name": "Giorgian de Arrascaeta", "teamId": "flamengo" }
+    },
+    {
+      "year": 2026,
+      "scorers": [{ "playerId": "pedro", "name": "Pedro", "teamId": "flamengo", "goals": 22 }],
+      "assistLeader": { "playerId": "raphael-veiga", "name": "Raphael Veiga", "teamId": "palmeiras", "assists": 12 },
+      "mvp": { "playerId": "arrascaeta", "name": "Giorgian de Arrascaeta", "teamId": "flamengo" }
+    }
+  ],
+  "serieB": [
+    { "year": 2006, "name": "Vanderlei", "teamId": "gama", "goals": 21 },
+    { "year": 2007, "name": "Alessandro", "teamId": "ipatinga", "goals": 25 },
+    { "year": 2008, "name": "Túlio Maravilha", "teamId": "vila-nova", "goals": 24 },
+    { "year": 2009, "name": "Elton", "teamId": "vasco", "goals": 17 },
+    { "year": 2010, "name": "Alessandro", "teamId": "ipatinga", "goals": 21 },
+    { "year": 2011, "name": "Kieza", "teamId": "nautico", "goals": 21 },
+    { "year": 2012, "name": "Zé Carlos", "teamId": "criciuma", "goals": 27 },
+    { "year": 2013, "name": "Bruno Rangel", "teamId": "chapecoense", "goals": 31 },
+    { "year": 2014, "name": "Magno Alves", "teamId": "ceara", "goals": 18 },
+    { "year": 2015, "name": "Zé Carlos", "teamId": "crb", "goals": 19 },
+    { "year": 2016, "name": "Bill", "teamId": "ceara", "goals": 15 },
+    { "year": 2017, "name": "Bergson", "teamId": "paysandu", "goals": 16 },
+    { "year": 2018, "name": "Dagoberto", "teamId": "londrina", "goals": 17 },
+    { "year": 2019, "name": "Guilherme", "teamId": "sport", "goals": 17 },
+    { "year": 2020, "name": "Caio Dantas", "teamId": "sampaio-correa", "goals": 17 },
+    { "year": 2021, "name": "Edu", "teamId": "brusque", "goals": 17 },
+    { "year": 2022, "name": "Gabriel Poveda", "teamId": "sampaio-correa", "goals": 19 },
+    { "year": 2023, "name": "Gustavo Coutinho", "teamId": "atletico-go", "goals": 14 },
+    { "year": 2024, "name": "Erick Pulga", "teamId": "ceara", "goals": 13 },
+    { "year": 2025, "name": "Pedro Rocha", "teamId": "coritiba", "goals": 16 },
+    { "year": 2026, "name": "Léo Gamalho", "teamId": "goias", "goals": 18 }
+  ]
+}

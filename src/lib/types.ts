@@ -479,3 +479,75 @@ export interface CompetitionAnalytics {
   stateRankings: StateRankingRow[];
   seasons: CompetitionSeasonRow[];
 }
+
+export type PlayerPosition = "GOL" | "ZAG" | "LAT" | "VOL" | "MEI" | "ATA";
+
+export interface PlayerStint {
+  clubId?: string;
+  clubName: string;
+  from: string; // YYYY-MM
+  to: string | null; // YYYY-MM or null (atual)
+}
+
+export interface PlayerRecord {
+  id: string;
+  name: string;
+  fullName: string;
+  position: PlayerPosition;
+  nationality: string;
+  birthYear: number;
+  matches: number;
+  goals: number;
+  assists: number;
+  titles: number;
+  awards: string[];
+  stints: PlayerStint[];
+}
+
+export interface SeasonTopScorerEntry {
+  playerId: string;
+  name: string;
+  teamId: string;
+  goals: number;
+}
+
+export interface SeasonScorersSerieA {
+  year: number;
+  scorers: SeasonTopScorerEntry[];
+  assistLeader: {
+    playerId: string;
+    name: string;
+    teamId: string;
+    assists: number;
+  };
+  mvp: {
+    playerId: string;
+    name: string;
+    teamId: string;
+  };
+}
+
+export interface SeasonScorerSerieB {
+  year: number;
+  name: string;
+  teamId: string;
+  goals: number;
+}
+
+export interface TransferRecord {
+  id: string;
+  playerId: string;
+  playerName: string;
+  fromClub: string;
+  fromClubId?: string;
+  toClub: string;
+  toClubId?: string;
+  year: number;
+  month: number;
+  type: "compra" | "venda" | "nacional";
+  feeEurMillions: number;
+  feeBrlMillions: number;
+  ipcaFactor: number;
+  adjustedBrlMillions: number;
+  inflationNote: string;
+}
